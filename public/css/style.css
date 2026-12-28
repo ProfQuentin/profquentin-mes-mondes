@@ -52,6 +52,9 @@
    ouvert en permanence et impossible à fermer. */
 [hidden] { display: none !important; }
 html {
+  /* Fond brun-noir dès le premier rendu : pas de flash blanc,
+     et la zone de la barre d'état iOS prend la couleur du site */
+  background: #171310;
   scroll-behavior: smooth;
   /* Pas de voile gris/bleu au tap sur téléphone */
   -webkit-tap-highlight-color: transparent;
@@ -70,8 +73,10 @@ body {
   margin: 0;
   font-family: var(--sans);
   color: var(--texte);
+  background-color: #171310;
   background: linear-gradient(180deg, #1a1510 0%, var(--fond) 340px, #120e0b 100%);
   min-height: 100vh;
+  min-height: 100dvh;
   overflow-x: hidden;
 }
 img { max-width: 100%; }
@@ -90,9 +95,17 @@ button { font-family: inherit; cursor: pointer; }
 
 /* ---------- En-tête : nom centré, bouton ⋯ ---------- */
 .barre-nav {
-  position: sticky; top: 0; z-index: 100; min-height: var(--hauteur-nav);
+  position: sticky; top: 0; z-index: 100;
+  min-height: calc(var(--hauteur-nav) + env(safe-area-inset-top, 0px));
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
-  gap: 8px; padding: 10px clamp(12px, 3vw, 32px);
+  gap: 8px;
+  /* viewport-fit=cover : l'en-tête remplit la zone de la barre
+     d'état (brun-noir, pas blanc) sans que le contenu passe
+     sous l'encoche */
+  padding: calc(10px + env(safe-area-inset-top, 0px))
+           max(clamp(12px, 3vw, 32px), env(safe-area-inset-right, 0px))
+           10px
+           max(clamp(12px, 3vw, 32px), env(safe-area-inset-left, 0px));
   background: rgba(18, 14, 11, 0.94);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--bordure);
@@ -264,7 +277,7 @@ a.panneau-item:hover {
 /* ---------- La scène du hall, pleine largeur ---------- */
 .scene {
   position: relative; width: 100%; overflow: hidden;
-  height: calc(100svh - var(--hauteur-nav));
+  height: calc(100svh - var(--hauteur-nav) - env(safe-area-inset-top, 0px));
   min-height: 560px; max-height: 980px;
   background: #14100c;
 }
