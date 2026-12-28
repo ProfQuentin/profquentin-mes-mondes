@@ -1,0 +1,400 @@
+/* ============================================================
+   ProfQuentin — Mes mondes
+   Galerie-musée adulte : pierre, bois sombre, laiton, marbre.
+   Premier écran : une seule scène de hall pleine largeur.
+   ============================================================ */
+
+/* Typographies des titres, chacune dans l'esprit de son jeu
+   (polices libres, hébergées dans le site : dossier fonts/) */
+@font-face {
+  font-family: "Saira Condensed"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("../fonts/saira-condensed-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Silkscreen"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("../fonts/silkscreen-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Days One"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/days-one.woff2") format("woff2");
+}
+.typo-satisfactory { font-family: "Saira Condensed", "Arial Narrow", sans-serif; letter-spacing: 0.04em; text-transform: uppercase; }
+.typo-minecraft { font-family: "Silkscreen", "Courier New", monospace; letter-spacing: 0.01em; }
+.typo-subnautica { font-family: "Days One", "Trebuchet MS", sans-serif; letter-spacing: 0.02em; }
+
+:root {
+  --fond: #161210;
+  --panneau: #241c15;
+  --texte: #f3ead9;
+  --texte-doux: #cbbc9f;
+  --laiton: #c9a25e;
+  --laiton-clair: #e6c98a;
+  --orange: #d97a36;
+  --vert: #4d8a52;
+  --turquoise: #2e8aa6;
+  --violet: #8a6bb8;
+  --rouge: #c0554a;
+  --bordure: rgba(201, 162, 94, 0.35);
+  --ombre: 0 24px 60px rgba(0, 0, 0, 0.55);
+  --serif: Georgia, "Times New Roman", "Noto Serif", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --hauteur-nav: 70px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--texte);
+  background: linear-gradient(180deg, #1a1510 0%, var(--fond) 340px, #120e0b 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+img { max-width: 100%; }
+a { color: var(--laiton-clair); }
+button { font-family: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--laiton-clair); outline-offset: 3px; border-radius: 6px; }
+.titre-masque {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; margin: 0;
+}
+.lien-evitement {
+  position: absolute; left: -9999px; top: 0; z-index: 200;
+  background: var(--laiton); color: #1a130a; padding: 10px 16px; font-weight: 700;
+}
+.lien-evitement:focus { left: 12px; top: 12px; }
+
+/* ---------- En-tête : nom centré, bouton ⋯, Discord ---------- */
+.barre-nav {
+  position: sticky; top: 0; z-index: 100; min-height: var(--hauteur-nav);
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  gap: 8px; padding: 10px clamp(12px, 3vw, 32px);
+  background: rgba(18, 14, 11, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--bordure);
+}
+.bouton-points {
+  justify-self: start;
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 48px; padding: 6px 16px 6px 12px;
+  background: rgba(201, 162, 94, 0.12);
+  color: var(--texte); border: 1px solid var(--bordure); border-radius: 999px;
+  font-size: 1rem; font-weight: 600;
+}
+.bouton-points:hover { background: rgba(201, 162, 94, 0.24); }
+.points-icone { font-size: 1.7rem; line-height: 0.6; letter-spacing: 1px; color: var(--laiton-clair); }
+.marque {
+  justify-self: center;
+  display: inline-flex; align-items: center; gap: 12px;
+  color: var(--texte); text-decoration: none; text-align: center;
+  font-family: var(--serif); font-size: clamp(1.05rem, 3.4vw, 1.55rem); font-weight: 700;
+  white-space: nowrap;
+}
+.marque img { border-radius: 50%; border: 1px solid var(--bordure); flex: none; }
+.marque em { color: var(--orange); font-style: normal; }
+.bouton-discord {
+  justify-self: end;
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 48px; padding: 8px 18px;
+  background: #5865f2; color: #fff; border: 0; border-radius: 999px;
+  font-size: 1rem; font-weight: 700;
+}
+.bouton-discord:hover { background: #4752d6; }
+
+/* ---------- Panneau « Toutes les salles » + recherche ---------- */
+.panneau-fond {
+  position: fixed; inset: 0; z-index: 110;
+  background: rgba(8, 6, 4, 0.66); backdrop-filter: blur(3px);
+}
+.panneau-salles {
+  position: fixed; z-index: 120; top: 0; left: 0; bottom: 0;
+  width: min(430px, 94vw);
+  display: flex; flex-direction: column;
+  padding: 20px 20px 16px;
+  background: linear-gradient(180deg, #251c14, #1a140f);
+  border-right: 1px solid var(--bordure);
+  box-shadow: var(--ombre);
+  animation: panneau-entree 0.28s ease-out;
+}
+@keyframes panneau-entree { from { transform: translateX(-24px); opacity: 0; } to { transform: none; opacity: 1; } }
+.panneau-entete { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.panneau-entete h2 { font-family: var(--serif); margin: 0; font-size: 1.5rem; }
+.panneau-fermer {
+  width: 48px; height: 48px; flex: none; border-radius: 50%;
+  background: rgba(201, 162, 94, 0.14); color: var(--texte);
+  border: 1px solid var(--bordure); font-size: 1.15rem;
+}
+.panneau-fermer:hover { background: rgba(201, 162, 94, 0.28); }
+.recherche {
+  display: flex; align-items: center; gap: 10px; margin-top: 16px;
+  padding: 4px 14px; border-radius: 999px;
+  background: rgba(0, 0, 0, 0.35); border: 1px solid var(--bordure); color: var(--texte-doux);
+}
+.recherche:focus-within { border-color: var(--laiton-clair); color: var(--laiton-clair); }
+.recherche input {
+  flex: 1; min-width: 0; min-height: 48px;
+  background: none; border: 0; outline: none;
+  color: var(--texte); font-size: 1.05rem; font-family: inherit;
+}
+.recherche input::placeholder { color: #9a8a70; }
+.panneau-compte { margin: 12px 2px 6px; color: var(--texte-doux); font-size: 0.92rem; }
+.panneau-liste { overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 4px 2px 10px; }
+.panneau-item {
+  display: flex; align-items: center; gap: 14px; text-align: left;
+  width: 100%; min-height: 64px; padding: 10px 14px;
+  background: rgba(255, 250, 238, 0.045); color: var(--texte);
+  border: 1px solid rgba(201, 162, 94, 0.22); border-radius: 14px; text-decoration: none;
+}
+a.panneau-item:hover { background: rgba(201, 162, 94, 0.14); border-color: var(--bordure); }
+.panneau-item.est-bientot { opacity: 0.72; }
+.panneau-item .pastille {
+  flex: none; width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-family: var(--serif); font-weight: 700; font-size: 0.95rem; color: #fff;
+  background: var(--c, var(--orange)); border: 1px solid rgba(255,255,255,0.35);
+}
+.panneau-item .panneau-nom { font-weight: 700; font-size: 1.08rem; display: block; }
+.panneau-item .panneau-nom.typo-minecraft { font-size: 0.98rem; }
+.panneau-item .panneau-detail { color: var(--texte-doux); font-size: 0.92rem; display: block; margin-top: 2px; }
+.panneau-item .panneau-fleche { margin-left: auto; color: var(--laiton-clair); font-size: 1.3rem; flex: none; }
+.panneau-vide { color: var(--texte-doux); line-height: 1.55; padding: 14px 4px; }
+.panneau-pied { margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(201,162,94,0.2); color: var(--texte-doux); font-size: 0.95rem; }
+
+/* ---------- La scène du hall, pleine largeur ---------- */
+.scene {
+  position: relative; width: 100%; overflow: hidden;
+  height: calc(100svh - var(--hauteur-nav));
+  min-height: 560px; max-height: 980px;
+  background: #14100c;
+}
+.scene-fond {
+  position: absolute; inset: 0;
+  background: url("../img/hall-pc.webp") center 42% / cover no-repeat;
+}
+.scene-fond::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(10,8,6,0.18) 0%, transparent 26%, transparent 72%, rgba(10,8,6,0.42) 100%);
+}
+.carrousel-scene {
+  position: absolute; inset: 0;
+  perspective: 1500px; touch-action: pan-y;
+}
+
+/* Panneaux-affiches intégrés dans les arches */
+.carte-salle {
+  --c: var(--orange);
+  position: absolute; top: 13%; left: 50%;
+  width: min(420px, 32vw); height: 66%;
+  margin-left: calc(min(420px, 32vw) / -2);
+  border-radius: 14px 14px 10px 10px;
+  overflow: hidden; cursor: pointer;
+  border: 1px solid rgba(201, 162, 94, 0.55);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65);
+  background: #201913;
+  transition: transform 0.65s cubic-bezier(0.22, 0.9, 0.28, 1), opacity 0.65s, filter 0.65s;
+  will-change: transform;
+}
+.carte-salle[data-couleur="orange"] { --c: var(--orange); }
+.carte-salle[data-couleur="vert"] { --c: var(--vert); }
+.carte-salle[data-couleur="turquoise"] { --c: var(--turquoise); }
+.carte-salle[data-couleur="violet"] { --c: var(--violet); }
+.carte-salle[data-couleur="rouge"] { --c: var(--rouge); }
+.carte-salle.est-bientot { cursor: default; border-style: dashed; }
+.carte-fond { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.carte-voile {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(90% 52% at 50% 30%, color-mix(in srgb, var(--c) 40%, transparent), transparent 72%),
+    linear-gradient(180deg, rgba(12,9,7,0.34) 0%, rgba(12,9,7,0.08) 34%, rgba(12,9,7,0.8) 84%, rgba(10,8,6,0.95) 100%);
+}
+.carte-contenu {
+  position: relative; height: 100%;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: clamp(18px, 3.4vh, 30px) clamp(16px, 2.4vw, 34px) clamp(18px, 3vh, 28px);
+}
+.plaque {
+  padding: 6px 18px; border-radius: 6px;
+  background: rgba(20, 15, 11, 0.85); border: 1px solid var(--laiton);
+  color: var(--laiton-clair); letter-spacing: 0.24em; font-weight: 700; font-size: 0.82rem;
+}
+.carte-logo {
+  margin-top: auto; width: 94%; max-width: 94%; height: auto;
+  filter: drop-shadow(0 10px 22px rgba(0,0,0,0.75));
+}
+.carte-a-venir {
+  margin-top: auto;
+  font-family: var(--serif); font-weight: 700; letter-spacing: 0.14em;
+  font-size: clamp(2rem, 4.6vw, 3.1rem); color: var(--laiton-clair);
+  text-shadow: 0 6px 30px rgba(0,0,0,0.8);
+}
+.carte-nom {
+  margin: 16px 0 0; font-family: var(--serif); font-weight: 700;
+  font-size: clamp(1.45rem, 2.6vw, 2rem); line-height: 1.15;
+  text-shadow: 0 4px 18px rgba(0,0,0,0.8);
+}
+.carte-nom.typo-satisfactory { font-size: clamp(1.8rem, 3.2vw, 2.5rem); }
+.carte-nom.typo-minecraft { font-size: clamp(1.15rem, 2vw, 1.5rem); }
+.carte-nom.typo-subnautica { font-size: clamp(1.35rem, 2.4vw, 1.85rem); }
+.carte-accroche { margin: 8px 0 0; color: var(--texte-doux); font-size: 1rem; text-shadow: 0 2px 10px rgba(0,0,0,0.85); }
+.carte-bouton {
+  margin-top: 18px; min-height: 52px; padding: 12px 28px;
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--c); color: #fff; border: 0; border-radius: 999px;
+  font-size: 1.05rem; font-weight: 700; text-decoration: none;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.45);
+}
+.carte-bouton:hover { filter: brightness(1.1); }
+.carte-bouton.est-bientot {
+  background: rgba(20, 15, 11, 0.72); color: var(--laiton-clair);
+  border: 1px dashed var(--laiton); box-shadow: none; cursor: default;
+}
+.carte-salle:not(.est-centre) .carte-bouton { visibility: hidden; }
+
+.fleche {
+  position: absolute; top: 46%; z-index: 30; transform: translateY(-50%);
+  width: 62px; height: 62px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: rgba(250, 245, 234, 0.96); color: #8a5a1e;
+  border: 1px solid rgba(201,162,94,0.6);
+  box-shadow: 0 14px 34px rgba(0,0,0,0.5);
+}
+.fleche:hover { background: #fff; color: var(--orange); }
+.fleche-gauche { left: clamp(10px, 16vw, 300px); }
+.fleche-droite { right: clamp(10px, 16vw, 300px); }
+.points {
+  position: absolute; left: 50%; bottom: clamp(10px, 3.5vh, 34px); z-index: 30;
+  transform: translateX(-50%);
+  display: flex; justify-content: center; gap: 6px;
+  padding: 2px 14px; border-radius: 999px;
+  background: rgba(14, 11, 8, 0.55); backdrop-filter: blur(4px);
+}
+.point {
+  width: 44px; height: 44px; border-radius: 50%; border: 0; background: none;
+  display: grid; place-items: center;
+}
+.point::after {
+  content: ""; width: 12px; height: 12px; border-radius: 50%;
+  background: rgba(243, 234, 217, 0.45); transition: transform 0.25s, background 0.25s;
+}
+.point[aria-selected="true"]::after { background: var(--orange); transform: scale(1.45); }
+.sans-js {
+  position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%);
+  text-align: center; padding: 24px; line-height: 1.8; max-width: 90vw;
+  background: rgba(14,11,8,0.85); border-radius: 16px;
+}
+
+/* ---------- Toutes les salles (liste classique) ---------- */
+.toutes-salles { max-width: 1180px; margin: 48px auto 0; padding: 0 20px; }
+.toutes-salles h2 {
+  font-family: var(--serif); font-size: clamp(1.6rem, 4vw, 2.2rem); margin: 0 0 12px;
+}
+.toutes-salles-intro { color: #e4d7bd; line-height: 1.65; max-width: 68ch; margin: 0 0 24px; font-size: 1.04rem; }
+.grille-salles {
+  display: grid; gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+}
+.mini-carte {
+  --c: var(--orange);
+  position: relative; overflow: hidden; border-radius: 18px;
+  border: 1px solid var(--bordure); background: var(--panneau);
+  padding: 22px; display: flex; flex-direction: column; gap: 8px;
+}
+.mini-carte[data-couleur="orange"] { --c: var(--orange); }
+.mini-carte[data-couleur="vert"] { --c: var(--vert); }
+.mini-carte[data-couleur="turquoise"] { --c: var(--turquoise); }
+.mini-carte[data-couleur="violet"] { --c: var(--violet); }
+.mini-carte[data-couleur="rouge"] { --c: var(--rouge); }
+.mini-carte::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: var(--c); }
+.mini-carte .plaque { align-self: flex-start; margin-top: 4px; }
+.mini-carte h3 { margin: 6px 0 0; font-family: var(--serif); font-size: 1.45rem; }
+.mini-carte h3.typo-satisfactory { font-size: 1.8rem; }
+.mini-carte h3.typo-minecraft { font-size: 1.15rem; }
+.mini-carte h3.typo-subnautica { font-size: 1.3rem; }
+.mini-carte p { margin: 0; color: var(--texte-doux); line-height: 1.55; }
+.mini-actions { margin-top: auto; padding-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; }
+.bouton {
+  min-height: 50px; padding: 11px 22px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 8px;
+  font-weight: 700; font-size: 1rem; text-decoration: none; border: 1px solid var(--bordure);
+  background: rgba(201,162,94,0.12); color: var(--texte);
+}
+.bouton:hover { background: rgba(201,162,94,0.24); }
+.bouton-plein { background: var(--c, var(--orange)); border-color: transparent; color: #fff; }
+.bouton-plein:hover { background: var(--c, var(--orange)); filter: brightness(1.1); }
+.bouton.est-bientot {
+  background: rgba(20, 15, 11, 0.6); color: var(--laiton-clair);
+  border: 1px dashed var(--laiton); cursor: default;
+}
+
+.prochain-monde {
+  margin-top: 22px; padding: 30px 24px; text-align: center;
+  border: 2px dashed rgba(201,162,94,0.55); border-radius: 18px;
+  color: var(--texte-doux); background: rgba(255,250,238,0.03);
+}
+.prochain-monde-titre { font-family: var(--serif); font-size: 1.6rem; color: var(--texte); margin: 0 0 8px; }
+.prochain-monde p { margin: 0; }
+
+/* ---------- Pied de page ---------- */
+.pied {
+  margin-top: 56px; padding: 38px 20px 44px; text-align: center;
+  border-top: 1px solid var(--bordure); background: rgba(0,0,0,0.28); color: var(--texte-doux);
+}
+.pied-marque { font-family: var(--serif); font-size: 1.35rem; color: var(--texte); margin: 0 0 8px; }
+.pied p { margin: 8px auto; max-width: 72ch; line-height: 1.6; }
+.lien-copie {
+  background: none; border: 0; padding: 4px 6px; min-height: 40px;
+  color: var(--laiton-clair); font-weight: 800; font-size: 1rem; text-decoration: underline dotted;
+}
+.pied-liens { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 26px; margin: 18px 0 6px; }
+.pied-liens a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; }
+.pied-legal { font-size: 0.9rem; color: #9a8a70; }
+
+.toast {
+  position: fixed; left: 50%; bottom: 26px; z-index: 150;
+  transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+  background: #2c2115; color: var(--texte); border: 1px solid var(--laiton);
+  padding: 13px 22px; border-radius: 999px; font-weight: 700; box-shadow: var(--ombre);
+  transition: opacity 0.3s, transform 0.3s; max-width: 92vw; text-align: center;
+}
+.toast.visible { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Pages légales ---------- */
+.page-texte { max-width: 820px; margin: 0 auto; padding: clamp(26px, 5vw, 52px) 20px 20px; line-height: 1.72; }
+.page-texte h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 2.8rem); margin: 0 0 10px; }
+.page-texte h2 { font-family: var(--serif); margin: 34px 0 10px; font-size: 1.45rem; }
+.page-texte p, .page-texte li { color: #e4d7bd; }
+.page-texte .date { color: #a08d6d; }
+
+/* ---------- Téléphone : même scène, en portrait ---------- */
+@media (max-width: 640px) {
+  :root { --hauteur-nav: 64px; }
+  .points-libelle, .discord-libelle { display: none; }
+  .bouton-points { padding: 6px 14px; }
+  .bouton-discord { padding: 8px 14px; }
+  .marque { font-size: 1.02rem; gap: 8px; }
+  .marque img { width: 30px; height: 30px; }
+  .scene { min-height: 540px; }
+  .scene-fond { background-image: url("../img/hall-telephone.webp"); background-position: center 38%; }
+  .carte-salle {
+    top: 15%; width: 72vw; height: 62%;
+    margin-left: -36vw;
+  }
+  .carte-logo { width: 88%; }
+  .carte-a-venir { font-size: 2.1rem; }
+  .carte-nom.typo-satisfactory { font-size: 1.9rem; }
+  .carte-nom.typo-minecraft { font-size: 1.08rem; }
+  .carte-nom.typo-subnautica { font-size: 1.3rem; }
+  .fleche { width: 56px; height: 56px; top: 45%; }
+  .fleche-gauche { left: 6px; }
+  .fleche-droite { right: 6px; }
+}
+@media (max-width: 380px) {
+  .marque em { display: none; }
+}
+
+/* ---------- Mouvement réduit ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
