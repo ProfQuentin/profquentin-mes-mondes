@@ -18,6 +18,10 @@
   font-family: "Days One"; font-style: normal; font-weight: 400; font-display: swap;
   src: url("../fonts/days-one.woff2") format("woff2");
 }
+@font-face {
+  font-family: "Limelight"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/limelight.woff2") format("woff2");
+}
 .typo-satisfactory { font-family: "Saira Condensed", "Arial Narrow", sans-serif; letter-spacing: 0.04em; text-transform: uppercase; }
 .typo-minecraft { font-family: "Silkscreen", "Courier New", monospace; letter-spacing: 0.01em; }
 .typo-subnautica { font-family: "Days One", "Trebuchet MS", sans-serif; letter-spacing: 0.02em; }
@@ -93,11 +97,17 @@ button { font-family: inherit; cursor: pointer; }
   justify-self: center;
   display: inline-flex; align-items: center; gap: 12px;
   color: var(--texte); text-decoration: none; text-align: center;
-  font-family: var(--serif); font-size: clamp(1.05rem, 3.4vw, 1.55rem); font-weight: 700;
-  white-space: nowrap;
+  font-family: "Limelight", var(--serif); font-size: clamp(0.92rem, 2.9vw, 1.32rem); font-weight: 400;
+  letter-spacing: 0.045em; white-space: nowrap;
 }
 .marque img { border-radius: 50%; border: 1px solid var(--bordure); flex: none; }
-.marque em { color: var(--orange); font-style: normal; }
+.marque span {
+  background: linear-gradient(180deg, #f4dd9a 0%, #d9b264 45%, #a97e35 78%, #e8cb8a 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,0.65));
+}
+.marque em { font-style: normal; }
 
 /* ---------- Panneau « Toutes les salles » + recherche ---------- */
 .panneau-fond {
@@ -185,11 +195,11 @@ a.panneau-item:hover { background: rgba(201, 162, 94, 0.14); border-color: var(-
   /* Panneau vertical proportionné pour tenir dans une arche :
      environ 300 × 530 px sur un écran de 1440 px, voisins
      entièrement visibles de chaque côté. */
-  width: min(308px, 23vw); height: min(64%, 560px);
-  margin-left: calc(min(308px, 23vw) / -2);
-  border-radius: 18px 18px 10px 10px;
+  width: min(340px, 24.5vw); height: min(69%, 590px);
+  margin-left: calc(min(340px, 24.5vw) / -2);
+  border-radius: 14px 14px 8px 8px;
   overflow: hidden; cursor: pointer;
-  border: 1px solid rgba(201, 162, 94, 0.55);
+  border: 2px solid rgba(201, 162, 94, 0.75);
   box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65);
   background: #201913;
   transition: transform 0.65s cubic-bezier(0.22, 0.9, 0.28, 1), opacity 0.65s, filter 0.65s;
@@ -201,17 +211,22 @@ a.panneau-item:hover { background: rgba(201, 162, 94, 0.14); border-color: var(-
 .carte-salle[data-couleur="violet"] { --c: var(--violet); }
 .carte-salle[data-couleur="rouge"] { --c: var(--rouge); }
 .carte-salle.est-bientot { cursor: default; border-style: dashed; }
-.carte-fond { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.carte-fond { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.5; }
+.carte-salle[data-couleur="orange"] { background: linear-gradient(180deg, #7a3c14, #3a1e0c 58%, #241207); }
+.carte-salle[data-couleur="vert"] { background: linear-gradient(180deg, #1e4626, #122a17 58%, #0a1a0e); }
+.carte-salle[data-couleur="turquoise"] { background: linear-gradient(180deg, #0f4258, #0a2a3a 58%, #061a24); }
+.carte-salle[data-couleur="violet"] { background: linear-gradient(180deg, #3d2a63, #241741 58%, #150d2a); }
+.carte-salle[data-couleur="rouge"] { background: linear-gradient(180deg, #5e231d, #38120f 58%, #220a08); }
 .carte-voile {
   position: absolute; inset: 0;
   background:
-    radial-gradient(90% 52% at 50% 30%, color-mix(in srgb, var(--c) 40%, transparent), transparent 72%),
-    linear-gradient(180deg, rgba(12,9,7,0.34) 0%, rgba(12,9,7,0.08) 34%, rgba(12,9,7,0.8) 84%, rgba(10,8,6,0.95) 100%);
+    radial-gradient(95% 50% at 50% 26%, color-mix(in srgb, var(--c) 34%, transparent), transparent 74%),
+    linear-gradient(180deg, rgba(12,9,7,0.42) 0%, rgba(12,9,7,0.18) 32%, rgba(12,9,7,0.72) 72%, rgba(10,8,6,0.96) 100%);
 }
 .carte-contenu {
   position: relative; height: 100%;
   display: flex; flex-direction: column; align-items: center; text-align: center;
-  padding: clamp(18px, 3.4vh, 30px) clamp(16px, 2.4vw, 34px) clamp(18px, 3vh, 28px);
+  padding: clamp(18px, 3.4vh, 30px) 22px clamp(18px, 3vh, 28px);
 }
 .plaque {
   padding: 6px 18px; border-radius: 6px;
@@ -219,11 +234,11 @@ a.panneau-item:hover { background: rgba(201, 162, 94, 0.14); border-color: var(-
   color: var(--laiton-clair); letter-spacing: 0.24em; font-weight: 700; font-size: 0.82rem;
 }
 .carte-logo {
-  margin-top: auto; width: 92%; max-width: 92%; height: auto;
+  margin-top: clamp(64px, 13vh, 128px); width: 86%; max-width: 86%; height: auto;
   filter: drop-shadow(0 10px 22px rgba(0,0,0,0.75));
 }
 .carte-a-venir {
-  margin-top: auto;
+  margin-top: clamp(64px, 13vh, 128px);
   font-family: var(--serif); font-weight: 700; letter-spacing: 0.14em;
   font-size: clamp(1.7rem, 3vw, 2.4rem); color: var(--laiton-clair);
   text-shadow: 0 6px 30px rgba(0,0,0,0.8);
@@ -233,15 +248,16 @@ a.panneau-item:hover { background: rgba(201, 162, 94, 0.14); border-color: var(-
   font-size: clamp(1.45rem, 2.6vw, 2rem); line-height: 1.15;
   text-shadow: 0 4px 18px rgba(0,0,0,0.8);
 }
-.carte-nom.typo-satisfactory { font-size: clamp(1.8rem, 3.2vw, 2.5rem); }
-.carte-nom.typo-minecraft { font-size: clamp(1.15rem, 2vw, 1.5rem); }
-.carte-nom.typo-subnautica { font-size: clamp(1.35rem, 2.4vw, 1.85rem); }
-.carte-accroche { margin: 8px 0 0; color: var(--texte-doux); font-size: 1rem; text-shadow: 0 2px 10px rgba(0,0,0,0.85); }
+.carte-nom { white-space: nowrap; max-width: 100%; }
+.carte-nom.typo-satisfactory { font-family: "Saira Condensed", "Arial Narrow", sans-serif; font-size: clamp(1.55rem, 2.35vw, 2.05rem); letter-spacing: 0.03em; }
+.carte-nom.typo-minecraft { font-family: "Silkscreen", "Courier New", monospace; font-size: clamp(0.98rem, 1.5vw, 1.22rem); }
+.carte-nom.typo-subnautica { font-family: "Days One", "Trebuchet MS", sans-serif; font-size: clamp(1.25rem, 2vw, 1.6rem); }
+.carte-accroche { margin: 8px 0 18px; color: #e8dcc2; font-size: 0.94rem; white-space: nowrap; text-shadow: 0 2px 10px rgba(0,0,0,0.85); }
 .carte-bouton {
-  margin-top: 18px; min-height: 52px; padding: 12px 28px;
+  margin-top: auto; min-height: 52px; padding: 12px 22px; white-space: nowrap;
   display: inline-flex; align-items: center; gap: 10px;
   background: var(--c); color: #fff; border: 0; border-radius: 999px;
-  font-size: 1.05rem; font-weight: 700; text-decoration: none;
+  font-size: 0.99rem; font-weight: 700; text-decoration: none;
   box-shadow: 0 12px 28px rgba(0,0,0,0.45);
 }
 .carte-bouton:hover { filter: brightness(1.1); }
@@ -262,8 +278,8 @@ a.panneau-item:hover { background: rgba(201, 162, 94, 0.14); border-color: var(-
 .fleche:hover { background: #fff; color: var(--orange); }
 /* Flèches à mi-hauteur, dans l'espace entre le panneau central
    et les panneaux voisins. */
-.fleche-gauche { left: calc(50% - min(272px, 26vw)); }
-.fleche-droite { left: calc(50% + min(272px, 26vw)); }
+.fleche-gauche { left: calc(50% - min(228px, 24vw)); }
+.fleche-droite { left: calc(50% + min(228px, 24vw)); }
 .points {
   position: absolute; left: 50%; bottom: clamp(10px, 3.5vh, 34px); z-index: 30;
   transform: translateX(-50%);
@@ -310,9 +326,9 @@ a.panneau-item:hover { background: rgba(201, 162, 94, 0.14); border-color: var(-
 .mini-carte::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: var(--c); }
 .mini-carte .plaque { align-self: flex-start; margin-top: 4px; }
 .mini-carte h3 { margin: 6px 0 0; font-family: var(--serif); font-size: 1.45rem; }
-.mini-carte h3.typo-satisfactory { font-size: 1.8rem; }
-.mini-carte h3.typo-minecraft { font-size: 1.15rem; }
-.mini-carte h3.typo-subnautica { font-size: 1.3rem; }
+.mini-carte h3.typo-satisfactory { font-family: "Saira Condensed", "Arial Narrow", sans-serif; font-size: 1.8rem; }
+.mini-carte h3.typo-minecraft { font-family: "Silkscreen", "Courier New", monospace; font-size: 1.15rem; }
+.mini-carte h3.typo-subnautica { font-family: "Days One", "Trebuchet MS", sans-serif; font-size: 1.3rem; }
 .mini-carte p { margin: 0; color: var(--texte-doux); line-height: 1.55; }
 .mini-actions { margin-top: auto; padding-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; }
 .bouton {
@@ -366,19 +382,21 @@ a.panneau-item:hover { background: rgba(201, 162, 94, 0.14); border-color: var(-
   :root { --hauteur-nav: 64px; }
   .points-libelle { display: none; }
   .bouton-points { padding: 6px 14px; }
-  .marque { font-size: 1.02rem; gap: 8px; }
+  .marque { font-size: 0.86rem; gap: 8px; letter-spacing: 0.03em; }
   .marque img { width: 30px; height: 30px; }
   .scene { min-height: 540px; }
   .scene-fond { background-image: url("../img/hall-telephone.webp"); background-position: center 38%; }
   .carte-salle {
-    top: 12%; width: min(250px, 64vw); height: min(60%, 500px);
-    margin-left: calc(min(250px, 64vw) / -2);
+    top: 11%; width: min(262px, 67vw); height: min(63%, 520px);
+    margin-left: calc(min(262px, 67vw) / -2);
   }
-  .carte-logo { width: 88%; }
+  .carte-logo { width: 84%; }
   .carte-a-venir { font-size: 1.9rem; }
-  .carte-nom.typo-satisfactory { font-size: 1.9rem; }
-  .carte-nom.typo-minecraft { font-size: 1.08rem; }
-  .carte-nom.typo-subnautica { font-size: 1.3rem; }
+  .carte-nom.typo-satisfactory { font-size: 1.62rem; }
+  .carte-nom.typo-minecraft { font-size: 0.94rem; }
+  .carte-nom.typo-subnautica { font-size: 1.24rem; }
+  .carte-accroche { font-size: 0.86rem; }
+  .carte-bouton { font-size: 0.92rem; padding: 11px 18px; }
   .fleche { width: 56px; height: 56px; top: 42%; }
   .fleche-gauche { left: 40px; }
   .fleche-droite { left: calc(100% - 40px); }

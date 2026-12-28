@@ -98,7 +98,7 @@
 
   function afficherCarrousel() {
     var mobile = window.innerWidth <= 640;
-    var pas = mobile ? 84 : 124; // écart en % de la largeur du panneau
+    var pas = mobile ? 82 : 119; // écart en % de la largeur du panneau
     cartes.forEach(function (carte, i) {
       var rel = positionRelative(i);
       var centre = rel === 0;
@@ -116,8 +116,8 @@
           "translateX(" + rel * pas + "%)" +
           " scale(" + (centre ? 1 : 0.86) + ")" +
           " rotateY(" + rel * -14 + "deg)";
-        carte.style.opacity = centre ? "1" : "0.88";
-        carte.style.filter = centre ? "none" : "brightness(0.72) saturate(0.9)";
+        carte.style.opacity = centre ? "1" : "0.96";
+        carte.style.filter = centre ? "none" : "brightness(0.84) saturate(0.95)";
         carte.style.pointerEvents = "auto";
         carte.style.zIndex = centre ? "20" : "10";
       }
