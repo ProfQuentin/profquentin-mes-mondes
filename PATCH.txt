@@ -1,0 +1,25 @@
+PATCH COMPLET — ProfQuentin - Mes Mondes
+========================================
+
+Pourquoi : le site en ligne était incomplet (écran noir chez les visiteurs :
+il manquait les fonds du hall, le script des panneaux et la police du titre).
+Ce patch contient le dossier public ENTIER, avec en plus le nouveau logo
+« globe art déco » (icône d'écran d'accueil, onglet, partage).
+
+À FAIRE (une seule fois, dans l'ordre) :
+1. Dézippe ce patch.
+2. Dans ton dépôt cloné (profquentin-mes-mondes), SUPPRIME l'ancien
+   dossier « public » en entier.
+3. Mets à sa place le dossier « public » de ce patch.
+   (Ne copie pas PATCH.txt dans le dépôt.)
+4. Ouvre GitHub Desktop : il doit montrer plein de fichiers ajoutés/modifiés.
+5. Écris comme résumé de commit :  Patch complet + nouveau logo
+6. Clique « Commit to main », puis « Push origin ».
+7. Attends une petite minute : Cloudflare redéploie tout seul.
+8. Recharge https://profquentin-mes-mondes.pages.dev
+   (sur téléphone, ferme l'onglet et rouvre le lien pour éviter l'ancien cache).
+
+Après ça : le hall, les panneaux, le menu plaque de laiton, le titre
+art déco et le nouveau logo doivent tous s'afficher, sur PC et mobile.
+Pour l'écran d'accueil iPhone : Safari > Partager > « Sur l'écran d'accueil »,
+la belle icône globe doré apparaîtra.
