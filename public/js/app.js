@@ -98,7 +98,7 @@
 
   function afficherCarrousel() {
     var mobile = window.innerWidth <= 640;
-    var pas = mobile ? 86 : 118; // écart en % de la largeur du panneau
+    var pas = mobile ? 84 : 124; // écart en % de la largeur du panneau
     cartes.forEach(function (carte, i) {
       var rel = positionRelative(i);
       var centre = rel === 0;
@@ -225,10 +225,16 @@
     }).join("");
 
     panneauVide.hidden = resultats.length > 0;
-    panneauCompte.textContent =
-      resultats.length === SALLES.length
-        ? SALLES.length + (SALLES.length > 1 ? " salles à visiter" : " salle à visiter")
-        : resultats.length + (resultats.length > 1 ? " salles trouvées" : " salle trouvée");
+    if (resultats.length === SALLES.length) {
+      var ouvertes = SALLES.filter(estOuverte).length;
+      var bientot = SALLES.length - ouvertes;
+      panneauCompte.textContent =
+        ouvertes + (ouvertes > 1 ? " salles à visiter" : " salle à visiter") +
+        (bientot ? " · " + bientot + " à venir" : "");
+    } else {
+      panneauCompte.textContent =
+        resultats.length + (resultats.length > 1 ? " salles trouvées" : " salle trouvée");
+    }
   }
 
   function ouvrirPanneau() {

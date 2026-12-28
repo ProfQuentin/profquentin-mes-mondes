@@ -42,6 +42,11 @@
 }
 
 * { box-sizing: border-box; }
+/* L'attribut hidden doit toujours masquer, même si la classe de
+   l'élément définit un display (panneau en flex, par exemple).
+   Sans cette règle, le panneau « Toutes les salles » restait
+   ouvert en permanence et impossible à fermer. */
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
@@ -65,7 +70,7 @@ button { font-family: inherit; cursor: pointer; }
 }
 .lien-evitement:focus { left: 12px; top: 12px; }
 
-/* ---------- En-tête : nom centré, bouton ⋯, Discord ---------- */
+/* ---------- En-tête : nom centré, bouton ⋯ ---------- */
 .barre-nav {
   position: sticky; top: 0; z-index: 100; min-height: var(--hauteur-nav);
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
@@ -93,14 +98,6 @@ button { font-family: inherit; cursor: pointer; }
 }
 .marque img { border-radius: 50%; border: 1px solid var(--bordure); flex: none; }
 .marque em { color: var(--orange); font-style: normal; }
-.bouton-discord {
-  justify-self: end;
-  display: inline-flex; align-items: center; gap: 8px;
-  min-height: 48px; padding: 8px 18px;
-  background: #5865f2; color: #fff; border: 0; border-radius: 999px;
-  font-size: 1rem; font-weight: 700;
-}
-.bouton-discord:hover { background: #4752d6; }
 
 /* ---------- Panneau « Toutes les salles » + recherche ---------- */
 .panneau-fond {
@@ -184,10 +181,13 @@ a.panneau-item:hover { background: rgba(201, 162, 94, 0.14); border-color: var(-
 /* Panneaux-affiches intégrés dans les arches */
 .carte-salle {
   --c: var(--orange);
-  position: absolute; top: 13%; left: 50%;
-  width: min(420px, 32vw); height: 66%;
-  margin-left: calc(min(420px, 32vw) / -2);
-  border-radius: 14px 14px 10px 10px;
+  position: absolute; top: 11%; left: 50%;
+  /* Panneau vertical proportionné pour tenir dans une arche :
+     environ 300 × 530 px sur un écran de 1440 px, voisins
+     entièrement visibles de chaque côté. */
+  width: min(308px, 23vw); height: min(64%, 560px);
+  margin-left: calc(min(308px, 23vw) / -2);
+  border-radius: 18px 18px 10px 10px;
   overflow: hidden; cursor: pointer;
   border: 1px solid rgba(201, 162, 94, 0.55);
   box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65);
@@ -219,13 +219,13 @@ a.panneau-item:hover { background: rgba(201, 162, 94, 0.14); border-color: var(-
   color: var(--laiton-clair); letter-spacing: 0.24em; font-weight: 700; font-size: 0.82rem;
 }
 .carte-logo {
-  margin-top: auto; width: 94%; max-width: 94%; height: auto;
+  margin-top: auto; width: 92%; max-width: 92%; height: auto;
   filter: drop-shadow(0 10px 22px rgba(0,0,0,0.75));
 }
 .carte-a-venir {
   margin-top: auto;
   font-family: var(--serif); font-weight: 700; letter-spacing: 0.14em;
-  font-size: clamp(2rem, 4.6vw, 3.1rem); color: var(--laiton-clair);
+  font-size: clamp(1.7rem, 3vw, 2.4rem); color: var(--laiton-clair);
   text-shadow: 0 6px 30px rgba(0,0,0,0.8);
 }
 .carte-nom {
@@ -252,7 +252,7 @@ a.panneau-item:hover { background: rgba(201, 162, 94, 0.14); border-color: var(-
 .carte-salle:not(.est-centre) .carte-bouton { visibility: hidden; }
 
 .fleche {
-  position: absolute; top: 46%; z-index: 30; transform: translateY(-50%);
+  position: absolute; top: 43%; z-index: 30; transform: translate(-50%, -50%);
   width: 62px; height: 62px; border-radius: 50%;
   display: grid; place-items: center;
   background: rgba(250, 245, 234, 0.96); color: #8a5a1e;
@@ -260,8 +260,10 @@ a.panneau-item:hover { background: rgba(201, 162, 94, 0.14); border-color: var(-
   box-shadow: 0 14px 34px rgba(0,0,0,0.5);
 }
 .fleche:hover { background: #fff; color: var(--orange); }
-.fleche-gauche { left: clamp(10px, 16vw, 300px); }
-.fleche-droite { right: clamp(10px, 16vw, 300px); }
+/* Flèches à mi-hauteur, dans l'espace entre le panneau central
+   et les panneaux voisins. */
+.fleche-gauche { left: calc(50% - min(272px, 26vw)); }
+.fleche-droite { left: calc(50% + min(272px, 26vw)); }
 .points {
   position: absolute; left: 50%; bottom: clamp(10px, 3.5vh, 34px); z-index: 30;
   transform: translateX(-50%);
@@ -327,13 +329,6 @@ a.panneau-item:hover { background: rgba(201, 162, 94, 0.14); border-color: var(-
   border: 1px dashed var(--laiton); cursor: default;
 }
 
-.prochain-monde {
-  margin-top: 22px; padding: 30px 24px; text-align: center;
-  border: 2px dashed rgba(201,162,94,0.55); border-radius: 18px;
-  color: var(--texte-doux); background: rgba(255,250,238,0.03);
-}
-.prochain-monde-titre { font-family: var(--serif); font-size: 1.6rem; color: var(--texte); margin: 0 0 8px; }
-.prochain-monde p { margin: 0; }
 
 /* ---------- Pied de page ---------- */
 .pied {
@@ -369,25 +364,24 @@ a.panneau-item:hover { background: rgba(201, 162, 94, 0.14); border-color: var(-
 /* ---------- Téléphone : même scène, en portrait ---------- */
 @media (max-width: 640px) {
   :root { --hauteur-nav: 64px; }
-  .points-libelle, .discord-libelle { display: none; }
+  .points-libelle { display: none; }
   .bouton-points { padding: 6px 14px; }
-  .bouton-discord { padding: 8px 14px; }
   .marque { font-size: 1.02rem; gap: 8px; }
   .marque img { width: 30px; height: 30px; }
   .scene { min-height: 540px; }
   .scene-fond { background-image: url("../img/hall-telephone.webp"); background-position: center 38%; }
   .carte-salle {
-    top: 15%; width: 72vw; height: 62%;
-    margin-left: -36vw;
+    top: 12%; width: min(250px, 64vw); height: min(60%, 500px);
+    margin-left: calc(min(250px, 64vw) / -2);
   }
   .carte-logo { width: 88%; }
-  .carte-a-venir { font-size: 2.1rem; }
+  .carte-a-venir { font-size: 1.9rem; }
   .carte-nom.typo-satisfactory { font-size: 1.9rem; }
   .carte-nom.typo-minecraft { font-size: 1.08rem; }
   .carte-nom.typo-subnautica { font-size: 1.3rem; }
-  .fleche { width: 56px; height: 56px; top: 45%; }
-  .fleche-gauche { left: 6px; }
-  .fleche-droite { right: 6px; }
+  .fleche { width: 56px; height: 56px; top: 42%; }
+  .fleche-gauche { left: 40px; }
+  .fleche-droite { left: calc(100% - 40px); }
 }
 @media (max-width: 380px) {
   .marque em { display: none; }
