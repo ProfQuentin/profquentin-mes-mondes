@@ -83,16 +83,26 @@ button { font-family: inherit; cursor: pointer; }
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--bordure);
 }
+/* Bouton « ⋯ Salles » : plaque de laiton ovale gravée */
 .bouton-points {
-  justify-self: start;
-  display: inline-flex; align-items: center; gap: 8px;
-  min-height: 48px; padding: 6px 16px 6px 12px;
-  background: rgba(201, 162, 94, 0.12);
-  color: var(--texte); border: 1px solid var(--bordure); border-radius: 999px;
-  font-size: 1rem; font-weight: 600;
+  justify-self: start; position: relative;
+  display: inline-flex; align-items: center; gap: 9px;
+  min-height: 48px; padding: 6px 22px 6px 18px;
+  background:
+    linear-gradient(180deg, #f0d48e 0%, #d9b264 34%, #b98c3e 62%, #e3c37c 100%);
+  color: #2b1d0c; border: 1px solid #7c5a20; border-radius: 999px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 220, 0.85),
+    inset 0 -2px 4px rgba(90, 60, 14, 0.55),
+    inset 0 0 0 3px rgba(124, 90, 32, 0.35),
+    0 6px 16px rgba(0, 0, 0, 0.45);
+  font-family: var(--serif); font-size: 1.06rem; font-weight: 700; letter-spacing: 0.03em;
+  text-shadow: 0 1px 0 rgba(255, 244, 205, 0.7);
+  transition: filter 0.2s, transform 0.2s;
 }
-.bouton-points:hover { background: rgba(201, 162, 94, 0.24); }
-.points-icone { font-size: 1.7rem; line-height: 0.6; letter-spacing: 1px; color: var(--laiton-clair); }
+.bouton-points:hover { filter: brightness(1.07); }
+.bouton-points:active { transform: translateY(1px); }
+.points-icone { font-size: 1.55rem; line-height: 0.6; letter-spacing: 1px; color: #4a3310; }
 .marque {
   justify-self: center;
   display: inline-flex; align-items: center; gap: 12px;
@@ -114,59 +124,128 @@ button { font-family: inherit; cursor: pointer; }
   position: fixed; inset: 0; z-index: 110;
   background: rgba(8, 6, 4, 0.66); backdrop-filter: blur(3px);
 }
+/* Panneau « plaque de laiton » : brun-noir, cadre art déco doré */
 .panneau-salles {
   position: fixed; z-index: 120; top: 0; left: 0; bottom: 0;
-  width: min(430px, 94vw);
+  width: min(440px, 94vw);
   display: flex; flex-direction: column;
-  padding: 20px 20px 16px;
-  background: linear-gradient(180deg, #251c14, #1a140f);
-  border-right: 1px solid var(--bordure);
+  padding: 30px 34px 24px;
+  background:
+    radial-gradient(120% 42% at 50% 0%, rgba(201, 162, 94, 0.16), transparent 62%),
+    linear-gradient(180deg, #241a10 0%, #1b130c 46%, #140e08 100%);
+  border-right: 1px solid rgba(201, 162, 94, 0.65);
   box-shadow: var(--ombre);
   animation: panneau-entree 0.28s ease-out;
 }
+/* Cadre intérieur doré, comme une plaque gravée */
+.panneau-salles::before {
+  content: ""; position: absolute; inset: 12px; pointer-events: none;
+  border: 1px solid rgba(201, 162, 94, 0.55);
+  box-shadow: inset 0 0 0 4px rgba(20, 14, 8, 0.9), inset 0 0 0 5px rgba(201, 162, 94, 0.28);
+}
+/* Coins ornés art déco */
+.panneau-coin {
+  position: absolute; width: 34px; height: 34px; pointer-events: none; z-index: 1;
+  border: 0 solid rgba(230, 201, 138, 0.9);
+}
+.panneau-coin::after {
+  content: ""; position: absolute; width: 7px; height: 7px;
+  background: var(--laiton-clair); transform: rotate(45deg);
+}
+.coin-hg { top: 6px; left: 6px; border-top-width: 2px; border-left-width: 2px; }
+.coin-hg::after { top: 5px; left: 5px; }
+.coin-hd { top: 6px; right: 6px; border-top-width: 2px; border-right-width: 2px; }
+.coin-hd::after { top: 5px; right: 5px; }
+.coin-bg { bottom: 6px; left: 6px; border-bottom-width: 2px; border-left-width: 2px; }
+.coin-bg::after { bottom: 5px; left: 5px; }
+.coin-bd { bottom: 6px; right: 6px; border-bottom-width: 2px; border-right-width: 2px; }
+.coin-bd::after { bottom: 5px; right: 5px; }
+.panneau-eventail {
+  display: flex; justify-content: center; color: var(--laiton);
+  margin: 2px 0 4px; opacity: 0.95;
+}
 @keyframes panneau-entree { from { transform: translateX(-24px); opacity: 0; } to { transform: none; opacity: 1; } }
-.panneau-entete { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.panneau-entete h2 { font-family: var(--serif); margin: 0; font-size: 1.5rem; }
+.panneau-entete { position: relative; text-align: center; padding: 0 44px; }
+.panneau-entete h2 {
+  font-family: var(--serif); margin: 0; font-size: 1.72rem; font-weight: 700;
+  letter-spacing: 0.02em;
+  background: linear-gradient(180deg, #f4dd9a 0%, #d9b264 52%, #b98c3e 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,0.7));
+}
+.panneau-entete::after {
+  content: ""; display: block; height: 9px; margin: 12px auto 0;
+  background:
+    linear-gradient(90deg, transparent, rgba(201,162,94,0.75) 22%, rgba(201,162,94,0.75) 44%, transparent 44.5%, transparent 55.5%, rgba(201,162,94,0.75) 56%, rgba(201,162,94,0.75) 78%, transparent) center / 100% 1px no-repeat,
+    linear-gradient(45deg, transparent 42%, var(--laiton-clair) 42%, var(--laiton-clair) 58%, transparent 58%) center / 9px 9px no-repeat;
+}
 .panneau-fermer {
-  width: 48px; height: 48px; flex: none; border-radius: 50%;
-  background: rgba(201, 162, 94, 0.14); color: var(--texte);
-  border: 1px solid var(--bordure); font-size: 1.15rem;
+  position: absolute; top: -8px; right: -14px;
+  width: 44px; height: 44px; flex: none; border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #f0d48e, #c9a25e 58%, #96702c);
+  color: #2b1d0c; border: 1px solid #7c5a20; font-size: 1rem; font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255,248,220,0.8), 0 4px 12px rgba(0,0,0,0.45);
 }
-.panneau-fermer:hover { background: rgba(201, 162, 94, 0.28); }
+.panneau-fermer:hover { filter: brightness(1.08); }
+/* Recherche en cartouche bordé d'or */
 .recherche {
-  display: flex; align-items: center; gap: 10px; margin-top: 16px;
-  padding: 4px 14px; border-radius: 999px;
-  background: rgba(0, 0, 0, 0.35); border: 1px solid var(--bordure); color: var(--texte-doux);
+  display: flex; align-items: center; gap: 10px; margin-top: 18px;
+  padding: 3px 16px; border-radius: 12px;
+  background: rgba(0, 0, 0, 0.42);
+  border: 1px solid rgba(201, 162, 94, 0.75);
+  box-shadow: inset 0 0 0 3px rgba(20, 14, 8, 0.9), inset 0 0 0 4px rgba(201, 162, 94, 0.3);
+  color: var(--laiton-clair);
 }
-.recherche:focus-within { border-color: var(--laiton-clair); color: var(--laiton-clair); }
+.recherche:focus-within { border-color: var(--laiton-clair); }
 .recherche input {
   flex: 1; min-width: 0; min-height: 48px;
   background: none; border: 0; outline: none;
-  color: var(--texte); font-size: 1.05rem; font-family: inherit;
+  color: var(--texte); font-size: 1.04rem; font-family: inherit;
 }
-.recherche input::placeholder { color: #9a8a70; }
-.panneau-compte { margin: 12px 2px 6px; color: var(--texte-doux); font-size: 0.92rem; }
-.panneau-liste { overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 4px 2px 10px; }
+.recherche input::placeholder { color: #a89372; }
+.panneau-compte {
+  margin: 14px 2px 2px; color: var(--texte-doux); font-size: 0.9rem;
+  text-align: center; letter-spacing: 0.05em;
+}
+/* Lignes séparées par de fins filets dorés, sans grosses cartes */
+.panneau-liste { overflow-y: auto; display: flex; flex-direction: column; padding: 2px 2px 8px; }
 .panneau-item {
-  display: flex; align-items: center; gap: 14px; text-align: left;
-  width: 100%; min-height: 64px; padding: 10px 14px;
-  background: rgba(255, 250, 238, 0.045); color: var(--texte);
-  border: 1px solid rgba(201, 162, 94, 0.22); border-radius: 14px; text-decoration: none;
+  display: flex; align-items: center; gap: 16px; text-align: left;
+  width: 100%; min-height: 72px; padding: 12px 8px;
+  background: none; color: var(--texte);
+  border: 0; border-bottom: 1px solid rgba(201, 162, 94, 0.32);
+  text-decoration: none; transition: background 0.2s, padding-left 0.2s;
 }
-a.panneau-item:hover { background: rgba(201, 162, 94, 0.14); border-color: var(--bordure); }
-.panneau-item.est-bientot { opacity: 0.72; }
+a.panneau-item:hover {
+  background: linear-gradient(90deg, rgba(201,162,94,0.16), rgba(201,162,94,0.03));
+  padding-left: 14px;
+}
+.panneau-item.est-bientot { opacity: 0.62; }
+/* Numéros en médaillons de laiton */
 .panneau-item .pastille {
-  flex: none; width: 44px; height: 44px; border-radius: 50%;
+  flex: none; width: 50px; height: 50px; border-radius: 50%;
   display: grid; place-items: center;
-  font-family: var(--serif); font-weight: 700; font-size: 0.95rem; color: #fff;
-  background: var(--c, var(--orange)); border: 1px solid rgba(255,255,255,0.35);
+  font-family: var(--serif); font-weight: 700; font-size: 1.02rem; color: #33220d;
+  background: radial-gradient(circle at 34% 28%, #f6e2a4 0%, #ddba6d 46%, #b98c3e 78%, #96702c 100%);
+  border: 1px solid #7c5a20;
+  box-shadow:
+    inset 0 1px 0 rgba(255,248,220,0.9),
+    inset 0 0 0 3px rgba(124, 90, 32, 0.45),
+    inset 0 0 0 4px rgba(255, 240, 195, 0.55),
+    0 4px 10px rgba(0,0,0,0.5);
+  text-shadow: 0 1px 0 rgba(255,244,205,0.65);
 }
-.panneau-item .panneau-nom { font-weight: 700; font-size: 1.08rem; display: block; }
-.panneau-item .panneau-nom.typo-minecraft { font-size: 0.98rem; }
-.panneau-item .panneau-detail { color: var(--texte-doux); font-size: 0.92rem; display: block; margin-top: 2px; }
-.panneau-item .panneau-fleche { margin-left: auto; color: var(--laiton-clair); font-size: 1.3rem; flex: none; }
-.panneau-vide { color: var(--texte-doux); line-height: 1.55; padding: 14px 4px; }
-.panneau-pied { margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(201,162,94,0.2); color: var(--texte-doux); font-size: 0.95rem; }
+.panneau-item .panneau-nom { font-weight: 700; font-size: 1.12rem; display: block; color: #f7efdb; }
+.panneau-item .panneau-nom.typo-minecraft { font-size: 0.99rem; }
+.panneau-item .panneau-detail { color: var(--texte-doux); font-size: 0.92rem; display: block; margin-top: 3px; }
+.panneau-item .panneau-fleche { margin-left: auto; color: var(--laiton-clair); font-size: 1.35rem; flex: none; }
+.panneau-vide { color: var(--texte-doux); line-height: 1.55; padding: 16px 4px; text-align: center; }
+.panneau-pied {
+  margin-top: auto; padding-top: 14px; text-align: center;
+  border-top: 1px solid rgba(201,162,94,0.35);
+  color: var(--texte-doux); font-size: 0.95rem;
+}
 
 /* ---------- La scène du hall, pleine largeur ---------- */
 .scene {

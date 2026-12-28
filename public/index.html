@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProfQuentin - Mes Mondes</title>
+  <meta name="description" content="ProfQuentin — Mes mondes : le musée personnel de Quentin, qui réunit tous ses sites de jeux vidéo. Satisfactory, La Bibliothèque Minecraft, Subnautica… et les prochains mondes à venir.">
+  <meta name="theme-color" content="#171310">
+  <meta property="og:title" content="ProfQuentin - Mes Mondes">
+  <meta property="og:description" content="Le musée de mes sites de jeux vidéo : Satisfactory, La Bibliothèque Minecraft, Subnautica…">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="img/icon-512.png">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" as="image" href="img/hall-pc.webp" media="(min-width: 641px)">
+  <link rel="preload" as="image" href="img/hall-telephone.webp" media="(max-width: 640px)">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- En-tête : nom du site centré, bouton « ⋯ » pour trouver un site
+       (pensé pour 50 jeux : aucun nom de jeu dans la barre du haut) -->
+  <header class="barre-nav">
+    <button class="bouton-points" type="button" id="bouton-menu-salles"
+            aria-haspopup="dialog" aria-expanded="false" aria-controls="panneau-salles"
+            title="Toutes les salles : trouver un site de jeu">
+      <span class="points-icone" aria-hidden="true">⋯</span>
+      <span class="points-libelle">Salles</span>
+    </button>
+
+    <a class="marque" href="./" aria-label="ProfQuentin — Mes mondes, retour au hall">
+      <img src="img/favicon.png" alt="" width="36" height="36">
+      <span>ProfQuentin <em>— Mes mondes</em></span>
+    </a>
+
+    <span aria-hidden="true"></span>
+  </header>
+
+  <!-- Panneau « Toutes les salles » : recherche + liste complète des sites -->
+  <div class="panneau-fond" id="panneau-fond" hidden></div>
+  <aside class="panneau-salles" id="panneau-salles" role="dialog" aria-modal="true"
+         aria-labelledby="panneau-titre" hidden>
+    <span class="panneau-coin coin-hg" aria-hidden="true"></span>
+    <span class="panneau-coin coin-hd" aria-hidden="true"></span>
+    <span class="panneau-coin coin-bg" aria-hidden="true"></span>
+    <span class="panneau-coin coin-bd" aria-hidden="true"></span>
+    <div class="panneau-eventail" aria-hidden="true">
+      <svg viewBox="0 0 120 34" width="104" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <path d="M14 32 A52 52 0 0 1 106 32"/>
+        <path d="M26 32 A40 40 0 0 1 94 32"/>
+        <path d="M60 32 L60 4 M60 32 L38 9 M60 32 L82 9 M60 32 L20 20 M60 32 L100 20"/>
+        <path d="M4 32 H116"/>
+        <path d="M60 36 l4 4 -4 4 -4 -4 Z" fill="currentColor" stroke="none" transform="translate(0 -8)"/>
+      </svg>
+    </div>
+    <div class="panneau-entete">
+      <h2 id="panneau-titre">Toutes les salles</h2>
+      <button class="panneau-fermer" type="button" id="panneau-fermer" aria-label="Fermer le panneau des salles">✕</button>
+    </div>
+    <label class="recherche">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <input type="search" id="recherche-salles" placeholder="Rechercher un jeu ou un site…"
+             aria-label="Rechercher un jeu ou un site" autocomplete="off" enterkeyhint="search">
+    </label>
+    <p class="panneau-compte" id="panneau-compte" aria-live="polite"></p>
+    <nav class="panneau-liste" id="panneau-liste" aria-label="Liste des salles du musée"></nav>
+    <p class="panneau-vide" id="panneau-vide" hidden>
+      Aucune salle ne correspond à ta recherche.<br>
+      Essaie un autre nom de jeu, ou parcours le hall avec les flèches.
+    </p>
+    <p class="panneau-pied">
+      Un site te manque ? Contacte Quentin sur Discord :
+      <button class="lien-copie" type="button" data-copier-discord title="Copier le pseudo">tintin_001</button>
+    </p>
+  </aside>
+
+  <main id="contenu">
+    <h1 class="titre-masque">ProfQuentin — Mes mondes, le musée de mes sites de jeux vidéo</h1>
+
+    <!-- ============ LE HALL : une seule scène pleine largeur ============ -->
+    <section class="scene" aria-roledescription="carrousel" aria-label="Les salles du musée">
+      <div class="scene-fond" aria-hidden="true"></div>
+
+      <button class="fleche fleche-gauche" type="button" id="fleche-precedente" aria-label="Salle précédente">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <div class="carrousel-scene" id="carrousel-scene">
+        <!-- Les panneaux des salles sont créés par js/app.js depuis js/salles.js -->
+        <noscript>
+          <p class="sans-js">Active JavaScript pour visiter le musée, ou entre directement :
+            <a href="https://satisfactory-calculateur.pages.dev" target="_blank" rel="noopener">Satisfactory</a> ·
+            <a href="https://minecraft-bibliotheque.pages.dev" target="_blank" rel="noopener">La Bibliothèque</a> ·
+            <a href="https://subnautica-43s.pages.dev" target="_blank" rel="noopener">Subnautica</a>
+          </p>
+        </noscript>
+      </div>
+
+      <button class="fleche fleche-droite" type="button" id="fleche-suivante" aria-label="Salle suivante">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <div class="points" id="points" role="tablist" aria-label="Choisir une salle"></div>
+    </section>
+
+    <!-- Liste classique de toutes les salles (accès direct, sans carrousel) -->
+    <section class="toutes-salles" aria-labelledby="titre-toutes-salles">
+      <h2 id="titre-toutes-salles">Toutes les salles</h2>
+      <p class="toutes-salles-intro">
+        Bienvenue dans mon musée. Chaque salle abrite un site que j'ai créé autour d'un jeu que j'aime :
+        fais défiler le hall avec les flèches, ou entre directement par la liste.
+      </p>
+      <div class="grille-salles" id="grille-salles"></div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <p class="pied-marque">ProfQuentin — Mes mondes</p>
+    <p>Le musée personnel de Quentin, fait avec passion pour les jeux qu'il aime.</p>
+    <p>
+      Contact Discord :
+      <button class="lien-copie" type="button" data-copier-discord title="Copier le pseudo">tintin_001</button>
+    </p>
+    <nav class="pied-liens" aria-label="Pages légales">
+      <a href="conditions.html">Conditions d'utilisation</a>
+      <a href="confidentialite.html">Confidentialité</a>
+      <a href="sources.html">Sources et crédits</a>
+    </nav>
+    <p class="pied-legal">
+      Site de fan, non affilié à Coffee Stain Studios, Mojang / Microsoft ni Unknown Worlds.
+      Les logos et marques des jeux appartiennent à leurs propriétaires respectifs.
+    </p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/salles.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
