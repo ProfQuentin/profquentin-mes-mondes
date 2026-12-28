@@ -149,17 +149,64 @@
 
   // Balayage tactile / souris sur la scène
   var debutX = null;
-  scene.addEventListener("pointerdown", function (e) { debutX = e.clientX; });
+  var balayageFait = false;
+  function balayer(delta) {
+    balayageFait = true;
+    clicSupprimeJusqua = Date.now() + 400;
+    if (delta < 0) suivante(); else precedente();
+  }
+  scene.addEventListener("pointerdown", function (e) {
+    debutX = e.clientX;
+    balayageFait = false;
+  });
+  // Avec touch-action: manipulation (anti double-tap zoom), le
+  // navigateur peut reprendre le geste horizontal et annuler le
+  // pointeur avant le pointerup : on déclenche donc le balayage
+  // dès que le seuil est franchi pendant le déplacement.
+  scene.addEventListener("pointermove", function (e) {
+    if (debutX === null || balayageFait) return;
+    var delta = e.clientX - debutX;
+    if (Math.abs(delta) > 48) balayer(delta);
+  });
   scene.addEventListener("pointerup", function (e) {
     if (debutX === null) return;
     var delta = e.clientX - debutX;
     debutX = null;
-    if (Math.abs(delta) > 48) {
+    if (balayageFait) {
+      // Le clic qui suit le balayage ne doit rien ouvrir.
       clicSupprimeJusqua = Date.now() + 400;
-      if (delta < 0) suivante(); else precedente();
+    } else if (Math.abs(delta) > 48) {
+      balayer(delta);
     }
   });
   scene.addEventListener("pointercancel", function () { debutX = null; });
+  // Même balayage en événements tactiles : avec
+  // touch-action: manipulation, le navigateur annule le pointeur
+  // dès qu'il reprend le geste horizontal, mais les touchmove
+  // continuent d'arriver, donc le swipe reste détecté.
+  var debutTactileX = null;
+  var debutTactileY = null;
+  scene.addEventListener("touchstart", function (e) {
+    if (e.touches.length !== 1) { debutTactileX = null; return; }
+    debutTactileX = e.touches[0].clientX;
+    debutTactileY = e.touches[0].clientY;
+    balayageFait = false;
+  }, { passive: true });
+  scene.addEventListener("touchmove", function (e) {
+    if (debutTactileX === null || balayageFait || e.touches.length !== 1) return;
+    var deltaX = e.touches[0].clientX - debutTactileX;
+    var deltaY = e.touches[0].clientY - debutTactileY;
+    // Geste surtout horizontal : c'est un balayage de salles,
+    // pas un défilement de page.
+    if (Math.abs(deltaX) > 48 && Math.abs(deltaX) > Math.abs(deltaY)) {
+      balayer(deltaX);
+    }
+  }, { passive: true });
+  scene.addEventListener("touchend", function () {
+    debutTactileX = null;
+    if (balayageFait) clicSupprimeJusqua = Date.now() + 400;
+  }, { passive: true });
+  scene.addEventListener("touchcancel", function () { debutTactileX = null; }, { passive: true });
 
   /* ---------- Liste classique des salles (triée par numéro) ---------- */
 

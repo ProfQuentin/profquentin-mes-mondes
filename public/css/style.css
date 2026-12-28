@@ -51,7 +51,21 @@
    Sans cette règle, le panneau « Toutes les salles » restait
    ouvert en permanence et impossible à fermer. */
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  /* Pas de voile gris/bleu au tap sur téléphone */
+  -webkit-tap-highlight-color: transparent;
+}
+/* Anti zoom accidentel au double-tap sur téléphone (taps rapides
+   sur/à côté des flèches) : manipulation supprime le double-tap
+   zoom et le délai de tap, sans bloquer le scroll ni le zoom
+   volontaire au pincement pour lire. */
+.scene, .carrousel-scene, .scene-fond, .carte-salle,
+.fleche, .points, .point, .carte-bouton,
+.bouton-points, .panneau-fermer, .panneau-item,
+.bouton, .lien-copie, button, a {
+  touch-action: manipulation;
+}
 body {
   margin: 0;
   font-family: var(--sans);
@@ -264,7 +278,10 @@ a.panneau-item:hover {
 }
 .carrousel-scene {
   position: absolute; inset: 0;
-  perspective: 1500px; touch-action: pan-y;
+  perspective: 1500px;
+  /* manipulation (voir en haut du fichier) : pas de double-tap
+     zoom, swipe horizontal du carrousel conservé */
+  touch-action: manipulation;
 }
 
 /* Panneaux-affiches intégrés dans les arches */
