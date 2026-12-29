@@ -50,7 +50,7 @@
           '<span class="plaque">SALLE ' + echapper(salle.numero) + "</span>" +
           (salle.logo
             ? '<img class="carte-logo" src="' + echapper(salle.logo) + '" alt="' + echapper(salle.logoAlt) + '">'
-            : '<p class="carte-a-venir" aria-hidden="true">À VENIR</p>') +
+            : '<p class="carte-a-venir" aria-hidden="true">BIENTÔT</p>') +
           '<h2 class="carte-nom ' + echapper(salle.typo || "") + '">' + echapper(salle.nom) + "</h2>" +
           '<p class="carte-accroche">' + echapper(salle.accroche) + "</p>" +
           (ouverte
@@ -71,7 +71,7 @@
           // Clic sur le panneau central : on entre directement sur le site.
           window.open(salle.url, "_blank", "noopener");
         }
-        // Salle « À venir » au centre : non cliquable, rien ne se passe.
+        // Salle « Bientôt » au centre : non cliquable, rien ne se passe.
       });
       scene.appendChild(carte);
       cartes.push(carte);
@@ -247,7 +247,7 @@
   var panneauOuvert = false;
   var dernierFocus = null;
 
-  var COULEURS = { orange: "#d97a36", vert: "#4d8a52", turquoise: "#2e8aa6", violet: "#8a6bb8", rouge: "#c0554a" };
+  var COULEURS = { orange: "#d97a36", vert: "#4d8a52", turquoise: "#2e8aa6", violet: "#8a6bb8", rouge: "#c0554a", foret: "#7a9a3d" };
 
   function remplirPanneau(filtre) {
     var q = normaliser(filtre || "").trim();
@@ -263,7 +263,8 @@
         '<span class="pastille" style="--c:' + (COULEURS[salle.couleur] || COULEURS.orange) + '">' + echapper(salle.numero) + "</span>" +
         "<span>" +
           '<span class="panneau-nom ' + echapper(salle.typo || "") + '">' + echapper(salle.nom) + "</span>" +
-          '<span class="panneau-detail">Salle ' + echapper(salle.numero) + " · " + echapper(salle.accroche) + "</span>" +
+          '<span class="panneau-detail">Salle ' + echapper(salle.numero) + " · " +
+            (ouverte ? echapper(salle.accroche) : "Bientôt") + "</span>" +
         "</span>" +
         '<span class="panneau-fleche" aria-hidden="true">' + (ouverte ? "›" : "·") + "</span>";
       return ouverte
@@ -277,7 +278,7 @@
       var bientot = SALLES.length - ouvertes;
       panneauCompte.textContent =
         ouvertes + (ouvertes > 1 ? " salles à visiter" : " salle à visiter") +
-        (bientot ? " · " + bientot + " à venir" : "");
+        (bientot ? " · " + bientot + " bientôt" : "");
     } else {
       panneauCompte.textContent =
         resultats.length + (resultats.length > 1 ? " salles trouvées" : " salle trouvée");

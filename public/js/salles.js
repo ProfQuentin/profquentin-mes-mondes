@@ -16,7 +16,12 @@
       typo-minecraft, typo-subnautica, ou rien pour la typo
       élégante du musée).
    5. Pour une salle pas encore ouverte : bientot: true et
-      url: null — affiche « À VENIR », aucun lien.
+      url: null — affiche « Bientôt », aucun lien.
+   6. 🌲 OUVRIR LA SALLE 04 THE FOREST quand le site de
+      Quentin existera : dans son bloc ci-dessous, mets
+      l'adresse du site dans url (remplace null) et passe
+      bientot à false (ou retire la ligne). C'est tout :
+      le panneau, le menu et la recherche suivent tout seuls.
 
    Ordre du tableau = ordre de rotation du carrousel.
    Au départ, la première salle est au centre, la dernière
@@ -71,22 +76,23 @@ const SALLES = [
     fond: "img/salle-subnautica.webp",
   },
   {
-    id: "a-venir",
+    id: "the-forest",
     numero: "04",
-    nom: "À venir",
-    jeu: "Prochain jeu",
-    accroche: "Le prochain jeu arrive bientôt…",
+    nom: "The Forest",
+    jeu: "The Forest",
+    accroche: "Survie en forêt — bientôt",
     description:
-      "La prochaine salle du musée est en préparation : un nouveau jeu, un nouveau site. " +
-      "Le cadre est déjà accroché au mur, il ne reste plus qu'à dévoiler l'affiche.",
+      "La prochaine salle du musée : The Forest, la survie en forêt sombre de Quentin. " +
+      "Le panneau est accroché, le logo est dévoilé, il ne reste plus qu'à ouvrir la porte " +
+      "quand son site The Forest sera prêt.",
     points: [],
     url: null,
     bientot: true,
-    couleur: "violet",
-    typo: "",
-    logo: null,
-    logoAlt: "",
-    fond: "img/salle-a-venir.webp",
+    couleur: "foret",
+    typo: "typo-forest",
+    logo: "img/logo-the-forest.webp",
+    logoAlt: "Logo officiel de The Forest",
+    fond: "img/salle-the-forest.webp",
   },
   {
     id: "minecraft",
