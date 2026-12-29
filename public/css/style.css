@@ -906,3 +906,17 @@ html.intro-active { overflow: hidden; }
   .mascotte-choix { gap: 6px; margin-top: 8px; }
   .mascotte-parler { margin-top: 8px; }
 }
+
+/* ---------- Explorateur qui suit la souris (PC uniquement) ---------- */
+@media (hover: hover) and (pointer: fine) and (min-width: 641px) {
+  .mascotte { will-change: transform; }
+  /* Pendant le suivi, les clics traversent le personnage : il ne
+     bloque ni flèches, ni panneaux, ni boutons. La bulle reste
+     cliquable (le suivi se met en pause quand on la survole). */
+  .mascotte.suivi-souris .mascotte-personnage { pointer-events: none; }
+}
+.mascotte-personnage img {
+  transform: translateX(var(--exp-x, 0px)) perspective(680px)
+    rotateY(var(--exp-ry, 0deg)) rotateX(var(--exp-rx, 0deg))
+    scaleX(var(--exp-flip, 1));
+}

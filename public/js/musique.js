@@ -1,24 +1,25 @@
-/* Ambiance piano du musée : boucle douce sur tout le site.
-   Démarre en fondu après la vidéo d'intro (ou au premier tap si
-   le navigateur bloque l'autoplay, règle iPhone), choix son/muet
-   mémorisé, position conservée entre les pages de la session,
-   volume réduit pendant le jeu Chevalier Doré. */
+/* Musique du musée : ambiance piano douce dans le hall, musique
+   épique légère dans le jeu Chevalier Doré — une seule piste à la
+   fois, jamais de superposition. Démarre en fondu après la vidéo
+   d'intro (ou au premier tap si le navigateur bloque l'autoplay,
+   règle iPhone), choix son/muet mémorisé et commun aux deux
+   pistes, position conservée entre les pages de la session. */
 (function () {
   "use strict";
 
   var CLE_CHOIX = "mes-mondes-musique";        // localStorage : "on" / "off"
-  var CLE_POSITION = "mes-mondes-musique-pos"; // sessionStorage : secondes
-  var CLE_DEMARREE = "mes-mondes-musique-demarree";
-
   var surJeu = /jeu\.html$/.test(window.location.pathname);
-  var VOLUME_CIBLE = surJeu ? 0.12 : 0.32; // plus bas pendant le jeu
+  var CLE_POSITION = "mes-mondes-musique-pos" + (surJeu ? "-jeu" : "");
+  var CLE_DEMARREE = "mes-mondes-musique-demarree";
+  var PISTE = surJeu ? "audio/musique-chevalier.mp3" : "audio/ambiance-piano.mp3";
+  var VOLUME_CIBLE = surJeu ? 0.2 : 0.32; // épique légère, bas volume
   var DUREE_FONDU = 2600;                  // fondu d'entrée / sortie (ms)
 
   var choix = "on";
   try { choix = localStorage.getItem(CLE_CHOIX) || "on"; } catch (e) {}
   var active = choix !== "off";
 
-  var audio = new Audio("audio/ambiance-piano.mp3");
+  var audio = new Audio(PISTE);
   audio.loop = true;
   audio.preload = "auto";
   audio.volume = 0;
@@ -76,8 +77,9 @@
     bouton.classList.toggle("muet", !active);
     bouton.setAttribute("aria-pressed", active ? "true" : "false");
     bouton.setAttribute("aria-label",
-      active ? "Couper la musique d'ambiance" : "Remettre la musique d'ambiance");
-    bouton.title = active ? "Musique d'ambiance : couper" : "Musique d'ambiance : remettre";
+      active ? "Couper la musique" : "Remettre la musique");
+    bouton.title = active ? "Musique : couper" : "Musique : remettre";
+    bouton.dataset.piste = surJeu ? "chevalier" : "piano";
   }
   majBouton();
 

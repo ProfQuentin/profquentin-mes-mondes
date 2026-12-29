@@ -123,10 +123,125 @@
     });
   }
 
+  /* ---------- Suivi de la souris (PC uniquement) ----------
+     Sur ordinateur avec vraie souris, l'explorateur se déplace en
+     douceur dans le hall en suivant le pointeur, bulle comprise.
+     Sur téléphone (tactile), rien ne change : comportement actuel.
+     Il rentre à sa place quand la souris sort du hall ou reste
+     immobile longtemps, et se met en pause quand on survole sa
+     bulle pour pouvoir cliquer les réponses. */
+  var sourisPC = window.matchMedia(
+    "(hover: hover) and (pointer: fine) and (min-width: 641px)");
+  var suivi = {
+    actif: false, dx: 0, dy: 0, cibleX: 0, cibleY: 0,
+    sourisX: null, sourisY: null, dernierMouvement: 0,
+    pauseBulle: false, raf: null, sens: 1
+  };
+
+  function suiviPossible() {
+    return sourisPC.matches && !mouvementReduit.matches && visible();
+  }
+
+  function appliquerSuivi() {
+    boite.style.transform =
+      "translate(" + suivi.dx.toFixed(1) + "px," + suivi.dy.toFixed(1) + "px)";
+    boite.classList.toggle("suivi-souris",
+      Math.abs(suivi.dx) > 2 || Math.abs(suivi.dy) > 2);
+  }
+
+  function bornerCible() {
+    /* Rectangle de la boîte à sa place d'origine (sans translation). */
+    var rect = boite.getBoundingClientRect();
+    var baseX = rect.left - suivi.dx;
+    var baseY = rect.top - suivi.dy;
+    var marge = 8;
+    var hautMin = 72; /* sous l'en-tête */
+    suivi.cibleX = Math.max(marge - baseX,
+      Math.min(window.innerWidth - marge - rect.width - baseX, suivi.cibleX));
+    suivi.cibleY = Math.max(hautMin - baseY,
+      Math.min(window.innerHeight - marge - rect.height - baseY, suivi.cibleY));
+  }
+
+  function boucleSuivi() {
+    suivi.raf = null;
+    if (!suiviPossible()) {
+      suivi.cibleX = 0; suivi.cibleY = 0;
+    } else if (suivi.sourisX !== null && !suivi.pauseBulle &&
+               Date.now() - suivi.dernierMouvement < 6000) {
+      var rectP = personnage.getBoundingClientRect();
+      var centreX = rectP.left + rectP.width / 2;
+      var centreY = rectP.top + rectP.height / 2;
+      /* Il se tient juste sous le pointeur, tête près du curseur. */
+      suivi.cibleX += (suivi.sourisX - centreX);
+      suivi.cibleY += (suivi.sourisY + 90 - centreY);
+      bornerCible();
+    } else {
+      suivi.cibleX = 0; suivi.cibleY = 0; /* retour à sa place */
+    }
+    var vx = suivi.cibleX - suivi.dx;
+    var vy = suivi.cibleY - suivi.dy;
+    suivi.dx += vx * 0.055;
+    suivi.dy += vy * 0.055;
+    if (Math.abs(vx) > 26) {
+      var sens = vx > 0 ? 1 : -1;
+      if (sens !== suivi.sens) {
+        suivi.sens = sens;
+        personnage.style.setProperty("--exp-flip", String(sens));
+      }
+    }
+    if (Math.abs(vx) < 0.4 && Math.abs(vy) < 0.4) {
+      suivi.dx = suivi.cibleX; suivi.dy = suivi.cibleY;
+    }
+    appliquerSuivi();
+    var enMouvement = Math.abs(suivi.cibleX - suivi.dx) > 0.4 ||
+                      Math.abs(suivi.cibleY - suivi.dy) > 0.4;
+    if (enMouvement || (suiviPossible() && suivi.sourisX !== null &&
+        Date.now() - suivi.dernierMouvement < 6500)) {
+      suivi.raf = requestAnimationFrame(boucleSuivi);
+    }
+  }
+
+  function lancerSuivi() {
+    if (!suivi.raf) suivi.raf = requestAnimationFrame(boucleSuivi);
+  }
+
+  if (scene) {
+    scene.addEventListener("pointermove", function (event) {
+      if (event.pointerType !== "mouse" || !sourisPC.matches ||
+          mouvementReduit.matches) return;
+      suivi.sourisX = event.clientX;
+      suivi.sourisY = event.clientY;
+      suivi.dernierMouvement = Date.now();
+      lancerSuivi();
+    }, { passive: true });
+    scene.addEventListener("pointerleave", function () {
+      suivi.sourisX = null; suivi.sourisY = null;
+      lancerSuivi();
+    });
+  }
+  var bulle = document.getElementById("mascotte-bulle");
+  if (bulle) {
+    bulle.addEventListener("pointerenter", function () {
+      suivi.pauseBulle = true;
+    });
+    bulle.addEventListener("pointerleave", function () {
+      suivi.pauseBulle = false;
+      suivi.dernierMouvement = Date.now();
+      lancerSuivi();
+    });
+  }
+  window.addEventListener("resize", function () {
+    bornerCible();
+    lancerSuivi();
+  });
+
   window.__explorateurHybride = {
     jouer: jouer,
     animations: ACTIONS.slice(),
-    enCours: function () { return actionEnCours; }
+    enCours: function () { return actionEnCours; },
+    suivi: function () {
+      return { dx: suivi.dx, dy: suivi.dy, sens: suivi.sens };
+    }
   };
 
   if (!mouvementReduit.matches) {
