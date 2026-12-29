@@ -1,27 +1,17 @@
-/* L'explorateur en vidéo : l'animation fidèle à la photo de Quentin,
-   en boucle muette dans une arche laiton. Repli sur sa photo si la
-   vidéo est bloquée, et image fixe si mouvement réduit. Les gestes
-   CSS restent synchronisés aux dialogues de mascotte.js. */
+/* L'explorateur classique : la photo détaillée de Quentin, détourée
+   telle quelle, animée en CSS/JS (respiration, balancement, saut,
+   danse, regarde sa carte, montre les salles, halo de lanterne,
+   ombre au sol, inclinaison de profondeur au pointeur ou au doigt).
+   Les gestes sont synchronisés aux dialogues de mascotte.js.
+   Mouvement réduit : pose fixe, aucune animation. */
 (function () {
   "use strict";
 
-  var mouvementReduit = window.matchMedia("(prefers-reduced-motion: reduce)");
-  function mouvementReduitRef() { return mouvementReduit.matches; }
   var personnage = document.getElementById("mascotte-personnage");
   var boite = document.getElementById("mascotte");
-  var video = document.getElementById("mascotte-video");
-  var webp = document.getElementById("mascotte-webp");
-  /* WebM alpha : Chrome/Firefox/Edge. Safari/iPhone : WebP animé alpha.
-     Sinon la photo détourée animée reste le repli. */
-  var estSafari = /Safari/.test(navigator.userAgent) &&
-    !/Chrome|Chromium|CriOS|FxiOS|EdgiOS/.test(navigator.userAgent);
-  var webmAlphaOk = !!(video && video.canPlayType &&
-    video.canPlayType('video/webm; codecs="vp9"') && !estSafari);
-  var utiliserWebp = !webmAlphaOk && !!webp && !mouvementReduitRef();
   if (!personnage || !boite) return;
 
   var mouvementReduit = window.matchMedia("(prefers-reduced-motion: reduce)");
-  function mouvementReduitRef() { return mouvementReduit.matches; }
   var scene = personnage.closest(".scene");
   var ACTIONS = ["accueil", "saut", "danse", "carte", "montre", "balancement"];
   var DUREES = {
@@ -37,80 +27,6 @@
     return !boite.hidden && !document.hidden;
   }
 
-  /* ---------- Vidéo en boucle ---------- */
-  var videoEnLecture = false;
-
-  function essayerLecture() {
-    if (mouvementReduit.matches || !visible()) return;
-    if (utiliserWebp) {
-      if (!webp.getAttribute("src")) {
-        webp.addEventListener("load", function () {
-          personnage.classList.add("webp-lue"); videoEnLecture = true;
-        }, { once: true });
-        webp.addEventListener("error", function () { utiliserWebp = false; }, { once: true });
-        webp.src = "img/explorateur-transparent.webp";
-      } else {
-        personnage.classList.add("webp-lue"); videoEnLecture = true;
-      }
-      return;
-    }
-    if (!video || !webmAlphaOk) return;
-    var promesse = video.play();
-    if (promesse && typeof promesse.catch === "function") {
-      promesse.catch(function () {
-        // Autoplay bloqué : la photo reste affichée, on réessaiera
-        // au premier geste du visiteur.
-        personnage.classList.remove("video-lue");
-      });
-    }
-  }
-
-  function pauseVideo() {
-    if (video && !video.paused) video.pause();
-    if (utiliserWebp) { personnage.classList.remove("webp-lue"); videoEnLecture = false; }
-  }
-
-  if (video) {
-    video.muted = true;
-    video.addEventListener("playing", function () {
-      videoEnLecture = true;
-      personnage.classList.add("video-lue");
-    });
-    video.addEventListener("pause", function () { videoEnLecture = false; });
-    video.addEventListener("error", function () {
-      personnage.classList.remove("video-lue");
-    }, true);
-    // Fondu doux au raccord de boucle (la vidéo a déjà un fondu
-    // d'entrée/sortie encodé, ceci l'adoucit encore).
-    video.addEventListener("timeupdate", function () {
-      if (!video.duration) return;
-      var reste = video.duration - video.currentTime;
-      var opacite = Math.min(1, video.currentTime / 0.6, reste / 0.6);
-      video.style.opacity = personnage.classList.contains("video-lue")
-        ? String(Math.max(0.15, opacite)) : "";
-    });
-    if (mouvementReduit.matches) {
-      video.removeAttribute("autoplay");
-      video.preload = "none";
-    } else {
-      // Démarrage différé : le hall et l'intro passent d'abord.
-      setTimeout(essayerLecture, 900);
-    }
-    // Réessai au premier geste si l'autoplay a été refusé.
-    ["pointerdown", "touchend", "click"].forEach(function (type) {
-      document.addEventListener(type, function () {
-        if (!videoEnLecture && visible()) essayerLecture();
-      }, { passive: true });
-    });
-    // Pause quand l'explorateur est réduit, reprise quand il revient.
-    if (typeof MutationObserver === "function") {
-      new MutationObserver(function () {
-        if (boite.hidden) pauseVideo(); else essayerLecture();
-      }).observe(boite, { attributes: true, attributeFilter: ["hidden"] });
-    }
-  }
-
-  /* ---------- Gestes du cadre, synchronisés aux dialogues ---------- */
   function nettoyer() {
     ACTIONS.forEach(function (nom) {
       personnage.classList.remove("anim-" + nom);
@@ -160,7 +76,6 @@
   });
   personnage.addEventListener("click", function () {
     jouerAleatoire(["accueil", "saut"]);
-    essayerLecture();
   });
 
   /* Inclinaison de profondeur au pointeur ou au doigt dans le hall. */
@@ -195,10 +110,8 @@
       clearTimeout(minuteurBoucle);
       nettoyer();
       recentrer();
-      pauseVideo();
     } else {
       programmer();
-      essayerLecture();
     }
   });
 
@@ -206,12 +119,6 @@
     mouvementReduit.addEventListener("change", function () {
       nettoyer();
       recentrer();
-      if (mouvementReduit.matches) {
-        pauseVideo();
-        personnage.classList.remove("video-lue");
-      } else {
-        essayerLecture();
-      }
       programmer();
     });
   }
@@ -219,8 +126,7 @@
   window.__explorateurHybride = {
     jouer: jouer,
     animations: ACTIONS.slice(),
-    enCours: function () { return actionEnCours; },
-    videoEnLecture: function () { return videoEnLecture; }
+    enCours: function () { return actionEnCours; }
   };
 
   if (!mouvementReduit.matches) {
