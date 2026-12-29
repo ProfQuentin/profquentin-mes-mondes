@@ -1,0 +1,197 @@
+/* Ambiance piano du musée : boucle douce sur tout le site.
+   Démarre en fondu après la vidéo d'intro (ou au premier tap si
+   le navigateur bloque l'autoplay, règle iPhone), choix son/muet
+   mémorisé, position conservée entre les pages de la session,
+   volume réduit pendant le jeu Chevalier Doré. */
+(function () {
+  "use strict";
+
+  var CLE_CHOIX = "mes-mondes-musique";        // localStorage : "on" / "off"
+  var CLE_POSITION = "mes-mondes-musique-pos"; // sessionStorage : secondes
+  var CLE_DEMARREE = "mes-mondes-musique-demarree";
+
+  var surJeu = /jeu\.html$/.test(window.location.pathname);
+  var VOLUME_CIBLE = surJeu ? 0.12 : 0.32; // plus bas pendant le jeu
+  var DUREE_FONDU = 2600;                  // fondu d'entrée / sortie (ms)
+
+  var choix = "on";
+  try { choix = localStorage.getItem(CLE_CHOIX) || "on"; } catch (e) {}
+  var active = choix !== "off";
+
+  var audio = new Audio("audio/ambiance-piano.mp3");
+  audio.loop = true;
+  audio.preload = "auto";
+  audio.volume = 0;
+
+  /* Reprendre où on en était dans la session (navigation interne) */
+  var dejaDemarree = false;
+  try {
+    dejaDemarree = sessionStorage.getItem(CLE_DEMARREE) === "1";
+    var pos = parseFloat(sessionStorage.getItem(CLE_POSITION) || "0");
+    if (dejaDemarree && pos > 0) {
+      audio.addEventListener("loadedmetadata", function () {
+        if (audio.duration && isFinite(audio.duration)) {
+          audio.currentTime = pos % audio.duration;
+        }
+      });
+    }
+  } catch (e) {}
+
+  function memoriserPosition() {
+    try {
+      if (!audio.paused) {
+        sessionStorage.setItem(CLE_POSITION, String(audio.currentTime));
+        sessionStorage.setItem(CLE_DEMARREE, "1");
+      }
+    } catch (e) {}
+  }
+  setInterval(memoriserPosition, 2000);
+  window.addEventListener("pagehide", memoriserPosition);
+
+  /* ---------- Bouton son / muet, plaque de laiton ---------- */
+  var style = document.createElement("style");
+  style.textContent =
+    ".bouton-musique{position:fixed;z-index:250;" +
+    "left:max(14px,env(safe-area-inset-left));" +
+    "bottom:max(14px,env(safe-area-inset-bottom));" +
+    "width:48px;height:48px;border-radius:50%;cursor:pointer;" +
+    "display:flex;align-items:center;justify-content:center;font-size:1.15rem;" +
+    "color:#2b1d0c;border:1px solid #7c5a20;touch-action:manipulation;" +
+    "background:linear-gradient(180deg,#f0d48e 0%,#d9b264 34%,#b98c3e 62%,#e3c37c 100%);" +
+    "box-shadow:inset 0 1px 0 rgba(255,248,220,.85),inset 0 -2px 4px rgba(90,60,14,.55)," +
+    "inset 0 0 0 3px rgba(124,90,32,.35),0 6px 16px rgba(0,0,0,.45);" +
+    "transition:filter .2s,transform .2s,opacity .2s}" +
+    ".bouton-musique:hover{filter:brightness(1.07)}" +
+    ".bouton-musique:active{transform:translateY(1px)}" +
+    ".bouton-musique.muet{opacity:.72;filter:saturate(.55)}";
+  document.head.appendChild(style);
+
+  var bouton = document.createElement("button");
+  bouton.type = "button";
+  bouton.className = "bouton-musique";
+  document.body.appendChild(bouton);
+
+  function majBouton() {
+    bouton.textContent = active ? "🔊" : "🔇";
+    bouton.classList.toggle("muet", !active);
+    bouton.setAttribute("aria-pressed", active ? "true" : "false");
+    bouton.setAttribute("aria-label",
+      active ? "Couper la musique d'ambiance" : "Remettre la musique d'ambiance");
+    bouton.title = active ? "Musique d'ambiance : couper" : "Musique d'ambiance : remettre";
+  }
+  majBouton();
+
+  /* ---------- Fondu de volume ---------- */
+  var fonduId = null;
+  function fondreVers(cible, duree, apres) {
+    if (fonduId) cancelAnimationFrame(fonduId);
+    var depart = audio.volume;
+    var debut = null;
+    function pas(t) {
+      if (!debut) debut = t;
+      var p = Math.min(1, (t - debut) / duree);
+      audio.volume = Math.max(0, Math.min(1, depart + (cible - depart) * p));
+      if (p < 1) { fonduId = requestAnimationFrame(pas); }
+      else { fonduId = null; if (apres) apres(); }
+    }
+    fonduId = requestAnimationFrame(pas);
+  }
+
+  var enLecture = false;
+  function demarrer() {
+    if (!active || enLecture) return;
+    var promesse = audio.play();
+    if (promesse && promesse.then) {
+      promesse.then(function () {
+        enLecture = true;
+        memoriserPosition();
+        fondreVers(VOLUME_CIBLE, DUREE_FONDU);
+      }).catch(function () {
+        /* Autoplay bloqué (iPhone) : on attend le premier tap. */
+        armerPremierTap();
+      });
+    } else {
+      enLecture = true;
+      fondreVers(VOLUME_CIBLE, DUREE_FONDU);
+    }
+  }
+
+  function arreter() {
+    fondreVers(0, 700, function () {
+      audio.pause();
+      enLecture = false;
+      memoriserPosition();
+    });
+  }
+
+  var tapArme = false;
+  function armerPremierTap() {
+    if (tapArme) return;
+    tapArme = true;
+    function auTap() {
+      tapArme = false;
+      document.removeEventListener("pointerdown", auTap, true);
+      document.removeEventListener("keydown", auTap, true);
+      demarrer();
+    }
+    document.addEventListener("pointerdown", auTap, true);
+    document.addEventListener("keydown", auTap, true);
+  }
+
+  bouton.addEventListener("click", function () {
+    active = !active;
+    try { localStorage.setItem(CLE_CHOIX, active ? "on" : "off"); } catch (e) {}
+    majBouton();
+    if (active) { demarrer(); } else { arreter(); }
+  });
+
+  /* Pause quand l'onglet passe en arrière-plan, reprise au retour */
+  var repriseAuto = false;
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) {
+      if (enLecture && !audio.paused) {
+        repriseAuto = true;
+        memoriserPosition();
+        audio.pause();
+      }
+    } else if (repriseAuto) {
+      repriseAuto = false;
+      if (active) {
+        audio.play().then(function () {
+          fondreVers(VOLUME_CIBLE, 900);
+        }).catch(function () { armerPremierTap(); });
+      }
+    }
+  });
+
+  /* ---------- Démarrage : après l'intro si elle joue ---------- */
+  if (!active) {
+    /* Choix mémorisé : silence, le bouton permet de remettre. */
+  } else if (document.documentElement.classList.contains("intro-active")) {
+    /* On attend la fin de la vidéo (fondu de sortie ou retrait). */
+    var intro = document.getElementById("intro");
+    var lance = false;
+    function apresIntro() {
+      if (lance) return;
+      lance = true;
+      observateur.disconnect();
+      demarrer();
+    }
+    var observateur = new MutationObserver(function () {
+      if (!document.documentElement.classList.contains("intro-active") ||
+          (intro && intro.classList.contains("intro-fondu"))) {
+        apresIntro();
+      }
+    });
+    observateur.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    if (intro) observateur.observe(intro, { attributes: true, attributeFilter: ["class"] });
+    setTimeout(apresIntro, 12000); // filet de sécurité
+  } else if (dejaDemarree) {
+    /* Navigation interne : on reprend, sinon premier tap. */
+    demarrer();
+  } else {
+    /* Pas d'intro (mouvement réduit, page légale…) :
+       essai direct, sinon premier tap. */
+    demarrer();
+  }
+})();

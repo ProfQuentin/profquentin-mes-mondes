@@ -519,3 +519,126 @@ a.panneau-item:hover {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* ---------- Intro vidéo ---------- */
+.intro { display: none; }
+html.intro-active .intro {
+  display: block; position: fixed; inset: 0; z-index: 300;
+  background: #0d0a07; transition: opacity 0.65s ease;
+}
+html.intro-active { overflow: hidden; }
+.intro.intro-fondu { opacity: 0; pointer-events: none; }
+.intro-video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.intro-boutons {
+  position: absolute; right: max(16px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  display: flex; gap: 10px; z-index: 2;
+}
+.intro-bouton {
+  font: inherit; font-weight: 700; color: #1a130a; cursor: pointer;
+  background: linear-gradient(180deg, #f4dd9a, #c9a25e);
+  border: 1px solid #8a6d2b; border-radius: 999px; padding: 10px 18px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.45); touch-action: manipulation;
+}
+.intro-bouton:hover { filter: brightness(1.07); }
+
+/* ---------- Bouton jeu dans l'en-tête ---------- */
+.bouton-jeu {
+  justify-self: end; display: inline-flex; align-items: center; gap: 7px;
+  color: var(--laiton-clair); text-decoration: none; font-weight: 700;
+  border: 1px solid var(--laiton); border-radius: 999px; padding: 8px 15px;
+  background: rgba(201,162,94,0.12); white-space: nowrap; touch-action: manipulation;
+}
+.bouton-jeu:hover { background: rgba(201,162,94,0.26); }
+@media (max-width: 640px) {
+  .bouton-jeu .jeu-libelle-long { display: none; }
+  .bouton-jeu { padding: 7px 11px; font-size: 0.92rem; }
+}
+
+/* ---------- Mascotte explorateur ---------- */
+.mascotte {
+  position: absolute; right: clamp(6px, 2vw, 34px); bottom: 64px; z-index: 40;
+  display: flex; align-items: flex-end; gap: 6px; max-width: min(430px, 92vw);
+  pointer-events: none;
+}
+.mascotte[hidden] { display: none !important; }
+.mascotte-personnage {
+  pointer-events: auto; background: none; border: 0; padding: 0; cursor: pointer;
+  flex: 0 0 auto; touch-action: manipulation;
+  filter: drop-shadow(0 10px 16px rgba(0,0,0,0.55));
+}
+.mascotte-personnage img { display: block; height: clamp(150px, 26vh, 230px); width: auto; }
+.mascotte-bulle {
+  pointer-events: auto; position: relative; order: -1;
+  background: rgba(24,18,12,0.94); color: var(--texte);
+  border: 1.5px solid var(--laiton); border-radius: 16px;
+  padding: 12px 34px 12px 14px; max-width: 300px;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.5); margin-bottom: 34px;
+}
+.mascotte-bulle::after {
+  content: ""; position: absolute; right: -9px; bottom: 26px;
+  width: 16px; height: 16px; transform: rotate(45deg);
+  background: rgba(24,18,12,0.94);
+  border-top: 1.5px solid var(--laiton); border-right: 1.5px solid var(--laiton);
+}
+.mascotte-pop { animation: mascotte-pop 0.28s ease; }
+@keyframes mascotte-pop {
+  from { transform: translateY(6px) scale(0.97); opacity: 0.4; }
+  to { transform: none; opacity: 1; }
+}
+.mascotte-nom {
+  display: block; font-size: 0.72rem; letter-spacing: 0.14em; font-weight: 700;
+  color: var(--laiton-clair); text-transform: uppercase; margin-bottom: 4px;
+}
+.mascotte-texte { margin: 0; line-height: 1.45; font-size: 0.98rem; }
+.mascotte-choix { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
+.mascotte-choix:empty { margin-top: 0; }
+.mascotte-reponse, .mascotte-parler {
+  font: inherit; font-size: 0.92rem; font-weight: 600; cursor: pointer;
+  color: var(--laiton-clair); background: rgba(201,162,94,0.14);
+  border: 1px solid var(--laiton); border-radius: 10px; padding: 8px 11px;
+  text-align: left; touch-action: manipulation;
+}
+.mascotte-reponse:hover, .mascotte-parler:hover { background: rgba(201,162,94,0.3); }
+.mascotte-parler { margin-top: 10px; }
+.mascotte-fermer {
+  position: absolute; top: 5px; right: 7px; width: 24px; height: 24px;
+  border: 0; border-radius: 50%; background: none; color: var(--texte-doux);
+  font-size: 0.85rem; cursor: pointer; touch-action: manipulation;
+}
+.mascotte-rouvrir {
+  position: absolute; right: 14px; bottom: 70px; z-index: 40;
+  width: 52px; height: 52px; border-radius: 50%; cursor: pointer;
+  border: 1.5px solid var(--laiton); overflow: hidden; padding: 0;
+  background: rgba(24,18,12,0.92); touch-action: manipulation;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+.mascotte-rouvrir[hidden] { display: none !important; }
+.mascotte-rouvrir img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+@media (max-width: 640px) {
+  .mascotte { bottom: 86px; right: 2px; max-width: 96vw; }
+  .mascotte-personnage img { height: 132px; }
+  .mascotte-bulle { max-width: 218px; margin-bottom: 22px; padding: 10px 30px 10px 12px; }
+  .mascotte-texte { font-size: 0.9rem; }
+  .mascotte-rouvrir { bottom: 92px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mascotte-pop { animation: none; }
+  .intro { transition: none; }
+}
+
+/* En-tête mobile avec bouton jeu : titre entier, rien de coupé */
+@media (max-width: 640px) {
+  .marque { font-size: 0.78rem; gap: 6px; }
+  .marque img { width: 26px; height: 26px; }
+  .bouton-jeu .jeu-libelle-court { display: none; }
+  .bouton-jeu { padding: 6px 10px; }
+  .mascotte { bottom: 74px; }
+  .mascotte-personnage img { height: 118px; }
+  .mascotte-bulle { max-width: 205px; }
+}
+@media (min-width: 641px) { .bouton-jeu .jeu-libelle-court { display: none; } }
+@media (max-width: 640px) {
+  .mascotte { bottom: 56px; }
+  .mascotte-bulle { margin-bottom: 8px; }
+}

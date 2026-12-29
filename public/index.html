@@ -22,9 +22,29 @@
   <link rel="preload" as="image" href="img/hall-pc.webp" media="(min-width: 641px)">
   <link rel="preload" as="image" href="img/hall-telephone.webp" media="(max-width: 640px)">
   <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* Intro vidéo : seulement à la première visite de la session,
+       décidée avant le premier rendu pour éviter tout flash. */
+    try {
+      if (sessionStorage.getItem("mes-mondes-intro-vue") !== "1" &&
+          !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("intro-active");
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body>
   <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- Intro vidéo (6 s) : PC ou téléphone selon l'écran, une seule fois par session -->
+  <div class="intro" id="intro" role="dialog" aria-label="Vidéo d'ouverture du musée">
+    <video class="intro-video" id="intro-video" playsinline muted preload="none"
+           aria-label="ProfQuentin — Mes mondes, ouverture du musée"></video>
+    <div class="intro-boutons">
+      <button class="intro-bouton" type="button" id="intro-son" aria-pressed="false">🔇 Son</button>
+      <button class="intro-bouton" type="button" id="intro-passer">Passer ›</button>
+    </div>
+  </div>
 
   <!-- En-tête : nom du site centré, bouton « ⋯ » pour trouver un site
        (pensé pour 50 jeux : aucun nom de jeu dans la barre du haut) -->
@@ -41,7 +61,9 @@
       <span>ProfQuentin <em>— Mes mondes</em></span>
     </a>
 
-    <span aria-hidden="true"></span>
+    <a class="bouton-jeu" href="jeu.html" title="Jouer au Chevalier Doré, le jeu du musée">
+      <span aria-hidden="true">⚔️</span><span class="jeu-libelle-long">Chevalier Doré</span><span class="jeu-libelle-court">Jeu</span>
+    </a>
   </header>
 
   <!-- Panneau « Toutes les salles » : recherche + liste complète des sites -->
@@ -109,6 +131,26 @@
       </button>
 
       <div class="points" id="points" role="tablist" aria-label="Choisir une salle"></div>
+
+      <!-- L'explorateur du musée : ambiance + dialogues A / B, fermable -->
+      <div class="mascotte" id="mascotte">
+        <div class="mascotte-bulle" id="mascotte-bulle">
+          <span class="mascotte-nom">L'explorateur</span>
+          <p class="mascotte-texte" id="mascotte-texte" aria-live="polite"></p>
+          <div class="mascotte-choix" id="mascotte-choix"></div>
+          <button class="mascotte-parler" type="button" id="mascotte-parler">💬 Discuter</button>
+          <button class="mascotte-fermer" type="button" id="mascotte-fermer"
+                  aria-label="Réduire l'explorateur">✕</button>
+        </div>
+        <button class="mascotte-personnage" type="button" id="mascotte-personnage"
+                aria-label="Parler à l'explorateur du musée">
+          <img src="img/mascotte-explorateur.png" alt="" width="520" height="569">
+        </button>
+      </div>
+      <button class="mascotte-rouvrir" type="button" id="mascotte-rouvrir" hidden
+              aria-label="Rappeler l'explorateur du musée">
+        <img src="img/mascotte-explorateur.png" alt="">
+      </button>
     </section>
 
     <!-- Liste classique de toutes les salles (accès direct, sans carrousel) -->
@@ -119,6 +161,17 @@
         fais défiler le hall avec les flèches, ou entre directement par la liste.
       </p>
       <div class="grille-salles" id="grille-salles"></div>
+      <article class="mini-carte" data-couleur="rouge" style="margin-top:18px">
+        <span class="plaque">SALLE DE JEU</span>
+        <h3>Chevalier Doré</h3>
+        <p><strong>Le jeu du musée : donjon, vagues d'ennemis et boss.</strong></p>
+        <p>Tu bouges, ton chevalier tire tout seul. Choisis tes récompenses toutes les
+           5 vagues, et affronte le Chevalier Noir toutes les 10 vagues.
+           Joystick tactile sur téléphone, ZQSD ou flèches sur PC.</p>
+        <div class="mini-actions">
+          <a class="bouton bouton-plein" href="jeu.html">Jouer ⚔️</a>
+        </div>
+      </article>
     </section>
   </main>
 
@@ -144,5 +197,8 @@
 
   <script src="js/salles.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/mascotte.js"></script>
+  <script src="js/intro.js"></script>
+  <script src="js/musique.js"></script>
 </body>
 </html>
