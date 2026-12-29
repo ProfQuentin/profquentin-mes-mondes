@@ -907,12 +907,32 @@ html.intro-active { overflow: hidden; }
   .mascotte-parler { margin-top: 8px; }
 }
 
-/* ---------- Explorateur qui suit la souris (PC uniquement) ---------- */
+/* ---------- Explorateur qui suit la souris (PC uniquement) ----------
+   Sur PC, la bulle parchemin est empilée juste au-dessus du
+   personnage : l'ensemble forme un bloc étroit, bulle toujours
+   attachée, qui peut se tenir sur les côtés du hall sans couvrir
+   le panneau central, son bouton d'entrée ni les flèches.
+   Taille du personnage plafonnée et constante (pas de zoom).
+   Sur téléphone, rien ne change : bulle à côté, comme avant. */
 @media (hover: hover) and (pointer: fine) and (min-width: 641px) {
-  .mascotte { will-change: transform; }
+  .mascotte {
+    flex-direction: column; align-items: center; gap: 8px;
+    max-width: 300px; will-change: transform;
+  }
+  .mascotte-bulle {
+    order: -1; flex: none; width: 252px; max-width: 252px; margin-bottom: 0;
+  }
+  /* Queue de la bulle vers le bas, vers la tête du personnage. */
+  .mascotte-bulle::after {
+    right: auto; left: 50%; bottom: -9px;
+    transform: translateX(-50%) rotate(45deg);
+    border-top: 0; border-right: 2px solid #a97e45;
+    border-bottom: 2px solid #a97e45;
+  }
+  .mascotte-personnage { height: clamp(248px, 36vh, 300px); }
   /* Pendant le suivi, les clics traversent le personnage : il ne
      bloque ni flèches, ni panneaux, ni boutons. La bulle reste
-     cliquable (le suivi se met en pause quand on la survole). */
+     cliquable (le suivi se fige quand on la survole). */
   .mascotte.suivi-souris .mascotte-personnage { pointer-events: none; }
 }
 .mascotte-personnage img {
