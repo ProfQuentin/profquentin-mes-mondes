@@ -782,3 +782,60 @@ html.intro-active { overflow: hidden; }
   .mascotte-corps, .mascotte-halo, .mascotte-ombre { animation: none !important; }
   .mascotte-personnage img { transform: none; transition: none; }
 }
+
+/* ---------- Bulle parchemin d'explorateur (choix n°3 de Quentin) ---------- */
+.mascotte-bulle {
+  transform: rotate(-1.2deg);
+  color: #3d2712;
+  background:
+    radial-gradient(ellipse 90px 46px at 12% 8%, rgba(160,110,50,0.20), transparent 70%),
+    radial-gradient(ellipse 120px 60px at 92% 96%, rgba(150,100,45,0.24), transparent 70%),
+    radial-gradient(ellipse 60px 34px at 78% 14%, rgba(170,120,60,0.14), transparent 70%),
+    linear-gradient(160deg, #f3e2ba 0%, #ecd9ab 45%, #e2c98f 100%);
+  border: 2px solid #a97e45;
+  border-radius: 14px 22px 12px 24px / 22px 12px 24px 14px;
+  box-shadow: 0 12px 26px rgba(0,0,0,0.55), inset 0 0 26px rgba(140,95,40,0.28);
+  font-family: Georgia, "Times New Roman", serif;
+}
+.mascotte-bulle::before {
+  content: ""; position: absolute; inset: 5px; pointer-events: none;
+  border: 1.5px dashed rgba(120,80,35,0.55);
+  border-radius: 10px 18px 9px 20px / 18px 9px 20px 10px;
+}
+.mascotte-bulle::after {
+  background: #ecd9ab;
+  border-top: 2px solid #a97e45; border-right: 2px solid #a97e45;
+}
+.mascotte-nom { color: #7a4d16; font-family: Georgia, "Times New Roman", serif; }
+.mascotte-texte { color: #3d2712; font-weight: 600; }
+.mascotte-reponse, .mascotte-parler {
+  color: #4a2f10; font-family: Georgia, "Times New Roman", serif; font-weight: 700;
+  background: rgba(255,248,225,0.55);
+  border: 1.5px dashed #8a5f24; border-radius: 10px 14px 9px 15px / 14px 9px 15px 10px;
+  position: relative; z-index: 1;
+}
+.mascotte-reponse:hover, .mascotte-parler:hover,
+.mascotte-reponse:focus-visible, .mascotte-parler:focus-visible {
+  background: rgba(255,244,205,0.9); border-color: #6e4712;
+}
+.mascotte-fermer {
+  color: #f6e8c4; background: #7a4d16; border: 1.5px solid #5d3a0e;
+  width: 26px; height: 26px; top: 6px; right: 6px; z-index: 2; font-weight: 700;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+.mascotte-fermer:hover { background: #96621f; }
+@keyframes mascotte-pop {
+  from { transform: rotate(-1.2deg) translateY(6px) scale(0.97); opacity: 0.4; }
+  to { transform: rotate(-1.2deg); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mascotte-bulle { transform: rotate(-1.2deg); }
+}
+@media (max-width: 640px) {
+  .mascotte { bottom: 30px; }
+  .mascotte-bulle { max-width: 172px; padding: 9px 28px 9px 11px; }
+  .mascotte-texte { font-size: 0.86rem; line-height: 1.35; }
+  .mascotte-reponse, .mascotte-parler { font-size: 0.85rem; padding: 6px 9px; }
+  .mascotte-choix { gap: 6px; margin-top: 8px; }
+  .mascotte-parler { margin-top: 8px; }
+}
