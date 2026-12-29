@@ -15,6 +15,7 @@
     "Salle 03 : Subnautica. Retiens ton souffle, on plonge.",
     "Salle 04 : The Forest ! La porte est encore fermée, mais sens-tu l'odeur des pins ?",
     "Trois nouvelles salles se préparent : Sons Of The Forest, Phasmophobia et Helldivers 2. Le musée grandit !",
+    "Cinq nouvelles ailes en préparation : Expedition 33, The Last of Us, ARC Raiders, Grounded et Terraria. Douze salles, voyageur !",
     "J'ai cartographié tout le musée. Enfin, presque. Il grandit tout le temps.",
     "Mon sac contient une carte, une lanterne, et beaucoup trop de snacks.",
     "Astuce : clique sur le panneau du centre pour entrer directement sur le site.",

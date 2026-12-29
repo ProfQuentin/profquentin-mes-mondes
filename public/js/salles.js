@@ -19,7 +19,9 @@
       url: null — affiche « Bientôt », aucun lien.
    6. 🌲 OUVRIR UNE SALLE « BIENTÔT » (04 The Forest,
       05 Sons Of The Forest, 06 Phasmophobia,
-      07 Helldivers 2) quand le site de Quentin existera :
+      07 Helldivers 2, 08 Clair Obscur: Expedition 33,
+      09 The Last of Us, 10 ARC Raiders, 11 Grounded,
+      12 Terraria) quand le site de Quentin existera :
       dans son bloc ci-dessous, mets l'adresse du site
       dans url (remplace null) et passe bientot à false
       (ou retire la ligne). C'est tout : le panneau, le
@@ -149,6 +151,96 @@ const SALLES = [
     logo: "img/logo-helldivers-2.webp",
     logoAlt: "Logo officiel de Helldivers 2",
     fond: "img/salle-helldivers-2.webp",
+  },
+  {
+    id: "expedition-33",
+    numero: "08",
+    nom: "Expedition 33",
+    jeu: "Clair Obscur: Expedition 33",
+    accroche: "L'expédition de Lumière — bientôt",
+    description:
+      "La Salle 08 du musée : Clair Obscur: Expedition 33, l'expédition de Quentin contre la Peintresse. " +
+      "Le panneau est accroché, il ne reste plus qu'à ouvrir la porte quand son site sera prêt.",
+    points: [],
+    url: null,
+    bientot: true,
+    couleur: "lumiere",
+    typo: "typo-expedition",
+    logo: "img/logo-expedition-33.webp",
+    logoAlt: "Logo officiel de Clair Obscur: Expedition 33",
+    fond: "img/salle-expedition-33.webp",
+  },
+  {
+    id: "the-last-of-us",
+    numero: "09",
+    nom: "The Last of Us",
+    jeu: "The Last of Us Part I et Part II",
+    accroche: "Part I et Part II — bientôt",
+    description:
+      "La Salle 09 du musée : The Last of Us, les voyages de Joel et Ellie racontés par Quentin, " +
+      "Part I et Part II réunis dans une seule salle. Le panneau est accroché, la porte ouvrira bientôt.",
+    points: [],
+    url: null,
+    bientot: true,
+    couleur: "cordyceps",
+    typo: "typo-tlou",
+    logo: "img/logo-the-last-of-us.webp",
+    logoAlt: "Logo officiel de The Last of Us",
+    fond: "img/salle-the-last-of-us.webp",
+  },
+  {
+    id: "arc-raiders",
+    numero: "10",
+    nom: "ARC Raiders",
+    jeu: "ARC Raiders",
+    accroche: "Extraction en surface — bientôt",
+    description:
+      "La Salle 10 du musée : ARC Raiders, les sorties en surface de Quentin face aux machines. " +
+      "Le panneau est accroché, il ne reste plus qu'à ouvrir la porte quand son site sera prêt.",
+    points: [],
+    url: null,
+    bientot: true,
+    couleur: "arc",
+    typo: "typo-arc",
+    logo: "img/logo-arc-raiders.webp",
+    logoAlt: "Logo officiel de ARC Raiders",
+    fond: "img/salle-arc-raiders.webp",
+  },
+  {
+    id: "grounded",
+    numero: "11",
+    nom: "Grounded",
+    jeu: "Grounded et Grounded 2",
+    accroche: "Grounded 1 et 2 — bientôt",
+    description:
+      "La Salle 11 du musée : Grounded et Grounded 2, la survie miniature de Quentin dans le jardin " +
+      "et le parc, réunis dans une seule salle. Le panneau est accroché, la porte ouvrira bientôt.",
+    points: [],
+    url: null,
+    bientot: true,
+    couleur: "jardin",
+    typo: "typo-grounded",
+    logo: "img/logo-grounded.webp",
+    logoAlt: "Logo officiel de Grounded 2",
+    fond: "img/salle-grounded.webp",
+  },
+  {
+    id: "terraria",
+    numero: "12",
+    nom: "Terraria",
+    jeu: "Terraria",
+    accroche: "Creuser et construire — bientôt",
+    description:
+      "La Salle 12 du musée : Terraria, les mondes en 2D de Quentin, de la première cabane " +
+      "aux boss du Hardmode. Le panneau est accroché, il ne reste plus qu'à ouvrir la porte quand son site sera prêt.",
+    points: [],
+    url: null,
+    bientot: true,
+    couleur: "terraria",
+    typo: "typo-terraria",
+    logo: "img/logo-terraria.webp",
+    logoAlt: "Logo officiel de Terraria",
+    fond: "img/salle-terraria.webp",
   },
   {
     id: "minecraft",
