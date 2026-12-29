@@ -139,6 +139,7 @@
 
   function phraseAmbiance() {
     if (enDialogue || ferme) return;
+    document.dispatchEvent(new CustomEvent("mascotte:ambiance"));
     derniereAmbiance = tirer(AMBIANCE, derniereAmbiance);
     dire(AMBIANCE[derniereAmbiance]);
     choixEl.innerHTML = "";
@@ -147,6 +148,7 @@
 
   function lancerDialogue() {
     if (ferme) return;
+    document.dispatchEvent(new CustomEvent("mascotte:dialogue"));
     enDialogue = true;
     clearTimeout(minuteur);
     dernierDialogue = tirer(DIALOGUES, dernierDialogue);
@@ -160,6 +162,7 @@
       b.className = "mascotte-reponse";
       b.textContent = (i === 0 ? "A · " : "B · ") + reponse;
       b.addEventListener("click", function () {
+        document.dispatchEvent(new CustomEvent("mascotte:reponse"));
         dire(d.r[i]);
         choixEl.innerHTML = "";
         var merci = document.createElement("button");
@@ -208,16 +211,4 @@
   derniereAmbiance = 0;
   programmer();
 
-  /* Inclinaison 3D subtile : il suit doucement le pointeur / le doigt */
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && personnage) {
-    var scene = document.querySelector(".scene");
-    var cible = scene || document;
-    cible.addEventListener("pointermove", function (e) {
-      var r = personnage.getBoundingClientRect();
-      var dx = (e.clientX - (r.left + r.width / 2)) / Math.max(window.innerWidth, 1);
-      var dy = (e.clientY - (r.top + r.height / 2)) / Math.max(window.innerHeight, 1);
-      personnage.style.setProperty("--exp-ry", (Math.max(-1, Math.min(1, dx * 2)) * 7).toFixed(2) + "deg");
-      personnage.style.setProperty("--exp-rx", (Math.max(-1, Math.min(1, dy * 2)) * -4).toFixed(2) + "deg");
-    }, { passive: true });
-  }
 })();

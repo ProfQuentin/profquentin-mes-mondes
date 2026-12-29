@@ -643,47 +643,142 @@ html.intro-active { overflow: hidden; }
   .mascotte-bulle { margin-bottom: 8px; }
 }
 
-/* ---------- Explorateur animé : idle, lanterne, profondeur ---------- */
+/* ---------- Explorateur hybride : photo fidèle, animations vivantes ---------- */
+.mascotte { max-width: min(620px, 96vw); bottom: 46px; }
+.mascotte-bulle { margin-bottom: 6px; }
+.mascotte-bulle { flex: 0 0 260px; width: 260px; }
 .mascotte-personnage {
   position: relative;
+  height: clamp(258px, 42vh, 350px);
+  aspect-ratio: 780 / 864;
   transform-origin: 50% 100%;
-  animation: explorateur-idle 4.6s ease-in-out infinite;
+  perspective: 720px;
+  animation: none;
+  will-change: transform;
+}
+.mascotte-corps {
+  position: absolute; inset: 0; z-index: 2; display: block;
+  transform-origin: 50% 100%;
+  animation: explorateur-idle 4.8s ease-in-out infinite;
   will-change: transform;
 }
 .mascotte-personnage img {
-  transform: perspective(520px) rotateY(var(--exp-ry, 0deg)) rotateX(var(--exp-rx, 0deg));
-  transition: transform 0.35s ease-out;
+  display: block; width: 100%; height: 100%; object-fit: contain;
+  transform: translateX(var(--exp-x, 0px)) perspective(680px)
+    rotateY(var(--exp-ry, 0deg)) rotateX(var(--exp-rx, 0deg));
+  transition: transform 0.38s ease-out;
   transform-origin: 50% 88%;
+  user-select: none; -webkit-user-drag: none;
 }
-/* Halo de la lanterne (à droite du personnage) */
-.mascotte-personnage::before {
-  content: ""; position: absolute; z-index: 1; pointer-events: none;
-  right: -6%; top: 30%; width: 52%; aspect-ratio: 1;
-  background: radial-gradient(circle, rgba(255,196,92,0.55) 0%, rgba(255,170,60,0.22) 42%, transparent 70%);
+/* Halo de la lanterne, placé sur la lanterne de la photo (à droite). */
+.mascotte-halo {
+  position: absolute; z-index: 3; pointer-events: none;
+  right: -4%; top: 27%; width: 46%; aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(255,205,105,0.62) 0%, rgba(255,170,60,0.24) 42%, transparent 70%);
   border-radius: 50%; mix-blend-mode: screen;
   animation: lanterne-pulse 2.8s ease-in-out infinite;
 }
-/* Ombre au sol qui respire avec lui */
-.mascotte-personnage::after {
-  content: ""; position: absolute; z-index: -1; pointer-events: none;
-  left: 12%; right: 8%; bottom: -4px; height: 16px;
-  background: radial-gradient(ellipse at center, rgba(0,0,0,0.62) 0%, transparent 68%);
+/* Ombre au sol, synchronisée avec le corps. */
+.mascotte-ombre {
+  position: absolute; z-index: 1; pointer-events: none;
+  left: 10%; right: 5%; bottom: -5px; height: 20px;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.66) 0%, transparent 68%);
   border-radius: 50%;
-  animation: explorateur-ombre 4.6s ease-in-out infinite;
+  animation: explorateur-ombre 4.8s ease-in-out infinite;
 }
 @keyframes explorateur-idle {
   0%, 100% { transform: translateY(0) rotate(0deg) scaleY(1); }
-  50% { transform: translateY(-5px) rotate(-0.7deg) scaleY(1.012); }
+  50% { transform: translateY(-6px) rotate(-0.8deg) scaleY(1.012); }
 }
 @keyframes explorateur-ombre {
-  0%, 100% { transform: scaleX(1); opacity: 0.9; }
-  50% { transform: scaleX(0.86); opacity: 0.62; }
+  0%, 100% { transform: scaleX(1); opacity: 0.92; }
+  50% { transform: scaleX(0.86); opacity: 0.64; }
 }
 @keyframes lanterne-pulse {
   0%, 100% { opacity: 0.72; transform: scale(0.94); }
-  50% { opacity: 1; transform: scale(1.1); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+
+/* Gestes ponctuels, déclenchés par js/explorateur-hybride.js. */
+.mascotte-personnage.anim-accueil .mascotte-corps {
+  animation: explorateur-accueil 1.5s ease-in-out;
+}
+.mascotte-personnage.anim-accueil .mascotte-ombre {
+  animation: explorateur-ombre-saut 1.5s ease-in-out;
+}
+@keyframes explorateur-accueil {
+  0% { transform: translateY(0) rotate(0deg); }
+  28% { transform: translateY(-18px) rotate(-3deg) scale(1.025); }
+  52% { transform: translateY(0) rotate(2deg); }
+  72% { transform: translateY(-8px) rotate(-1.2deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+.mascotte-personnage.anim-saut .mascotte-corps {
+  animation: explorateur-saut 1.05s cubic-bezier(.28,.72,.32,1);
+}
+.mascotte-personnage.anim-saut .mascotte-ombre {
+  animation: explorateur-ombre-saut 1.05s ease-in-out;
+}
+@keyframes explorateur-saut {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  18% { transform: translateY(5px) scaleY(0.965); }
+  48% { transform: translateY(-34px) rotate(-2deg) scaleY(1.025); }
+  74% { transform: translateY(0) scaleY(0.98); }
+}
+@keyframes explorateur-ombre-saut {
+  0%, 100% { transform: scaleX(1); opacity: 0.92; }
+  48% { transform: scaleX(0.62); opacity: 0.42; }
+}
+.mascotte-personnage.anim-danse .mascotte-corps {
+  animation: explorateur-danse 2.4s ease-in-out;
+}
+.mascotte-personnage.anim-danse .mascotte-halo {
+  animation: lanterne-pulse 0.8s ease-in-out 3;
+}
+@keyframes explorateur-danse {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  14% { transform: translateY(-10px) translateX(-7px) rotate(-4deg); }
+  30% { transform: translateY(0) translateX(6px) rotate(4deg); }
+  46% { transform: translateY(-13px) translateX(-6px) rotate(-4.5deg); }
+  62% { transform: translateY(0) translateX(7px) rotate(4.5deg); }
+  78% { transform: translateY(-8px) rotate(-2deg); }
+}
+.mascotte-personnage.anim-carte .mascotte-corps {
+  animation: explorateur-carte 2.1s ease-in-out;
+}
+@keyframes explorateur-carte {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  28%, 68% { transform: rotate(3.4deg) translateY(7px) scale(1.018); }
+  48% { transform: rotate(2.4deg) translateY(5px) scale(1.018); }
+}
+.mascotte-personnage.anim-montre .mascotte-corps {
+  animation: explorateur-montre 1.9s ease-in-out;
+}
+@keyframes explorateur-montre {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  30%, 72% { transform: translateX(-18px) rotate(-4.2deg); }
+  50% { transform: translateX(-22px) rotate(-5deg) translateY(-4px); }
+}
+.mascotte-personnage.anim-balancement .mascotte-corps {
+  animation: explorateur-balancement 2.2s ease-in-out;
+}
+@keyframes explorateur-balancement {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  25% { transform: rotate(-3.2deg) translateY(-5px); }
+  55% { transform: rotate(3.2deg) translateY(-5px); }
+  80% { transform: rotate(-1.4deg) translateY(-2px); }
+}
+
+@media (max-width: 640px) {
+  .mascotte { bottom: 42px; right: 0; max-width: 98vw; gap: 2px; }
+  .mascotte-personnage { height: 194px; }
+  .mascotte-bulle { flex: 0 1 auto; width: auto; max-width: 178px; margin-bottom: 4px; }
+}
+@media (max-width: 380px) {
+  .mascotte-personnage { height: 188px; }
+  .mascotte-bulle { max-width: 178px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mascotte-personnage, .mascotte-personnage::before, .mascotte-personnage::after { animation: none; }
+  .mascotte-corps, .mascotte-halo, .mascotte-ombre { animation: none !important; }
   .mascotte-personnage img { transform: none; transition: none; }
 }
