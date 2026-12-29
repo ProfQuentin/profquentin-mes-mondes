@@ -17,11 +17,13 @@
       élégante du musée).
    5. Pour une salle pas encore ouverte : bientot: true et
       url: null — affiche « Bientôt », aucun lien.
-   6. 🌲 OUVRIR LA SALLE 04 THE FOREST quand le site de
-      Quentin existera : dans son bloc ci-dessous, mets
-      l'adresse du site dans url (remplace null) et passe
-      bientot à false (ou retire la ligne). C'est tout :
-      le panneau, le menu et la recherche suivent tout seuls.
+   6. 🌲 OUVRIR UNE SALLE « BIENTÔT » (04 The Forest,
+      05 Sons Of The Forest, 06 Phasmophobia,
+      07 Helldivers 2) quand le site de Quentin existera :
+      dans son bloc ci-dessous, mets l'adresse du site
+      dans url (remplace null) et passe bientot à false
+      (ou retire la ligne). C'est tout : le panneau, le
+      menu, la recherche et le compteur suivent tout seuls.
 
    Ordre du tableau = ordre de rotation du carrousel.
    Au départ, la première salle est au centre, la dernière
@@ -93,6 +95,60 @@ const SALLES = [
     logo: "img/logo-the-forest.webp",
     logoAlt: "Logo officiel de The Forest",
     fond: "img/salle-the-forest.webp",
+  },
+  {
+    id: "sons-of-the-forest",
+    numero: "05",
+    nom: "Sons Of The Forest",
+    jeu: "Sons Of The Forest",
+    accroche: "Survie sur l'île — bientôt",
+    description:
+      "La Salle 05 du musée : Sons Of The Forest, la survie sur l'île sombre de Quentin. " +
+      "Le panneau est accroché, il ne reste plus qu'à ouvrir la porte quand son site sera prêt.",
+    points: [],
+    url: null,
+    bientot: true,
+    couleur: "ile",
+    typo: "typo-sons",
+    logo: "img/logo-sons-of-the-forest.webp",
+    logoAlt: "Logo officiel de Sons Of The Forest",
+    fond: "img/salle-sons-of-the-forest.webp",
+  },
+  {
+    id: "phasmophobia",
+    numero: "06",
+    nom: "Phasmophobia",
+    jeu: "Phasmophobia",
+    accroche: "Chasse aux fantômes — bientôt",
+    description:
+      "La Salle 06 du musée : Phasmophobia, l'enquête paranormale de Quentin. " +
+      "Le panneau est accroché, il ne reste plus qu'à ouvrir la porte quand son site sera prêt.",
+    points: [],
+    url: null,
+    bientot: true,
+    couleur: "nuit",
+    typo: "typo-phasmo",
+    logo: "img/logo-phasmophobia.webp",
+    logoAlt: "Logo officiel de Phasmophobia",
+    fond: "img/salle-phasmophobia.webp",
+  },
+  {
+    id: "helldivers-2",
+    numero: "07",
+    nom: "Helldivers 2",
+    jeu: "Helldivers 2",
+    accroche: "Pour la Super Terre — bientôt",
+    description:
+      "La Salle 07 du musée : Helldivers 2, la défense de la Super Terre par Quentin. " +
+      "Le panneau est accroché, il ne reste plus qu'à ouvrir la porte quand son site sera prêt.",
+    points: [],
+    url: null,
+    bientot: true,
+    couleur: "superterre",
+    typo: "typo-helldivers",
+    logo: "img/logo-helldivers-2.webp",
+    logoAlt: "Logo officiel de Helldivers 2",
+    fond: "img/salle-helldivers-2.webp",
   },
   {
     id: "minecraft",

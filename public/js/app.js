@@ -247,7 +247,7 @@
   var panneauOuvert = false;
   var dernierFocus = null;
 
-  var COULEURS = { orange: "#d97a36", vert: "#4d8a52", turquoise: "#2e8aa6", violet: "#8a6bb8", rouge: "#c0554a", foret: "#7a9a3d" };
+  var COULEURS = { orange: "#d97a36", vert: "#4d8a52", turquoise: "#2e8aa6", violet: "#8a6bb8", rouge: "#c0554a", foret: "#7a9a3d", ile: "#b83a2a", nuit: "#5a6b8a", superterre: "#e8b91a" };
 
   function remplirPanneau(filtre) {
     var q = normaliser(filtre || "").trim();

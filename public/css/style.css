@@ -320,6 +320,9 @@ a.panneau-item:hover {
 .carte-salle[data-couleur="violet"] { --c: var(--violet); }
 .carte-salle[data-couleur="rouge"] { --c: var(--rouge); }
 .carte-salle[data-couleur="foret"] { --c: #7a9a3d; }
+.carte-salle[data-couleur="ile"] { --c: #b83a2a; }
+.carte-salle[data-couleur="nuit"] { --c: #5a6b8a; }
+.carte-salle[data-couleur="superterre"] { --c: #e8b91a; }
 .carte-salle.est-bientot { cursor: default; border-style: dashed; }
 .carte-fond { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.5; }
 .carte-salle[data-couleur="orange"] { background: linear-gradient(180deg, #7a3c14, #3a1e0c 58%, #241207); }
@@ -329,6 +332,12 @@ a.panneau-item:hover {
 .carte-salle[data-couleur="rouge"] { background: linear-gradient(180deg, #5e231d, #38120f 58%, #220a08); }
 .carte-salle[data-couleur="foret"] { background: linear-gradient(180deg, #1d3a24, #12261a 52%, #0a1710); }
 .carte-salle[data-couleur="foret"] .carte-fond { opacity: 0.62; }
+.carte-salle[data-couleur="ile"] { background: linear-gradient(180deg, #14302a, #0c211d 52%, #07140f); }
+.carte-salle[data-couleur="ile"] .carte-fond { opacity: 0.6; }
+.carte-salle[data-couleur="nuit"] { background: linear-gradient(180deg, #131826, #0b0f1a 52%, #05070d); }
+.carte-salle[data-couleur="nuit"] .carte-fond { opacity: 0.66; }
+.carte-salle[data-couleur="superterre"] { background: linear-gradient(180deg, #2e2408, #1c1605 52%, #100c03); }
+.carte-salle[data-couleur="superterre"] .carte-fond { opacity: 0.58; }
 .carte-voile {
   position: absolute; inset: 0;
   background:
@@ -365,6 +374,9 @@ a.panneau-item:hover {
 .carte-nom.typo-minecraft { font-family: "Silkscreen", "Courier New", monospace; font-size: clamp(0.98rem, 1.5vw, 1.22rem); }
 .carte-nom.typo-subnautica { font-family: "Days One", "Trebuchet MS", sans-serif; font-size: clamp(1.25rem, 2vw, 1.6rem); }
 .carte-nom.typo-forest { font-family: "Saira Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: 0.14em; font-size: clamp(1.5rem, 2.4vw, 2rem); color: #f2c230; }
+.carte-nom.typo-sons { font-family: "Saira Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: 0.08em; font-size: clamp(1.15rem, 1.9vw, 1.55rem); color: #ff5a3c; }
+.carte-nom.typo-phasmo { font-family: var(--serif); text-transform: uppercase; letter-spacing: 0.16em; font-size: clamp(1.05rem, 1.8vw, 1.45rem); color: #e8ecf4; }
+.carte-nom.typo-helldivers { font-family: "Saira Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: 0.1em; font-size: clamp(1.4rem, 2.3vw, 1.9rem); color: #ffd21a; }
 .carte-accroche { margin: 8px 0 18px; color: #e8dcc2; font-size: 0.94rem; white-space: nowrap; text-shadow: 0 2px 10px rgba(0,0,0,0.85); }
 .carte-bouton {
   margin-top: auto; min-height: 52px; padding: 12px 22px; white-space: nowrap;
@@ -437,6 +449,9 @@ a.panneau-item:hover {
 .mini-carte[data-couleur="violet"] { --c: var(--violet); }
 .mini-carte[data-couleur="rouge"] { --c: var(--rouge); }
 .mini-carte[data-couleur="foret"] { --c: #7a9a3d; }
+.mini-carte[data-couleur="ile"] { --c: #b83a2a; }
+.mini-carte[data-couleur="nuit"] { --c: #5a6b8a; }
+.mini-carte[data-couleur="superterre"] { --c: #e8b91a; }
 .mini-carte::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: var(--c); }
 .mini-carte .plaque { align-self: flex-start; margin-top: 4px; }
 .mini-carte h3 { margin: 6px 0 0; font-family: var(--serif); font-size: 1.45rem; }
@@ -445,6 +460,12 @@ a.panneau-item:hover {
 .mini-carte h3.typo-subnautica { font-family: "Days One", "Trebuchet MS", sans-serif; font-size: 1.3rem; }
 .mini-carte h3.typo-forest { font-family: "Saira Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: 0.12em; font-size: 1.7rem; color: #f2c230; }
 .panneau-item .panneau-nom.typo-forest { font-family: "Saira Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: 0.1em; font-size: 1.3rem; }
+.mini-carte h3.typo-sons { font-family: "Saira Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: 0.08em; font-size: 1.5rem; color: #ff5a3c; }
+.mini-carte h3.typo-phasmo { text-transform: uppercase; letter-spacing: 0.14em; font-size: 1.25rem; }
+.mini-carte h3.typo-helldivers { font-family: "Saira Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: 0.1em; font-size: 1.6rem; color: #ffd21a; }
+.panneau-item .panneau-nom.typo-sons { font-family: "Saira Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: 0.06em; font-size: 1.15rem; }
+.panneau-item .panneau-nom.typo-phasmo { text-transform: uppercase; letter-spacing: 0.12em; font-size: 1.05rem; }
+.panneau-item .panneau-nom.typo-helldivers { font-family: "Saira Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: 0.08em; font-size: 1.25rem; }
 .mini-carte p { margin: 0; color: var(--texte-doux); line-height: 1.55; }
 .mini-actions { margin-top: auto; padding-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; }
 .bouton {
@@ -512,6 +533,12 @@ a.panneau-item:hover {
   .carte-nom.typo-minecraft { font-size: 0.94rem; }
   .carte-nom.typo-subnautica { font-size: 1.24rem; }
   .carte-nom.typo-forest { font-size: 1.5rem; }
+  .carte-nom.typo-sons { font-size: 1.08rem; }
+  .carte-nom.typo-phasmo { font-size: 0.98rem; }
+  .carte-nom.typo-helldivers { font-size: 1.35rem; }
+  /* 7 salles : points compacts décalés à gauche, hors de la bulle */
+  .points { left: 42%; gap: 0; padding: 2px 8px; }
+  .point { width: 34px; height: 40px; }
   .carte-accroche { font-size: 0.86rem; }
   .carte-bouton { font-size: 0.92rem; padding: 11px 18px; }
   .fleche { width: 56px; height: 56px; top: 42%; }
@@ -840,7 +867,7 @@ html.intro-active { overflow: hidden; }
   .mascotte-bulle { transform: rotate(-1.2deg); }
 }
 @media (max-width: 640px) {
-  .mascotte { bottom: 30px; }
+  .mascotte { bottom: 66px; } /* au-dessus des 7 points du carrousel */
   .mascotte-bulle { max-width: 172px; padding: 9px 28px 9px 11px; }
   .mascotte-texte { font-size: 0.86rem; line-height: 1.35; }
   .mascotte-reponse, .mascotte-parler { font-size: 0.85rem; padding: 6px 9px; }
