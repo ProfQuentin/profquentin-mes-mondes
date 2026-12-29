@@ -93,56 +93,59 @@ button { font-family: inherit; cursor: pointer; }
 }
 .lien-evitement:focus { left: 12px; top: 12px; }
 
-/* ---------- En-tête : nom centré, bouton ⋯ ---------- */
+/* ---------- En-tête « Musée moderne, verre sombre » (DA n°2) ----------
+   Verre fumé flouté, typographie fine espacée, boutons fantômes
+   translucides, icônes laiton sur mesure (arches / manette). */
 .barre-nav {
   position: sticky; top: 0; z-index: 100;
   min-height: calc(var(--hauteur-nav) + env(safe-area-inset-top, 0px));
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
   gap: 8px;
   /* viewport-fit=cover : l'en-tête remplit la zone de la barre
-     d'état (brun-noir, pas blanc) sans que le contenu passe
+     d'état (verre sombre, pas blanc) sans que le contenu passe
      sous l'encoche */
   padding: calc(10px + env(safe-area-inset-top, 0px))
            max(clamp(12px, 3vw, 32px), env(safe-area-inset-right, 0px))
            10px
            max(clamp(12px, 3vw, 32px), env(safe-area-inset-left, 0px));
-  background: rgba(18, 14, 11, 0.94);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--bordure);
+  background: rgba(16, 18, 22, 0.55);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25);
+  backdrop-filter: blur(16px) saturate(1.25);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.35);
 }
-/* Bouton « ⋯ Salles » : plaque de laiton ovale gravée */
-.bouton-points {
-  justify-self: start; position: relative;
+/* Boutons fantômes translucides, communs Salles et Chevalier Doré */
+.bouton-points, .bouton-jeu {
   display: inline-flex; align-items: center; gap: 9px;
-  min-height: 48px; padding: 6px 22px 6px 18px;
-  background:
-    linear-gradient(180deg, #f0d48e 0%, #d9b264 34%, #b98c3e 62%, #e3c37c 100%);
-  color: #2b1d0c; border: 1px solid #7c5a20; border-radius: 999px;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 248, 220, 0.85),
-    inset 0 -2px 4px rgba(90, 60, 14, 0.55),
-    inset 0 0 0 3px rgba(124, 90, 32, 0.35),
-    0 6px 16px rgba(0, 0, 0, 0.45);
-  font-family: var(--serif); font-size: 1.06rem; font-weight: 700; letter-spacing: 0.03em;
-  text-shadow: 0 1px 0 rgba(255, 244, 205, 0.7);
-  transition: filter 0.2s, transform 0.2s;
+  min-height: 46px; padding: 8px 20px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #f2ead8; border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  font-family: var(--sans); font-size: 0.95rem; font-weight: 300;
+  letter-spacing: 0.08em; white-space: nowrap; text-decoration: none;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
 }
-.bouton-points:hover { filter: brightness(1.07); }
-.bouton-points:active { transform: translateY(1px); }
-.points-icone { font-size: 1.55rem; line-height: 0.6; letter-spacing: 1px; color: #4a3310; }
+.bouton-points { justify-self: start; }
+.bouton-jeu { justify-self: end; }
+.bouton-points:hover, .bouton-jeu:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(230, 201, 138, 0.55);
+}
+.bouton-points:active, .bouton-jeu:active { transform: translateY(1px); }
+/* Icônes sur mesure dans la DA du musée : trait laiton fin */
+.icone-entete { color: var(--laiton-clair); flex: none; display: block; }
+.bouton-jouer { display: inline-flex; align-items: center; gap: 9px; }
+.bouton-jouer .icone-entete { color: inherit; }
 .marque {
   justify-self: center;
-  display: inline-flex; align-items: center; gap: 12px;
-  color: var(--texte); text-decoration: none; text-align: center;
-  font-family: "Limelight", var(--serif); font-size: clamp(0.92rem, 2.9vw, 1.32rem); font-weight: 400;
-  letter-spacing: 0.045em; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 13px;
+  color: #f2ead8; text-decoration: none; text-align: center;
+  font-family: var(--sans); font-size: clamp(0.92rem, 2.6vw, 1.28rem);
+  font-weight: 300; letter-spacing: 0.22em; text-transform: uppercase;
+  white-space: nowrap;
 }
-.marque img { border-radius: 50%; border: 1px solid var(--bordure); flex: none; }
-.marque span {
-  background: linear-gradient(180deg, #f4dd9a 0%, #d9b264 45%, #a97e35 78%, #e8cb8a 100%);
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent; color: transparent;
-  filter: drop-shadow(0 1px 1px rgba(0,0,0,0.65));
+.marque img {
+  border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.3); flex: none;
 }
 .marque em { font-style: normal; }
 
@@ -544,8 +547,8 @@ a.panneau-item:hover {
 @media (max-width: 640px) {
   :root { --hauteur-nav: 64px; }
   .points-libelle { display: none; }
-  .bouton-points { padding: 6px 14px; }
-  .marque { font-size: 0.86rem; gap: 8px; letter-spacing: 0.03em; }
+  .bouton-points, .bouton-jeu { padding: 7px 13px; min-height: 44px; }
+  .marque { font-size: 0.8rem; gap: 8px; letter-spacing: 0.14em; }
   .marque img { width: 30px; height: 30px; }
   .scene { min-height: 540px; }
   .scene-fond { background-image: url("../img/hall-telephone.webp"); background-position: center 38%; }
@@ -609,18 +612,11 @@ html.intro-active { overflow: hidden; }
 }
 .intro-bouton:hover { filter: brightness(1.07); }
 
-/* ---------- Bouton jeu dans l'en-tête ---------- */
-.bouton-jeu {
-  justify-self: end; display: inline-flex; align-items: center; gap: 7px;
-  color: var(--laiton-clair); text-decoration: none; font-weight: 700;
-  border: 1px solid var(--laiton); border-radius: 999px; padding: 8px 15px;
-  background: rgba(201,162,94,0.12); white-space: nowrap; touch-action: manipulation;
-}
-.bouton-jeu:hover { background: rgba(201,162,94,0.26); }
+/* ---------- Bouton jeu dans l'en-tête : libellés responsive ---------- */
 @media (max-width: 640px) {
   .bouton-jeu .jeu-libelle-long { display: none; }
-  .bouton-jeu { padding: 7px 11px; font-size: 0.92rem; }
 }
+@media (min-width: 641px) { .bouton-jeu .jeu-libelle-court { display: none; } }
 
 /* ---------- Mascotte explorateur ---------- */
 .mascotte {
@@ -696,10 +692,10 @@ html.intro-active { overflow: hidden; }
 
 /* En-tête mobile avec bouton jeu : titre entier, rien de coupé */
 @media (max-width: 640px) {
-  .marque { font-size: 0.78rem; gap: 6px; }
-  .marque img { width: 26px; height: 26px; }
+  .marque { font-size: 0.72rem; gap: 7px; letter-spacing: 0.11em; }
+  .marque img { width: 27px; height: 27px; }
   .bouton-jeu .jeu-libelle-court { display: none; }
-  .bouton-jeu { padding: 6px 10px; }
+  .bouton-points, .bouton-jeu { padding: 6px 11px; gap: 0; }
   .mascotte { bottom: 74px; }
   .mascotte-personnage img { height: 118px; }
   .mascotte-bulle { max-width: 205px; }

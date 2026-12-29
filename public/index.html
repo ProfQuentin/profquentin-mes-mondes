@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>ProfQuentin - Mes Mondes</title>
   <meta name="description" content="ProfQuentin — Mes mondes : le musée personnel de Quentin, qui réunit tous ses sites de jeux vidéo. Satisfactory, La Bibliothèque Minecraft, Subnautica, et bientôt The Forest, Sons Of The Forest, Phasmophobia, Helldivers 2, Clair Obscur: Expedition 33, The Last of Us, ARC Raiders, Grounded, Terraria… et les prochains mondes à venir.">
-  <meta name="theme-color" content="#171310">
+  <meta name="theme-color" content="#101216">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -46,13 +46,20 @@
     </div>
   </div>
 
-  <!-- En-tête : nom du site centré, bouton « ⋯ » pour trouver un site
+  <!-- En-tête verre sombre : nom du site centré, bouton Salles (arches) pour trouver un site
        (pensé pour 50 jeux : aucun nom de jeu dans la barre du haut) -->
   <header class="barre-nav">
     <button class="bouton-points" type="button" id="bouton-menu-salles"
             aria-haspopup="dialog" aria-expanded="false" aria-controls="panneau-salles"
             title="Toutes les salles : trouver un site de jeu">
-      <span class="points-icone" aria-hidden="true">⋯</span>
+      <svg class="icone-entete icone-salles" viewBox="0 0 36 26" width="30" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2.5 23.5h31"/>
+        <path d="M5 23.5V12.5a4 4 0 0 1 8 0v11"/>
+        <path d="M23 23.5V12.5a4 4 0 0 1 8 0v11"/>
+        <path d="M13.5 23.5V9a4.5 4.5 0 0 1 9 0v14.5"/>
+        <circle cx="18" cy="5.2" r="1.15" fill="currentColor" stroke="none"/>
+        <path d="M18 15.2v5.1"/>
+      </svg>
       <span class="points-libelle">Salles</span>
     </button>
 
@@ -62,7 +69,14 @@
     </a>
 
     <a class="bouton-jeu" href="jeu.html" title="Jouer au Chevalier Doré, le jeu du musée">
-      <span aria-hidden="true">⚔️</span><span class="jeu-libelle-long">Chevalier Doré</span><span class="jeu-libelle-court">Jeu</span>
+      <svg class="icone-entete icone-manette" viewBox="0 0 40 26" width="32" height="21" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11.5 4.5h17a7 7 0 0 1 6.9 8.1l-.9 4.6a4.6 4.6 0 0 1-7.8 2.4l-1.9-2.1H15.2l-1.9 2.1a4.6 4.6 0 0 1-7.8-2.4l-.9-4.6A7 7 0 0 1 11.5 4.5Z"/>
+        <path d="M11 9.8v5.4M8.3 12.5h5.4"/>
+        <circle cx="28.6" cy="9.9" r="1.15" fill="currentColor" stroke="none"/>
+        <circle cx="31.6" cy="12.9" r="1.15" fill="currentColor" stroke="none"/>
+        <circle cx="25.6" cy="12.9" r="1.15" fill="currentColor" stroke="none"/>
+        <path d="m20 9.2 1.7 1.7L20 12.6l-1.7-1.7Z" fill="currentColor" stroke="none"/>
+      </svg><span class="jeu-libelle-long">Chevalier Doré</span><span class="jeu-libelle-court">Jeu</span>
     </a>
   </header>
 
@@ -173,7 +187,14 @@
            5 vagues, et affronte le Chevalier Noir toutes les 10 vagues.
            Joystick tactile sur téléphone, ZQSD ou flèches sur PC.</p>
         <div class="mini-actions">
-          <a class="bouton bouton-plein" href="jeu.html">Jouer ⚔️</a>
+          <a class="bouton bouton-plein bouton-jouer" href="jeu.html">Jouer <svg class="icone-entete icone-manette" viewBox="0 0 40 26" width="26" height="17" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11.5 4.5h17a7 7 0 0 1 6.9 8.1l-.9 4.6a4.6 4.6 0 0 1-7.8 2.4l-1.9-2.1H15.2l-1.9 2.1a4.6 4.6 0 0 1-7.8-2.4l-.9-4.6A7 7 0 0 1 11.5 4.5Z"/>
+        <path d="M11 9.8v5.4M8.3 12.5h5.4"/>
+        <circle cx="28.6" cy="9.9" r="1.15" fill="currentColor" stroke="none"/>
+        <circle cx="31.6" cy="12.9" r="1.15" fill="currentColor" stroke="none"/>
+        <circle cx="25.6" cy="12.9" r="1.15" fill="currentColor" stroke="none"/>
+        <path d="m20 9.2 1.7 1.7L20 12.6l-1.7-1.7Z" fill="currentColor" stroke="none"/>
+      </svg></a>
         </div>
       </article>
     </section>

@@ -49,22 +49,24 @@
   setInterval(memoriserPosition, 2000);
   window.addEventListener("pagehide", memoriserPosition);
 
-  /* ---------- Bouton son / muet, plaque de laiton ---------- */
+  /* ---------- Bouton son / muet, verre sombre assorti à l'en-tête ---------- */
   var style = document.createElement("style");
   style.textContent =
     ".bouton-musique{position:fixed;z-index:250;" +
     "left:max(14px,env(safe-area-inset-left));" +
     "bottom:max(14px,env(safe-area-inset-bottom));" +
     "width:48px;height:48px;border-radius:50%;cursor:pointer;" +
-    "display:flex;align-items:center;justify-content:center;font-size:1.15rem;" +
-    "color:#2b1d0c;border:1px solid #7c5a20;touch-action:manipulation;" +
-    "background:linear-gradient(180deg,#f0d48e 0%,#d9b264 34%,#b98c3e 62%,#e3c37c 100%);" +
-    "box-shadow:inset 0 1px 0 rgba(255,248,220,.85),inset 0 -2px 4px rgba(90,60,14,.55)," +
-    "inset 0 0 0 3px rgba(124,90,32,.35),0 6px 16px rgba(0,0,0,.45);" +
-    "transition:filter .2s,transform .2s,opacity .2s}" +
-    ".bouton-musique:hover{filter:brightness(1.07)}" +
+    "display:flex;align-items:center;justify-content:center;" +
+    "color:#e6c98a;border:1px solid rgba(255,255,255,.25);touch-action:manipulation;" +
+    "background:rgba(16,18,22,.55);" +
+    "-webkit-backdrop-filter:blur(16px) saturate(1.25);" +
+    "backdrop-filter:blur(16px) saturate(1.25);" +
+    "box-shadow:0 10px 32px rgba(0,0,0,.35);" +
+    "transition:background .2s,border-color .2s,transform .2s,opacity .2s}" +
+    ".bouton-musique:hover{background:rgba(255,255,255,.14);border-color:rgba(230,201,138,.55)}" +
     ".bouton-musique:active{transform:translateY(1px)}" +
-    ".bouton-musique.muet{opacity:.72;filter:saturate(.55)}";
+    ".bouton-musique.muet{opacity:.72}" +
+    ".bouton-musique svg{display:block}";
   document.head.appendChild(style);
 
   var bouton = document.createElement("button");
@@ -73,7 +75,9 @@
   document.body.appendChild(bouton);
 
   function majBouton() {
-    bouton.textContent = active ? "🔊" : "🔇";
+    bouton.innerHTML = active
+      ? '<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z" fill="currentColor" stroke="none"/><path d="M15.2 9.2a4 4 0 0 1 0 5.6M17.8 6.8a7.4 7.4 0 0 1 0 10.4"/></svg>'
+      : '<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z" fill="currentColor" stroke="none"/><path d="m15.5 9.5 5 5m0-5-5 5"/></svg>';
     bouton.classList.toggle("muet", !active);
     bouton.setAttribute("aria-pressed", active ? "true" : "false");
     bouton.setAttribute("aria-label",
