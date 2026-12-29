@@ -49,7 +49,7 @@
   setInterval(memoriserPosition, 2000);
   window.addEventListener("pagehide", memoriserPosition);
 
-  /* ---------- Bouton son / muet, verre sombre assorti à l'en-tête ---------- */
+  /* ---------- Bouton son / muet, médaillon laiton assorti à l'en-tête ---------- */
   var style = document.createElement("style");
   style.textContent =
     ".bouton-musique{position:fixed;z-index:250;" +
@@ -57,13 +57,11 @@
     "bottom:max(14px,env(safe-area-inset-bottom));" +
     "width:48px;height:48px;border-radius:50%;cursor:pointer;" +
     "display:flex;align-items:center;justify-content:center;" +
-    "color:#e6c98a;border:1px solid rgba(255,255,255,.25);touch-action:manipulation;" +
-    "background:rgba(16,18,22,.55);" +
-    "-webkit-backdrop-filter:blur(16px) saturate(1.25);" +
-    "backdrop-filter:blur(16px) saturate(1.25);" +
-    "box-shadow:0 10px 32px rgba(0,0,0,.35);" +
-    "transition:background .2s,border-color .2s,transform .2s,opacity .2s}" +
-    ".bouton-musique:hover{background:rgba(255,255,255,.14);border-color:rgba(230,201,138,.55)}" +
+    "color:#2a1c0c;border:1px solid #8a6a34;touch-action:manipulation;" +
+    "background:linear-gradient(180deg,#f0d69a,#d9b96f 46%,#b98f45);" +
+    "box-shadow:inset 0 1px 0 rgba(255,248,225,.75),0 4px 14px rgba(0,0,0,.4);" +
+    "transition:filter .2s,transform .2s,opacity .2s}" +
+    ".bouton-musique:hover{filter:brightness(1.08)}" +
     ".bouton-musique:active{transform:translateY(1px)}" +
     ".bouton-musique.muet{opacity:.72}" +
     ".bouton-musique svg{display:block}";

@@ -124,122 +124,103 @@
   }
 
   /* ---------- Suivi de la souris (PC uniquement) ----------
-     Sur ordinateur avec vraie souris, l'explorateur se déplace en
-     douceur dans le hall en suivant le pointeur. La bulle est
-     empilée au-dessus de lui (voir style.css, PC uniquement) :
-     l'ensemble forme un seul bloc étroit, toujours attaché et
-     entièrement à l'écran.
-     La cible est calculée en absolu à chaque image (jamais en
-     accumulant des écarts, ce qui faisait partir le personnage
-     au centre en énorme plan), puis repoussée hors des zones à
-     ne pas couvrir : panneau central (bouton d'entrée compris)
-     et flèches du carrousel. Il se tient donc sur les côtés du
-     hall, à hauteur du pointeur, à taille constante.
-     Sur téléphone (tactile), rien ne change : comportement actuel.
-     Il rentre à sa place quand la souris sort du hall ou reste
-     immobile longtemps, et se fige quand on survole sa bulle
-     pour pouvoir cliquer les réponses. */
+     Sur ordinateur avec vraie souris, l'explorateur se promène
+     en douceur EN BAS du hall, à distance du pointeur : jamais
+     sous le curseur, jamais en hauteur sur les panneaux.
+     Il ne gêne jamais l'utilisation :
+     - les clics traversent toujours le personnage et la bulle
+       (seuls les boutons de la bulle restent cliquables) ;
+     - dès que la souris survole un élément interactif (panneau,
+       bouton d'entrée, flèches, en-tête, menu, points), le
+       suivi s'arrête et il rentre vite à sa place ;
+     - quand un dialogue A/B est ouvert ou qu'on survole un
+       bouton de la bulle, il se fige pour laisser cliquer ;
+     - sans mouvement de souris pendant 2,5 s, il rentre.
+     Sur téléphone (tactile), rien ne change. */
   var sourisPC = window.matchMedia(
     "(hover: hover) and (pointer: fine) and (min-width: 641px)");
   var suivi = {
     dx: 0, dy: 0, cibleX: 0, cibleY: 0,
     sourisX: null, sourisY: null, dernierMouvement: 0,
-    pauseBulle: false, raf: null, sens: 1
+    pauseBulle: false, surInteractif: false, raf: null, sens: 1
   };
   var bulle = document.getElementById("mascotte-bulle");
+  var choix = document.getElementById("mascotte-choix");
 
   function suiviPossible() {
     return sourisPC.matches && !mouvementReduit.matches && visible();
   }
 
+  function dialogueOuvert() {
+    return !!(choix && choix.children.length);
+  }
+
   function appliquerSuivi() {
-    /* Translation seule : aucune échelle, taille constante. */
     boite.style.transform =
       "translate(" + suivi.dx.toFixed(1) + "px," + suivi.dy.toFixed(1) + "px)";
     boite.classList.toggle("suivi-souris",
       Math.abs(suivi.dx) > 2 || Math.abs(suivi.dy) > 2);
   }
 
-  function zonesProtegees() {
-    var zones = [];
-    var centre = scene ? scene.querySelector(".carte-salle.est-centre") : null;
-    [centre,
-     document.getElementById("fleche-precedente"),
-     document.getElementById("fleche-suivante")].forEach(function (el) {
-      if (!el) return;
-      var r = el.getBoundingClientRect();
-      if (r.width && r.height) {
-        zones.push({ gauche: r.left - 8, haut: r.top - 8,
-                     droite: r.right + 8, bas: r.bottom + 8 });
-      }
-    });
-    return zones;
-  }
-
-  function chevauchement(x, y, largeur, hauteur, zone) {
-    var lx = Math.min(x + largeur, zone.droite) - Math.max(x, zone.gauche);
-    var ly = Math.min(y + hauteur, zone.bas) - Math.max(y, zone.haut);
-    return (lx > 0 && ly > 0) ? lx * ly : 0;
-  }
-
-  /* Cible absolue : coin haut-gauche souhaité pour la boîte,
-     borné à l'écran et repoussé hors des zones protégées en
-     choisissant la position libre la plus proche du pointeur. */
+  /* Cible absolue : promenade horizontale en bas du hall, centre
+     du personnage décalé de 200 px du pointeur (jamais dessous),
+     et repoussé hors de l'emprise horizontale du panneau central. */
   function calculerCible() {
     var rect = boite.getBoundingClientRect();
     var baseX = rect.left - suivi.dx;
-    var baseY = rect.top - suivi.dy;
-    var largeur = rect.width, hauteur = rect.height;
-    var marge = 8, hautMin = 78; /* sous l'en-tête */
+    var largeur = rect.width;
+    var marge = 8;
     var maxX = Math.max(marge, window.innerWidth - marge - largeur);
-    var maxY = Math.max(hautMin, window.innerHeight - marge - hauteur);
-    function borner(x, y) {
-      return { x: Math.max(marge, Math.min(maxX, x)),
-               y: Math.max(hautMin, Math.min(maxY, y)) };
+    function bornerX(x) { return Math.max(marge, Math.min(maxX, x)); }
+    var decalage = suivi.sourisX <= window.innerWidth / 2 ? 200 : -200;
+    var x = bornerX(suivi.sourisX + decalage - largeur / 2);
+    var centre = scene ? scene.querySelector(".carte-salle.est-centre") : null;
+    if (centre) {
+      var r = centre.getBoundingClientRect();
+      if (x < r.right + 10 && x + largeur > r.left - 10) {
+        var gauche = bornerX(r.left - 10 - largeur);
+        var droite = bornerX(r.right + 10);
+        var sousCurseur = function (c) {
+          return suivi.sourisX >= c && suivi.sourisX <= c + largeur;
+        };
+        var candidats = [gauche, droite].filter(function (c) {
+          return c + largeur <= r.left - 10 || c >= r.right + 10;
+        });
+        if (!candidats.length) candidats = [gauche, droite];
+        candidats.sort(function (a, b) {
+          var sa = Math.abs(a - x) + (sousCurseur(a) ? 10000 : 0);
+          var sb = Math.abs(b - x) + (sousCurseur(b) ? 10000 : 0);
+          return sa - sb;
+        });
+        x = candidats[0];
+      }
     }
-    /* Tête du personnage près du pointeur : la bulle est au-dessus. */
-    var hauteurBulle = bulle ? bulle.getBoundingClientRect().height : 0;
-    var souhaite = borner(suivi.sourisX - largeur / 2,
-                          suivi.sourisY - hauteurBulle - 26);
-    var zones = zonesProtegees();
-    var candidats = [souhaite];
-    zones.forEach(function (zone) {
-      candidats.push(borner(zone.gauche - largeur, souhaite.y));
-      candidats.push(borner(zone.droite, souhaite.y));
-      candidats.push(borner(souhaite.x, zone.haut - hauteur));
-      candidats.push(borner(souhaite.x, zone.bas));
-    });
-    var meilleur = souhaite, meilleurScore = Infinity;
-    candidats.forEach(function (c) {
-      var score = Math.hypot(c.x - souhaite.x, c.y - souhaite.y);
-      zones.forEach(function (zone) {
-        score += chevauchement(c.x, c.y, largeur, hauteur, zone) * 10;
-      });
-      /* À égalité (pointeur au centre), rester du côté du pointeur. */
-      var centreCandidat = c.x + largeur / 2;
-      if ((suivi.sourisX >= window.innerWidth / 2) !==
-          (centreCandidat >= window.innerWidth / 2)) score += 24;
-      if (score < meilleurScore) { meilleurScore = score; meilleur = c; }
-    });
-    suivi.cibleX = meilleur.x - baseX;
-    suivi.cibleY = meilleur.y - baseY;
+    suivi.cibleX = x - baseX;
+    suivi.cibleY = 0; /* toujours en bas du hall, à sa hauteur */
   }
 
   function boucleSuivi() {
     suivi.raf = null;
-    if (!suiviPossible() || suivi.sourisX === null ||
-        Date.now() - suivi.dernierMouvement >= 6000) {
-      suivi.cibleX = 0; suivi.cibleY = 0; /* retour à sa place */
-    } else if (suivi.pauseBulle) {
-      /* Figé sous la bulle survolée : on peut cliquer les réponses. */
+    var inactif = Date.now() - suivi.dernierMouvement >= 2500;
+    var retour = !suiviPossible() || suivi.sourisX === null ||
+                 suivi.surInteractif || inactif;
+    if (suivi.pauseBulle) {
+      /* Figé : on peut lire et cliquer Discuter / A / B / croix. */
+      suivi.cibleX = suivi.dx; suivi.cibleY = suivi.dy;
+    } else if (retour) {
+      /* Prioritaire même dialogue ouvert : dès qu'on vise un
+         élément cliquable, il s'efface et rentre à sa place. */
+      suivi.cibleX = 0; suivi.cibleY = 0;
+    } else if (dialogueOuvert()) {
       suivi.cibleX = suivi.dx; suivi.cibleY = suivi.dy;
     } else {
       calculerCible();
     }
     var vx = suivi.cibleX - suivi.dx;
     var vy = suivi.cibleY - suivi.dy;
-    suivi.dx += vx * 0.07;
-    suivi.dy += vy * 0.07;
+    var facteur = retour ? 0.16 : 0.07; /* retour rapide */
+    suivi.dx += vx * facteur;
+    suivi.dy += vy * facteur;
     if (Math.abs(vx) > 26) {
       var sens = vx > 0 ? 1 : -1;
       if (sens !== suivi.sens) {
@@ -254,7 +235,7 @@
     var enMouvement = Math.abs(suivi.cibleX - suivi.dx) > 0.4 ||
                       Math.abs(suivi.cibleY - suivi.dy) > 0.4;
     if (enMouvement || (suiviPossible() && suivi.sourisX !== null &&
-        Date.now() - suivi.dernierMouvement < 6500)) {
+        !suivi.surInteractif && !inactif)) {
       suivi.raf = requestAnimationFrame(boucleSuivi);
     }
   }
@@ -265,30 +246,67 @@
 
   function reinitialiserSuivi() {
     suivi.dx = 0; suivi.dy = 0; suivi.cibleX = 0; suivi.cibleY = 0;
-    suivi.sourisX = null; suivi.sourisY = null; suivi.pauseBulle = false;
+    suivi.sourisX = null; suivi.sourisY = null;
+    suivi.pauseBulle = false; suivi.surInteractif = false;
     appliquerSuivi();
   }
 
-  if (scene) {
-    scene.addEventListener("pointermove", function (event) {
-      if (event.pointerType !== "mouse" || !sourisPC.matches ||
-          mouvementReduit.matches) return;
-      suivi.sourisX = event.clientX;
-      suivi.sourisY = event.clientY;
+  var SELECTEUR_INTERACTIF =
+    "a, button, input, select, textarea, .carte-salle, " +
+    ".panneau-salles, .points, header, .bouton-musique, .intro";
+  document.addEventListener("pointermove", function (event) {
+    if (event.pointerType !== "mouse" || !sourisPC.matches ||
+        mouvementReduit.matches) return;
+    var cible = event.target;
+    var boutonBulle = cible && cible.closest &&
+      cible.closest("#mascotte-bulle button");
+    /* La bulle laisse passer les clics : entre ses boutons, la
+       cible est l'élément derrière. Tant que le pointeur est
+       dans l'emprise de la bulle, on reste figé pour pouvoir
+       atteindre Discuter / A / B / croix sans qu'elle fuie. */
+    var dansBulle = false;
+    if (bulle && !boite.hidden) {
+      var rb = bulle.getBoundingClientRect();
+      dansBulle = event.clientX >= rb.left - 12 &&
+                  event.clientX <= rb.right + 12 &&
+                  event.clientY >= rb.top - 12 &&
+                  event.clientY <= rb.bottom + 12;
+    }
+    suivi.pauseBulle = !!boutonBulle || dansBulle;
+    if (dansBulle && !boutonBulle) {
       suivi.dernierMouvement = Date.now();
       lancerSuivi();
-    }, { passive: true });
-    scene.addEventListener("pointerleave", function () {
-      suivi.sourisX = null; suivi.sourisY = null;
+      return;
+    }
+    if (boutonBulle) {
+      suivi.dernierMouvement = Date.now();
       lancerSuivi();
-    });
-  }
+      return;
+    }
+    var interactif = cible && cible.closest &&
+      cible.closest(SELECTEUR_INTERACTIF);
+    suivi.surInteractif = !!interactif;
+    if (interactif) {
+      /* On veut cliquer quelque chose : il s'efface et rentre. */
+      lancerSuivi();
+      return;
+    }
+    suivi.sourisX = event.clientX;
+    suivi.sourisY = event.clientY;
+    suivi.dernierMouvement = Date.now();
+    lancerSuivi();
+  }, { passive: true });
+  document.documentElement.addEventListener("mouseleave", function () {
+    suivi.sourisX = null; suivi.sourisY = null;
+    suivi.surInteractif = false; suivi.pauseBulle = false;
+    lancerSuivi();
+  });
   if (bulle) {
-    bulle.addEventListener("pointerenter", function () {
+    bulle.addEventListener("focusin", function () {
       suivi.pauseBulle = true;
       lancerSuivi();
     });
-    bulle.addEventListener("pointerleave", function () {
+    bulle.addEventListener("focusout", function () {
       suivi.pauseBulle = false;
       suivi.dernierMouvement = Date.now();
       lancerSuivi();
@@ -310,7 +328,9 @@
     enCours: function () { return actionEnCours; },
     suivi: function () {
       return { dx: suivi.dx, dy: suivi.dy, cibleX: suivi.cibleX,
-               cibleY: suivi.cibleY, sens: suivi.sens };
+               cibleY: suivi.cibleY, sens: suivi.sens,
+               surInteractif: suivi.surInteractif,
+               pauseBulle: suivi.pauseBulle };
     }
   };
 
