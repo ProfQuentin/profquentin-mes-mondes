@@ -642,3 +642,48 @@ html.intro-active { overflow: hidden; }
   .mascotte { bottom: 56px; }
   .mascotte-bulle { margin-bottom: 8px; }
 }
+
+/* ---------- Explorateur animé : idle, lanterne, profondeur ---------- */
+.mascotte-personnage {
+  position: relative;
+  transform-origin: 50% 100%;
+  animation: explorateur-idle 4.6s ease-in-out infinite;
+  will-change: transform;
+}
+.mascotte-personnage img {
+  transform: perspective(520px) rotateY(var(--exp-ry, 0deg)) rotateX(var(--exp-rx, 0deg));
+  transition: transform 0.35s ease-out;
+  transform-origin: 50% 88%;
+}
+/* Halo de la lanterne (à droite du personnage) */
+.mascotte-personnage::before {
+  content: ""; position: absolute; z-index: 1; pointer-events: none;
+  right: -6%; top: 30%; width: 52%; aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(255,196,92,0.55) 0%, rgba(255,170,60,0.22) 42%, transparent 70%);
+  border-radius: 50%; mix-blend-mode: screen;
+  animation: lanterne-pulse 2.8s ease-in-out infinite;
+}
+/* Ombre au sol qui respire avec lui */
+.mascotte-personnage::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  left: 12%; right: 8%; bottom: -4px; height: 16px;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.62) 0%, transparent 68%);
+  border-radius: 50%;
+  animation: explorateur-ombre 4.6s ease-in-out infinite;
+}
+@keyframes explorateur-idle {
+  0%, 100% { transform: translateY(0) rotate(0deg) scaleY(1); }
+  50% { transform: translateY(-5px) rotate(-0.7deg) scaleY(1.012); }
+}
+@keyframes explorateur-ombre {
+  0%, 100% { transform: scaleX(1); opacity: 0.9; }
+  50% { transform: scaleX(0.86); opacity: 0.62; }
+}
+@keyframes lanterne-pulse {
+  0%, 100% { opacity: 0.72; transform: scale(0.94); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mascotte-personnage, .mascotte-personnage::before, .mascotte-personnage::after { animation: none; }
+  .mascotte-personnage img { transform: none; transition: none; }
+}

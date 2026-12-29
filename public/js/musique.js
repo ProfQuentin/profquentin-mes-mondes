@@ -98,19 +98,33 @@
   }
 
   var enLecture = false;
+  var demarrageEnCours = false;
   function demarrer() {
-    if (!active || enLecture) return;
+    if (!active || demarrageEnCours) return;
+    if (enLecture && !audio.paused) {
+      fondreVers(VOLUME_CIBLE, 900);
+      return;
+    }
+    demarrageEnCours = true;
     var promesse = audio.play();
     if (promesse && promesse.then) {
       promesse.then(function () {
+        demarrageEnCours = false;
         enLecture = true;
+        bouton.dataset.etat = "lecture";
         memoriserPosition();
         fondreVers(VOLUME_CIBLE, DUREE_FONDU);
       }).catch(function () {
-        /* Autoplay bloqué (iPhone) : on attend le premier tap. */
+        demarrageEnCours = false;
+        enLecture = false;
+        bouton.dataset.etat = "bloquee";
+        /* Autoplay bloqué (iPhone, retour du jeu…) : on réessaie
+           au prochain geste, sans limite — un pointerdown ne suffit
+           pas toujours à Safari, le click/touchend qui suit oui. */
         armerPremierTap();
       });
     } else {
+      demarrageEnCours = false;
       enLecture = true;
       fondreVers(VOLUME_CIBLE, DUREE_FONDU);
     }
@@ -131,10 +145,14 @@
     function auTap() {
       tapArme = false;
       document.removeEventListener("pointerdown", auTap, true);
+      document.removeEventListener("touchend", auTap, true);
+      document.removeEventListener("click", auTap, true);
       document.removeEventListener("keydown", auTap, true);
       demarrer();
     }
     document.addEventListener("pointerdown", auTap, true);
+    document.addEventListener("touchend", auTap, true);
+    document.addEventListener("click", auTap, true);
     document.addEventListener("keydown", auTap, true);
   }
 
@@ -143,6 +161,18 @@
     try { localStorage.setItem(CLE_CHOIX, active ? "on" : "off"); } catch (e) {}
     majBouton();
     if (active) { demarrer(); } else { arreter(); }
+  });
+
+  /* Retour dans le hall (navigation ou bfcache) : reprise en fondu */
+  window.addEventListener("pageshow", function () {
+    if (active && dejaDemarree) demarrer();
+  });
+  audio.addEventListener("pause", function () {
+    if (!document.hidden && active && enLecture) {
+      /* Pause inattendue (navigation, jeu…) : on tente de repartir */
+      enLecture = false;
+      setTimeout(demarrer, 350);
+    }
   });
 
   /* Pause quand l'onglet passe en arrière-plan, reprise au retour */
@@ -156,11 +186,7 @@
       }
     } else if (repriseAuto) {
       repriseAuto = false;
-      if (active) {
-        audio.play().then(function () {
-          fondreVers(VOLUME_CIBLE, 900);
-        }).catch(function () { armerPremierTap(); });
-      }
+      if (active) demarrer();
     }
   });
 
