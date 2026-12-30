@@ -46,67 +46,74 @@
     </div>
   </div>
 
-  <!-- En-tête compact en icônes seules : arches = toutes les salles,
-       manette = mes mini-jeux, nom du site centré. Aucun texte dans
-       les boutons, pour un en-tête fin sur PC comme sur téléphone. -->
+  <!-- En-tête allégé : titre centré, un seul bouton menu octogone
+       burger à droite. Tout le reste vit dans le tiroir du musée. -->
   <header class="barre-nav">
-    <div class="barre-nav-groupe">
-    <button class="bouton-points" type="button" id="bouton-menu-salles"
-            aria-haspopup="dialog" aria-expanded="false" aria-controls="panneau-salles"
-            aria-label="Toutes les salles : trouver un site de jeu"
-            title="Toutes les salles">
-      <svg class="icone-entete icone-salles" viewBox="0 0 36 26" width="25" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M2.5 23.5h31"/>
-        <path d="M5 23.5V12.5a4 4 0 0 1 8 0v11"/>
-        <path d="M23 23.5V12.5a4 4 0 0 1 8 0v11"/>
-        <path d="M13.5 23.5V9a4.5 4.5 0 0 1 9 0v14.5"/>
-        <circle cx="18" cy="5.2" r="1.15" fill="currentColor" stroke="none"/>
-        <path d="M18 15.2v5.1"/>
-      </svg>
-    </button>
-
-    <button class="bouton-personnages" type="button" id="bouton-menu-personnages"
-            aria-haspopup="dialog" aria-expanded="false" aria-controls="panneau-personnages"
-            aria-label="Les personnages du musée : leurs histoires"
-            title="Les personnages du musée">
-      <svg class="icone-entete icone-personnages" viewBox="0 0 36 28" width="26" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="13" cy="9" r="4.6"/>
-        <path d="M4.5 24.5c.8-4.4 4.2-6.8 8.5-6.8s7.7 2.4 8.5 6.8"/>
-        <circle cx="25.5" cy="10.5" r="3.6"/>
-        <path d="M23.2 18.2c3.6-.4 6.9 1.8 7.8 5.6"/>
-        <path d="m13 2.2.9 1.8 1.8.9-1.8.9-.9 1.8-.9-1.8-1.8-.9 1.8-.9Z" fill="currentColor" stroke="none"/>
-      </svg>
-    </button>
-    </div>
-
+    <span class="barre-nav-vide" aria-hidden="true"></span>
     <a class="marque" href="./" aria-label="Mes Mondes, retour au hall">
       <img src="img/favicon.png" alt="" width="36" height="36">
       <span>Mes Mondes</span>
     </a>
-
-    <div class="barre-nav-groupe-droite">
-    <a class="bouton-coeur" href="coeur.html"
-       aria-label="La salle du Cœur du Musée" title="Le Cœur du Musée">
-      <svg class="icone-entete icone-coeur" viewBox="0 0 36 32" width="24" height="21" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-        <path class="coeur-plein" d="M18 27.5C8.5 20.8 4 15.9 4 10.6 4 6.9 6.8 4 10.4 4c3 0 5.8 1.7 7.6 4.4C19.8 5.7 22.6 4 25.6 4 29.2 4 32 6.9 32 10.6c0 5.3-4.5 10.2-14 16.9Z"/>
-        <path d="m18 10.2 1.5 1.5L18 13.2l-1.5-1.5Z" fill="#1d150c" stroke="none"/>
-      </svg>
-    </a>
-
-    <button class="bouton-jeu" type="button" id="bouton-menu-jeux"
-            aria-haspopup="dialog" aria-expanded="false" aria-controls="panneau-jeux"
-            aria-label="Mes mini-jeux" title="Mes mini-jeux">
-      <svg class="icone-entete icone-manette" viewBox="0 0 40 26" width="27" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M11.5 4.5h17a7 7 0 0 1 6.9 8.1l-.9 4.6a4.6 4.6 0 0 1-7.8 2.4l-1.9-2.1H15.2l-1.9 2.1a4.6 4.6 0 0 1-7.8-2.4l-.9-4.6A7 7 0 0 1 11.5 4.5Z"/>
-        <path d="M11 9.8v5.4M8.3 12.5h5.4"/>
-        <circle cx="28.6" cy="9.9" r="1.15" fill="currentColor" stroke="none"/>
-        <circle cx="31.6" cy="12.9" r="1.15" fill="currentColor" stroke="none"/>
-        <circle cx="25.6" cy="12.9" r="1.15" fill="currentColor" stroke="none"/>
-        <path d="m20 9.2 1.7 1.7L20 12.6l-1.7-1.7Z" fill="currentColor" stroke="none"/>
-      </svg>
+    <button class="bouton-menu-tiroir" type="button" id="bouton-menu-tiroir"
+            aria-haspopup="dialog" aria-expanded="false" aria-controls="tiroir-menu"
+            aria-label="Ouvrir le menu du musée" title="Menu du musée">
+      <svg viewBox="0 0 36 26" width="25" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 5h26M5 13h26M5 21h26"/><path d="m18 9.6 2 2-2 2-2-2Z" fill="currentColor" stroke="none"/></svg>
     </button>
-    </div>
   </header>
+
+  <!-- Tiroir du musée (menu déroulant n°3 choisi par Quentin) :
+       plein hauteur, glisse depuis la droite. Pour ajouter une
+       entrée plus tard, copier un bloc .tiroir-entree ci-dessous. -->
+  <div class="tiroir-fond" id="tiroir-fond" hidden></div>
+  <aside class="tiroir-menu" id="tiroir-menu" role="dialog" aria-modal="true"
+         aria-label="Menu du musée" hidden>
+    <button class="tiroir-fermer" type="button" id="tiroir-fermer"
+            aria-label="Fermer le menu">✕</button>
+    <div class="tiroir-entete">
+      <img src="img/favicon.png" alt="" width="44" height="44">
+      <p class="tiroir-nom">Mes Mondes</p>
+      <div class="tiroir-eventail" aria-hidden="true"><svg viewBox="0 0 72 26" width="72" height="26" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M36 23 8 8M36 23 16 4M36 23 26 2M36 23V1M36 23l10-21M36 23l20-19M36 23l28-15"/><path d="M14 25h44"/><circle cx="36" cy="23" r="1.8" fill="currentColor" stroke="none"/></svg></div>
+    </div>
+    <nav class="tiroir-entrees" aria-label="Menu du musée">
+      <button class="tiroir-entree" type="button" id="bouton-menu-salles" aria-haspopup="dialog" aria-expanded="false" aria-controls="panneau-salles">
+        <span class="tiroir-ico"><svg viewBox="0 0 36 26" width="25" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 23.5h31"/><path d="M5 23.5V12.5a4 4 0 0 1 8 0v11"/><path d="M23 23.5V12.5a4 4 0 0 1 8 0v11"/><path d="M13.5 23.5V9a4.5 4.5 0 0 1 9 0v14.5"/><circle cx="18" cy="5.2" r="1.15" fill="currentColor" stroke="none"/><path d="M18 15.2v5.1"/></svg></span>
+        <span class="tiroir-lab"><strong>Toutes les salles</strong><span>12 salles · recherche</span></span>
+        <span class="tiroir-chev" aria-hidden="true">›</span>
+      </button>
+      <button class="tiroir-entree" type="button" id="bouton-menu-personnages" aria-haspopup="dialog" aria-expanded="false" aria-controls="panneau-personnages">
+        <span class="tiroir-ico"><svg viewBox="0 0 36 28" width="26" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="9" r="4.6"/><path d="M4.5 24.5c.8-4.4 4.2-6.8 8.5-6.8s7.7 2.4 8.5 6.8"/><circle cx="25.5" cy="10.5" r="3.6"/><path d="M23.2 18.2c3.6-.4 6.9 1.8 7.8 5.6"/><path d="m13 2.2.9 1.8 1.8.9-1.8.9-.9 1.8-.9-1.8-1.8-.9 1.8-.9Z" fill="currentColor" stroke="none"/></svg></span>
+        <span class="tiroir-lab"><strong>Les personnages du musée</strong><span>20 personnages et leurs histoires</span></span>
+        <span class="tiroir-chev" aria-hidden="true">›</span>
+      </button>
+      <a class="tiroir-entree" href="coeur.html">
+        <span class="tiroir-ico"><svg viewBox="0 0 36 32" width="24" height="21" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="coeur-plein" d="M18 27.5C8.5 20.8 4 15.9 4 10.6 4 6.9 6.8 4 10.4 4c3 0 5.8 1.7 7.6 4.4C19.8 5.7 22.6 4 25.6 4 29.2 4 32 6.9 32 10.6c0 5.3-4.5 10.2-14 16.9Z"/><path d="m18 10.2 1.5 1.5L18 13.2l-1.5-1.5Z" fill="#1d150c" stroke="none"/></svg></span>
+        <span class="tiroir-lab"><strong>Le Cœur du Musée</strong><span>La salle du Cœur et le grimoire</span></span>
+        <span class="tiroir-chev" aria-hidden="true">›</span>
+      </a>
+      <button class="tiroir-entree" type="button" id="bouton-menu-jeux" aria-haspopup="dialog" aria-expanded="false" aria-controls="panneau-jeux">
+        <span class="tiroir-ico"><svg viewBox="0 0 40 26" width="27" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 4.5h17a7 7 0 0 1 6.9 8.1l-.9 4.6a4.6 4.6 0 0 1-7.8 2.4l-1.9-2.1H15.2l-1.9 2.1a4.6 4.6 0 0 1-7.8-2.4l-.9-4.6A7 7 0 0 1 11.5 4.5Z"/><path d="M11 9.8v5.4M8.3 12.5h5.4"/><circle cx="28.6" cy="9.9" r="1.15" fill="currentColor" stroke="none"/><circle cx="31.6" cy="12.9" r="1.15" fill="currentColor" stroke="none"/><circle cx="25.6" cy="12.9" r="1.15" fill="currentColor" stroke="none"/><path d="m20 9.2 1.7 1.7L20 12.6l-1.7-1.7Z" fill="currentColor" stroke="none"/></svg></span>
+        <span class="tiroir-lab"><strong>Mes mini-jeux</strong><span>Chevalier Doré, Histoire, Quiz</span></span>
+        <span class="tiroir-chev" aria-hidden="true">›</span>
+      </button>
+      <div class="tiroir-entree tiroir-langue">
+        <span class="tiroir-ico tiroir-ico-langue" id="tiroir-langue-emplacement"></span>
+        <span class="tiroir-lab"><strong>Langue · Language</strong><span>Français / English</span></span>
+        <span class="tiroir-langue-choix">
+          <button type="button" class="tiroir-lg" data-langue-choix="fr">FR</button>
+          <button type="button" class="tiroir-lg" data-langue-choix="en">EN</button>
+        </span>
+      </div>
+      <div class="tiroir-entree tiroir-futur" aria-hidden="true">
+        <span class="tiroir-ico">✦</span>
+        <span class="tiroir-lab"><strong>Et la suite…</strong><span>Les prochaines entrées viendront ici</span></span>
+      </div>
+    </nav>
+    <p class="tiroir-pied">
+      Un musée, des mondes à visiter.<br>
+      Contact Discord :
+      <button class="lien-copie" type="button" data-copier-discord title="Copier le pseudo">tintin_001</button>
+    </p>
+  </aside>
 
   <!-- Panneau « Toutes les salles » : recherche + liste complète des sites -->
   <div class="panneau-fond" id="panneau-fond" hidden></div>
@@ -359,6 +366,7 @@
   <script src="js/musique.js"></script>
 <script src="js/i18n/dict-site.js"></script>
 <script src="js/i18n/dict-lore.js"></script>
+<script src="js/menu.js"></script>
 <script src="js/langue.js"></script>
 </body>
 </html>

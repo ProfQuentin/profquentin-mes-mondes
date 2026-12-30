@@ -1562,3 +1562,139 @@ a.panneau-jeux-item:hover, a.panneau-jeux-item:focus-visible {
 @media (max-width: 430px) {
   .bouton-coeur { width: 38px; height: 38px; min-height: 38px; }
 }
+
+/* ============================================================
+   Tiroir du musée (menu déroulant n°3) : en-tête allégé,
+   titre centré, un seul octogone burger à droite ; tiroir
+   plein hauteur brun-noir/or qui glisse depuis la droite.
+   ============================================================ */
+.barre-nav-vide { justify-self: start; width: 44px; }
+.bouton-menu-tiroir {
+  justify-self: end;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; min-height: 44px; padding: 0;
+  position: relative; border: 0; border-radius: 0;
+  background: #c9a24d; color: #e9c979; cursor: pointer;
+  clip-path: polygon(22% 0, 78% 0, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0 78%, 0 22%);
+  touch-action: manipulation;
+}
+.bouton-menu-tiroir::before {
+  content: ""; position: absolute; inset: 1.5px; background: #1d150c;
+  clip-path: polygon(22% 0, 78% 0, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0 78%, 0 22%);
+  transition: background 0.2s;
+}
+.bouton-menu-tiroir:hover::before { background: #2b2010; }
+.bouton-menu-tiroir:active { transform: translateY(1px); }
+.bouton-menu-tiroir svg { position: relative; z-index: 1; }
+
+.tiroir-fond {
+  position: fixed; inset: 0; z-index: 140;
+  background: rgba(8, 6, 4, 0.66); backdrop-filter: blur(3px);
+  opacity: 0; transition: opacity 0.32s ease;
+}
+.tiroir-fond.visible { opacity: 1; }
+.tiroir-menu {
+  position: fixed; z-index: 150; top: 0; right: 0; bottom: 0;
+  width: min(348px, 88vw);
+  display: flex; flex-direction: column;
+  padding: calc(16px + env(safe-area-inset-top, 0px))
+           max(0px, env(safe-area-inset-right, 0px))
+           calc(14px + env(safe-area-inset-bottom, 0px)) 0;
+  background: linear-gradient(180deg, #1e150c 0%, #140e08 100%);
+  border-left: 1.5px solid #c9a24d;
+  box-shadow: -24px 0 44px rgba(0, 0, 0, 0.7);
+  color: #f3e5c3; font-family: var(--serif);
+  transform: translateX(105%);
+  transition: transform 0.32s ease;
+  overflow-y: auto; overscroll-behavior: contain;
+}
+.tiroir-menu.ouvert { transform: translateX(0); }
+.tiroir-fermer {
+  position: absolute; top: calc(12px + env(safe-area-inset-top, 0px)); right: 14px;
+  width: 40px; height: 40px; min-height: 40px; padding: 0;
+  border: 0; border-radius: 0; cursor: pointer;
+  background: #c9a24d; color: #e9c979;
+  clip-path: polygon(22% 0, 78% 0, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0 78%, 0 22%);
+  touch-action: manipulation;
+}
+.tiroir-fermer::before {
+  content: ""; position: absolute; inset: 1.5px; background: #1d150c;
+  clip-path: polygon(22% 0, 78% 0, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0 78%, 0 22%);
+}
+.tiroir-fermer { font-size: 0; }
+.tiroir-fermer::after {
+  content: "✕"; position: absolute; inset: 0; z-index: 1;
+  display: grid; place-items: center;
+  font-size: 0.95rem; font-weight: 700; color: #e9c979;
+}
+.tiroir-entete { padding: 4px 20px 6px; text-align: center; }
+.tiroir-entete img {
+  width: 44px; height: 44px;
+  border: 2px solid #c9a24d; border-radius: 3px;
+  transform: rotate(45deg) scale(0.82);
+  box-shadow: 0 0 0 3px #171008;
+}
+.tiroir-nom {
+  font-family: "Limelight", Georgia, serif; font-weight: 400;
+  font-size: 1.12rem; letter-spacing: 0.24em; text-transform: uppercase;
+  color: #e9c979; margin: 16px 0 2px; padding-left: 0.24em;
+}
+.tiroir-eventail { color: #c9a24d; display: flex; justify-content: center; }
+.tiroir-entrees { display: flex; flex-direction: column; margin-top: 8px; }
+.tiroir-entree {
+  display: flex; align-items: center; gap: 14px;
+  width: 100%; padding: 12px 20px; text-align: left;
+  background: none; border: 0; border-top: 1px solid rgba(201, 162, 77, 0.28);
+  color: #f3e5c3; font-family: var(--serif); font-size: 1rem;
+  text-decoration: none; cursor: pointer; touch-action: manipulation;
+  transition: background 0.18s;
+}
+button.tiroir-entree:hover, a.tiroir-entree:hover {
+  background: linear-gradient(90deg, rgba(201, 162, 77, 0.18), transparent);
+}
+.tiroir-ico {
+  width: 42px; height: 42px; flex: 0 0 42px;
+  display: flex; align-items: center; justify-content: center;
+  color: #e9c979; background: #241a10;
+  border: 1px solid rgba(201, 162, 77, 0.8);
+  clip-path: polygon(22% 0, 78% 0, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0 78%, 0 22%);
+}
+.tiroir-ico .coeur-plein { fill: #d9a441; }
+.tiroir-ico-langue { background: none; border: 0; clip-path: none; overflow: visible; }
+.tiroir-ico-langue #bouton-langue,
+.tiroir-ico-langue #bouton-langue svg { width: 42px; height: 42px; min-height: 42px; }
+.tiroir-lab { flex: 1; min-width: 0; }
+.tiroir-lab strong { display: block; font-size: 1.05rem; font-weight: 600; letter-spacing: 0.02em; }
+.tiroir-lab span { display: block; font-size: 0.83rem; color: #c9b183; font-style: italic; margin-top: 1px; }
+.tiroir-chev { color: #c9a24d; font-size: 1.25rem; }
+.tiroir-langue { cursor: default; }
+.tiroir-langue-choix { display: flex; gap: 8px; align-items: center; flex: none; }
+.tiroir-lg {
+  border: 1px solid rgba(201, 162, 77, 0.6); background: none;
+  padding: 6px 11px; font-family: var(--serif); font-size: 0.82rem;
+  letter-spacing: 0.14em; color: #c9b183; cursor: pointer;
+  touch-action: manipulation;
+}
+.tiroir-lg.est-actif {
+  background: #c9a24d; color: #1d150c; font-weight: 700; border-color: #c9a24d;
+}
+.tiroir-futur { opacity: 0.55; cursor: default; border-top-style: dashed; }
+.tiroir-futur .tiroir-lab strong { font-style: italic; font-weight: 400; }
+.tiroir-pied {
+  margin-top: auto; border-top: 1px solid rgba(201, 162, 77, 0.4);
+  padding: 14px 20px 2px; color: #c9b183; font-size: 0.88rem; line-height: 1.65;
+}
+@media (max-width: 640px) {
+  .bouton-menu-tiroir { width: 42px; height: 42px; min-height: 42px; }
+  .barre-nav-vide { width: 42px; }
+  .tiroir-menu { width: min(318px, 88vw); }
+  .tiroir-entree { padding: 11px 16px; }
+}
+@media (max-width: 430px) {
+  .bouton-menu-tiroir { width: 40px; height: 40px; min-height: 40px; }
+  .barre-nav-vide { width: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tiroir-menu, .tiroir-fond { transition: none; }
+}
+.tiroir-langue .tiroir-lab strong { white-space: nowrap; font-size: 0.98rem; }

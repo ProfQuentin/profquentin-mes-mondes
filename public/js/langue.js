@@ -34,6 +34,18 @@
     "Bientôt": "Coming soon",
     "Jouer": "Play",
     "Jouer ›": "Play ›",
+    "Menu du musée": "Museum menu",
+    "Ouvrir le menu du musée": "Open the museum menu",
+    "Fermer le menu": "Close the menu",
+    "Mes Mondes, retour au hall": "My Worlds, back to the hall",
+    "12 salles · recherche": "12 rooms · search",
+    "20 personnages et leurs histoires": "20 characters and their stories",
+    "La salle du Cœur et le grimoire": "The Heart room and the grimoire",
+    "Chevalier Doré, Histoire, Quiz": "The Golden Knight, Story, Quiz",
+    "Et la suite…": "And what's next…",
+    "Les prochaines entrées viendront ici": "Future entries will go here",
+    "Un musée, des mondes à visiter.": "One museum, worlds to visit.",
+    "Contact Discord :": "Discord contact:",
     "Langue : français. Cliquer pour passer en anglais":
       "Language: English. Click to switch to French"
   };
@@ -198,8 +210,10 @@
       location.reload();
     });
 
+    var emplacement = document.getElementById("tiroir-langue-emplacement");
     var groupe = document.querySelector(".barre-nav-groupe-droite");
-    if (groupe) groupe.appendChild(bouton);
+    if (emplacement) emplacement.appendChild(bouton);
+    else if (groupe) groupe.appendChild(bouton);
     else {
       bouton.classList.add("langue-flottant");
       document.body.appendChild(bouton);
