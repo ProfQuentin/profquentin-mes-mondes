@@ -46,13 +46,15 @@
     </div>
   </div>
 
-  <!-- En-tête art déco doré : nom du site centré, bouton Salles (arches) pour trouver un site
-       (pensé pour 50 jeux : aucun nom de jeu dans la barre du haut) -->
+  <!-- En-tête compact en icônes seules : arches = toutes les salles,
+       manette = mes mini-jeux, nom du site centré. Aucun texte dans
+       les boutons, pour un en-tête fin sur PC comme sur téléphone. -->
   <header class="barre-nav">
     <button class="bouton-points" type="button" id="bouton-menu-salles"
             aria-haspopup="dialog" aria-expanded="false" aria-controls="panneau-salles"
-            title="Toutes les salles : trouver un site de jeu">
-      <svg class="icone-entete icone-salles" viewBox="0 0 36 26" width="30" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            aria-label="Toutes les salles : trouver un site de jeu"
+            title="Toutes les salles">
+      <svg class="icone-entete icone-salles" viewBox="0 0 36 26" width="25" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
         <path d="M2.5 23.5h31"/>
         <path d="M5 23.5V12.5a4 4 0 0 1 8 0v11"/>
         <path d="M23 23.5V12.5a4 4 0 0 1 8 0v11"/>
@@ -60,7 +62,6 @@
         <circle cx="18" cy="5.2" r="1.15" fill="currentColor" stroke="none"/>
         <path d="M18 15.2v5.1"/>
       </svg>
-      <span class="points-libelle">Salles</span>
     </button>
 
     <a class="marque" href="./" aria-label="ProfQuentin — Mes mondes, retour au hall">
@@ -68,16 +69,18 @@
       <span>ProfQuentin <em>— Mes mondes</em></span>
     </a>
 
-    <a class="bouton-jeu" href="jeu.html" title="Jouer au Chevalier Doré, le jeu du musée">
-      <svg class="icone-entete icone-manette" viewBox="0 0 40 26" width="32" height="21" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <button class="bouton-jeu" type="button" id="bouton-menu-jeux"
+            aria-haspopup="dialog" aria-expanded="false" aria-controls="panneau-jeux"
+            aria-label="Mes mini-jeux" title="Mes mini-jeux">
+      <svg class="icone-entete icone-manette" viewBox="0 0 40 26" width="27" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
         <path d="M11.5 4.5h17a7 7 0 0 1 6.9 8.1l-.9 4.6a4.6 4.6 0 0 1-7.8 2.4l-1.9-2.1H15.2l-1.9 2.1a4.6 4.6 0 0 1-7.8-2.4l-.9-4.6A7 7 0 0 1 11.5 4.5Z"/>
         <path d="M11 9.8v5.4M8.3 12.5h5.4"/>
         <circle cx="28.6" cy="9.9" r="1.15" fill="currentColor" stroke="none"/>
         <circle cx="31.6" cy="12.9" r="1.15" fill="currentColor" stroke="none"/>
         <circle cx="25.6" cy="12.9" r="1.15" fill="currentColor" stroke="none"/>
         <path d="m20 9.2 1.7 1.7L20 12.6l-1.7-1.7Z" fill="currentColor" stroke="none"/>
-      </svg><span class="jeu-libelle-long">Chevalier Doré</span><span class="jeu-libelle-court">Jeu</span>
-    </a>
+      </svg>
+    </button>
   </header>
 
   <!-- Panneau « Toutes les salles » : recherche + liste complète des sites -->
@@ -116,6 +119,20 @@
       Un site te manque ? Contacte Quentin sur Discord :
       <button class="lien-copie" type="button" data-copier-discord title="Copier le pseudo">tintin_001</button>
     </p>
+  </aside>
+
+  <!-- Panneau « Mes mini-jeux » : ouvert par la manette de l'en-tête.
+       La liste vient de js/mini-jeux.js (structure extensible). -->
+  <div class="panneau-jeux-fond" id="panneau-jeux-fond" hidden></div>
+  <aside class="panneau-jeux" id="panneau-jeux" role="dialog" aria-modal="true"
+         aria-labelledby="panneau-jeux-titre" hidden>
+    <div class="panneau-jeux-entete">
+      <h2 id="panneau-jeux-titre">Mes mini-jeux</h2>
+      <button class="panneau-jeux-fermer" type="button" id="panneau-jeux-fermer"
+              aria-label="Fermer le panneau des mini-jeux">✕</button>
+    </div>
+    <p class="panneau-jeux-intro">Les petits jeux du musée, à lancer d'un tap.</p>
+    <nav class="panneau-jeux-liste" id="panneau-jeux-liste" aria-label="Liste des mini-jeux"></nav>
   </aside>
 
   <main id="contenu">
@@ -221,6 +238,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/salles.js"></script>
+  <script src="js/mini-jeux.js"></script>
   <script src="js/app.js"></script>
   <script src="js/mascotte.js"></script>
   <script src="js/explorateur-hybride.js"></script>

@@ -141,7 +141,7 @@
 
   // Clavier : flèches gauche / droite (hors panneau ouvert)
   document.addEventListener("keydown", function (evenement) {
-    if (!panneauOuvert) {
+    if (!panneauOuvert && !jeuxOuvert) {
       if (evenement.key === "ArrowRight") suivante();
       if (evenement.key === "ArrowLeft") precedente();
     }
@@ -286,6 +286,7 @@
   }
 
   function ouvrirPanneau() {
+    if (jeuxOuvert) fermerJeux(false);
     panneauOuvert = true;
     dernierFocus = document.activeElement;
     panneau.hidden = false;
@@ -301,13 +302,13 @@
     }
   }
 
-  function fermerPanneau() {
+  function fermerPanneau(rendreFocus) {
     panneauOuvert = false;
     panneau.hidden = true;
     panneauFond.hidden = true;
     boutonMenu.setAttribute("aria-expanded", "false");
     document.body.style.overflow = "";
-    if (dernierFocus) dernierFocus.focus();
+    if (rendreFocus !== false && dernierFocus) dernierFocus.focus();
   }
 
   boutonMenu.addEventListener("click", function () {
@@ -335,6 +336,95 @@
       if (premier) {
         fermerPanneau();
         window.open(premier.getAttribute("href"), "_blank", "noopener");
+      }
+    }
+  });
+
+  /* ---------- Panneau « Mes mini-jeux » (manette de l'en-tête) ----------
+     La liste vient de js/mini-jeux.js (tableau MINI_JEUX) :
+     c'est là qu'on ajoute un jeu, rien à toucher ici. */
+
+  var boutonJeux = document.getElementById("bouton-menu-jeux");
+  var panneauJeux = document.getElementById("panneau-jeux");
+  var panneauJeuxFond = document.getElementById("panneau-jeux-fond");
+  var panneauJeuxListe = document.getElementById("panneau-jeux-liste");
+  var jeuxOuvert = false;
+  var focusAvantJeux = null;
+
+  var ICONES_JEUX = {
+    manette:
+      '<svg viewBox="0 0 40 26" width="28" height="19" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M11.5 4.5h17a7 7 0 0 1 6.9 8.1l-.9 4.6a4.6 4.6 0 0 1-7.8 2.4l-1.9-2.1H15.2l-1.9 2.1a4.6 4.6 0 0 1-7.8-2.4l-.9-4.6A7 7 0 0 1 11.5 4.5Z"/>' +
+      '<path d="M11 9.8v5.4M8.3 12.5h5.4"/>' +
+      '<circle cx="28.6" cy="9.9" r="1.2" fill="currentColor" stroke="none"/>' +
+      '<circle cx="31.6" cy="12.9" r="1.2" fill="currentColor" stroke="none"/>' +
+      '<circle cx="25.6" cy="12.9" r="1.2" fill="currentColor" stroke="none"/></svg>',
+    livre:
+      '<svg viewBox="0 0 28 28" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M14 6.5C11.5 4.6 8 4 4.5 4.8v17.4c3.5-.8 7-.2 9.5 1.7 2.5-1.9 6-2.5 9.5-1.7V4.8C20 4 16.5 4.6 14 6.5Z"/>' +
+      '<path d="M14 6.5v17.4"/></svg>',
+    musique:
+      '<svg viewBox="0 0 28 28" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M11 21.5V7l11-2.2v13.7"/>' +
+      '<circle cx="8" cy="21.5" r="3.1"/><circle cx="19" cy="18.5" r="3.1"/></svg>'
+  };
+
+  function remplirJeux() {
+    var jeux = (typeof MINI_JEUX !== "undefined" && MINI_JEUX) || [];
+    panneauJeuxListe.innerHTML = jeux.map(function (jeu) {
+      var jouable = !jeu.bientot && !!jeu.url;
+      var contenu =
+        '<span class="panneau-jeux-medaillon">' +
+          (ICONES_JEUX[jeu.icone] || ICONES_JEUX.manette) + "</span>" +
+        "<span>" +
+          '<span class="panneau-jeux-nom">' + echapper(jeu.nom) + "</span>" +
+          '<span class="panneau-jeux-detail">' + echapper(jeu.description) + "</span>" +
+        "</span>" +
+        (jouable
+          ? '<span class="panneau-jeux-action">Jouer ›</span>'
+          : '<span class="panneau-jeux-badge">Bientôt</span>');
+      return jouable
+        ? '<a class="panneau-jeux-item" href="' + echapper(jeu.url) + '">' + contenu + "</a>"
+        : '<span class="panneau-jeux-item est-bientot" aria-disabled="true">' + contenu + "</span>";
+    }).join("");
+  }
+
+  function ouvrirJeux() {
+    if (panneauOuvert) fermerPanneau(false);
+    jeuxOuvert = true;
+    focusAvantJeux = document.activeElement;
+    remplirJeux();
+    panneauJeux.hidden = false;
+    panneauJeuxFond.hidden = false;
+    boutonJeux.setAttribute("aria-expanded", "true");
+    document.getElementById("panneau-jeux-fermer").focus();
+  }
+
+  function fermerJeux(rendreFocus) {
+    jeuxOuvert = false;
+    panneauJeux.hidden = true;
+    panneauJeuxFond.hidden = true;
+    boutonJeux.setAttribute("aria-expanded", "false");
+    if (rendreFocus !== false && focusAvantJeux) focusAvantJeux.focus();
+  }
+
+  boutonJeux.addEventListener("click", function () {
+    if (jeuxOuvert) fermerJeux(); else ouvrirJeux();
+  });
+  document.getElementById("panneau-jeux-fermer").addEventListener("click", function () { fermerJeux(); });
+  panneauJeuxFond.addEventListener("click", function () { fermerJeux(); });
+  panneauJeuxListe.addEventListener("click", function (e) {
+    if (e.target.closest("a")) fermerJeux(false);
+  });
+  document.addEventListener("keydown", function (evenement) {
+    if (!jeuxOuvert) return;
+    if (evenement.key === "Escape") fermerJeux();
+    if (evenement.key === "Tab") {
+      var focusables = panneauJeux.querySelectorAll("button, a[href]");
+      if (focusables.length) {
+        var premierEl = focusables[0], dernierEl = focusables[focusables.length - 1];
+        if (evenement.shiftKey && document.activeElement === premierEl) { evenement.preventDefault(); dernierEl.focus(); }
+        else if (!evenement.shiftKey && document.activeElement === dernierEl) { evenement.preventDefault(); premierEl.focus(); }
       }
     }
   });

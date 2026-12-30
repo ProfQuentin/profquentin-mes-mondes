@@ -55,7 +55,7 @@
     ".bouton-musique{position:fixed;z-index:250;" +
     "left:max(14px,env(safe-area-inset-left));" +
     "bottom:max(14px,env(safe-area-inset-bottom));" +
-    "width:48px;height:48px;border-radius:50%;cursor:pointer;" +
+    "width:42px;height:42px;border-radius:50%;cursor:pointer;" +
     "display:flex;align-items:center;justify-content:center;" +
     "color:#2a1c0c;border:1px solid #8a6a34;touch-action:manipulation;" +
     "background:linear-gradient(180deg,#f0d69a,#d9b96f 46%,#b98f45);" +
@@ -74,8 +74,8 @@
 
   function majBouton() {
     bouton.innerHTML = active
-      ? '<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z" fill="currentColor" stroke="none"/><path d="M15.2 9.2a4 4 0 0 1 0 5.6M17.8 6.8a7.4 7.4 0 0 1 0 10.4"/></svg>'
-      : '<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z" fill="currentColor" stroke="none"/><path d="m15.5 9.5 5 5m0-5-5 5"/></svg>';
+      ? '<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z" fill="currentColor" stroke="none"/><path d="M15.2 9.2a4 4 0 0 1 0 5.6M17.8 6.8a7.4 7.4 0 0 1 0 10.4"/></svg>'
+      : '<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z" fill="currentColor" stroke="none"/><path d="m15.5 9.5 5 5m0-5-5 5"/></svg>';
     bouton.classList.toggle("muet", !active);
     bouton.setAttribute("aria-pressed", active ? "true" : "false");
     bouton.setAttribute("aria-label",
