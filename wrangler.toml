@@ -1,5 +1,10 @@
 # ProfQuentin — Mes mondes
-# Site statique hébergé sur Cloudflare Pages (aucune base de données).
+# Site hébergé sur Cloudflare Pages, compte pseudo + PIN en D1.
 name = "profquentin-mes-mondes"
 pages_build_output_dir = "public"
 compatibility_date = "2026-12-28"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mes-mondes-comptes"
+database_id = "fb882ee5-58fd-4030-a6d9-8fe7d732630d"
