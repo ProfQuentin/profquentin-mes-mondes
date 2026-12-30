@@ -1261,8 +1261,10 @@ a.panneau-jeux-item:hover, a.panneau-jeux-item:focus-visible {
 /* ---------- En-tête ---------- */
 .barre-nav {
   background: #120d08;
-  border-bottom: 1px solid #c9a24d;
-  box-shadow: 0 4px 0 #120d08, 0 5px 0 #8a6a24, 0 14px 30px rgba(0, 0, 0, 0.7);
+  /* Filet doré unique et élégant sous l'en-tête (demande de Quentin :
+     fini la double ligne) */
+  border-bottom: 1px solid rgba(201, 162, 77, 0.85);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
 }
 /* Boutons octogonaux : fond or, intérieur brun-noir en
    ::before décalé de 1,5 px, icône dorée au-dessus. */
@@ -1529,4 +1531,34 @@ a.panneau-jeux-item:hover, a.panneau-jeux-item:focus-visible {
   .points { left: 50%; }
   .point { width: 20px; height: 32px; }
   .mascotte-rouvrir { right: 12px; }
+}
+
+/* ---------- Bouton Cœur de l'en-tête (salle du Cœur) ----------
+   Octogone assorti aux autres boutons, cœur doré bien visible,
+   à droite à côté de la manette, sans alourdir la barre. */
+.barre-nav-groupe-droite {
+  justify-self: end; display: inline-flex; align-items: center; gap: 8px;
+}
+.bouton-coeur {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; min-height: 44px; padding: 0;
+  position: relative; border: 0; border-radius: 0;
+  background: #c9a24d; color: #e9c979; text-decoration: none;
+  clip-path: polygon(22% 0, 78% 0, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0 78%, 0 22%);
+  touch-action: manipulation;
+}
+.bouton-coeur::before {
+  content: ""; position: absolute; inset: 1.5px; background: #1d150c;
+  clip-path: polygon(22% 0, 78% 0, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0 78%, 0 22%);
+  transition: background 0.2s;
+}
+.bouton-coeur:hover::before { background: #33200e; }
+.bouton-coeur svg { position: relative; z-index: 1; }
+.bouton-coeur .coeur-plein { fill: #d9a441; }
+@media (max-width: 640px) {
+  .bouton-coeur { width: 42px; height: 42px; min-height: 42px; }
+  .barre-nav-groupe-droite { gap: 6px; }
+}
+@media (max-width: 430px) {
+  .bouton-coeur { width: 38px; height: 38px; min-height: 38px; }
 }
