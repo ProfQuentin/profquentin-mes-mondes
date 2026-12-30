@@ -260,7 +260,7 @@
     panneauListe.innerHTML = resultats.map(function (salle) {
       var ouverte = estOuverte(salle);
       var contenu =
-        '<span class="pastille" style="--c:' + (COULEURS[salle.couleur] || COULEURS.orange) + '">' + echapper(salle.numero) + "</span>" +
+        '<span class="pastille" style="--c:' + (COULEURS[salle.couleur] || COULEURS.orange) + '"><span>' + echapper(salle.numero) + "</span></span>" +
         "<span>" +
           '<span class="panneau-nom ' + echapper(salle.typo || "") + '">' + echapper(salle.nom) + "</span>" +
           '<span class="panneau-detail">Salle ' + echapper(salle.numero) + " · " +

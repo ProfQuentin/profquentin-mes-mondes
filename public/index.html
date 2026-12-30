@@ -79,9 +79,9 @@
     </button>
     </div>
 
-    <a class="marque" href="./" aria-label="ProfQuentin — Mes mondes, retour au hall">
+    <a class="marque" href="./" aria-label="Mes Mondes, retour au hall">
       <img src="img/favicon.png" alt="" width="36" height="36">
-      <span>ProfQuentin <em>— Mes mondes</em></span>
+      <span>Mes Mondes</span>
     </a>
 
     <button class="bouton-jeu" type="button" id="bouton-menu-jeux"
@@ -141,6 +141,15 @@
   <div class="panneau-jeux-fond" id="panneau-jeux-fond" hidden></div>
   <aside class="panneau-jeux" id="panneau-jeux" role="dialog" aria-modal="true"
          aria-labelledby="panneau-jeux-titre" hidden>
+    <div class="panneau-eventail" aria-hidden="true">
+      <svg viewBox="0 0 120 34" width="104" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <path d="M14 32 A52 52 0 0 1 106 32"/>
+        <path d="M26 32 A40 40 0 0 1 94 32"/>
+        <path d="M60 32 L60 4 M60 32 L38 9 M60 32 L82 9 M60 32 L20 20 M60 32 L100 20"/>
+        <path d="M4 32 H116"/>
+        <path d="M60 28 l4 4 -4 4 -4 -4 Z" fill="currentColor" stroke="none"/>
+      </svg>
+    </div>
     <div class="panneau-jeux-entete">
       <h2 id="panneau-jeux-titre">Mes mini-jeux</h2>
       <button class="panneau-jeux-fermer" type="button" id="panneau-jeux-fermer"
@@ -155,6 +164,15 @@
   <div class="panneau-personnages-fond" id="panneau-personnages-fond" hidden></div>
   <aside class="panneau-personnages" id="panneau-personnages" role="dialog" aria-modal="true"
          aria-labelledby="panneau-personnages-titre" hidden>
+    <div class="panneau-eventail" aria-hidden="true">
+      <svg viewBox="0 0 120 34" width="104" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <path d="M14 32 A52 52 0 0 1 106 32"/>
+        <path d="M26 32 A40 40 0 0 1 94 32"/>
+        <path d="M60 32 L60 4 M60 32 L38 9 M60 32 L82 9 M60 32 L20 20 M60 32 L100 20"/>
+        <path d="M4 32 H116"/>
+        <path d="M60 28 l4 4 -4 4 -4 -4 Z" fill="currentColor" stroke="none"/>
+      </svg>
+    </div>
     <div class="panneau-personnages-entete">
       <div>
         <h2 id="panneau-personnages-titre">Les personnages du musée</h2>
@@ -215,8 +233,10 @@
 
       <div class="points" id="points" role="tablist" aria-label="Choisir une salle"></div>
 
-      <!-- L'explorateur du musée : ambiance + dialogues A / B, fermable -->
-      <div class="mascotte" id="mascotte">
+      <!-- L'explorateur du musée : fermé de base à l'ouverture du site.
+           Seul le médaillon gravé est visible ; un clic fait apparaître
+           l'explorateur avec sa bulle parchemin et ses dialogues A / B. -->
+      <div class="mascotte" id="mascotte" hidden>
         <div class="mascotte-bulle" id="mascotte-bulle">
           <span class="mascotte-nom">L'explorateur</span>
           <p class="mascotte-texte" id="mascotte-texte" aria-live="polite"></p>
@@ -234,9 +254,39 @@
           </span>
         </button>
       </div>
-      <button class="mascotte-rouvrir" type="button" id="mascotte-rouvrir" hidden
-              aria-label="Rappeler l'explorateur du musée" title="Rappeler l'explorateur">
-        <img src="img/medaillon-explorateur.webp" alt="" width="384" height="384">
+      <button class="mascotte-rouvrir" type="button" id="mascotte-rouvrir"
+              aria-label="Parler à l'explorateur du musée" aria-expanded="false"
+              aria-controls="mascotte" title="Parler à l'explorateur">
+        <svg class="mascotte-medaillon" viewBox="0 0 96 96" width="68" height="68" aria-hidden="true" focusable="false">
+          <defs>
+            <radialGradient id="medaillon-bronze" cx="38%" cy="30%" r="80%">
+              <stop offset="0%" stop-color="#3a2a16"/>
+              <stop offset="55%" stop-color="#241a0e"/>
+              <stop offset="100%" stop-color="#150e06"/>
+            </radialGradient>
+          </defs>
+          <polygon points="30,3 66,3 93,30 93,66 66,93 30,93 3,66 3,30"
+                   fill="url(#medaillon-bronze)" stroke="#c9a24d" stroke-width="2"/>
+          <polygon points="33,11 63,11 85,33 85,63 63,85 33,85 11,63 11,33"
+                   fill="none" stroke="rgba(201,162,77,0.55)" stroke-width="1"/>
+          <g fill="none" stroke="#c9a24d" stroke-width="1.4" stroke-linecap="round">
+            <path d="M24 34 A27 27 0 0 1 72 34"/>
+            <path d="M48 40 L48 15 M48 40 L32 20 M48 40 L64 20 M48 40 L23 30 M48 40 L73 30"/>
+          </g>
+          <g fill="none" stroke="#e9c979" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M43 34 a5 5 0 0 1 10 0"/>
+            <path d="M40 39 h16 M42 39 l-2.5 20 h17 L54 39"/>
+            <path d="M38.5 63 h19 M41 68 h14"/>
+          </g>
+          <path d="M48 43 l4.5 7 -4.5 7 -4.5 -7 Z" fill="#f4dd9a"/>
+          <g fill="#e9c979">
+            <path d="M48 6.5 l2.6 2.6 -2.6 2.6 -2.6 -2.6 Z"/>
+            <path d="M48 84.3 l2.6 2.6 -2.6 2.6 -2.6 -2.6 Z"/>
+            <path d="M6.5 48 l2.6 2.6 -2.6 2.6 -2.6 -2.6 Z" transform="translate(0 -2.6)"/>
+            <path d="M89.5 48 l2.6 2.6 -2.6 2.6 -2.6 -2.6 Z" transform="translate(0 -2.6)"/>
+          </g>
+        </svg>
+        <span class="mascotte-rouvrir-texte">L'explorateur</span>
       </button>
     </section>
 

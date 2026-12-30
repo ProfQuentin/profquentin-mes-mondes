@@ -1249,3 +1249,284 @@ a.panneau-jeux-item:hover, a.panneau-jeux-item:focus-visible {
   .panneau-personnages { animation: none; }
   .personnage-carte, .mascotte-rouvrir { transition: none; }
 }
+
+/* ============================================================
+   DA n°3 choisie par Quentin : art déco géométrique +
+   éventail doré. Octogones et losanges, titre espacé en
+   capitales « MES MONDES », menus noir et or couronnés de
+   l'éventail. Mêmes couleurs : brun-noir, laiton, or,
+   parchemin (la bulle de l'explorateur reste en parchemin).
+   ============================================================ */
+
+/* ---------- En-tête ---------- */
+.barre-nav {
+  background: #120d08;
+  border-bottom: 1px solid #c9a24d;
+  box-shadow: 0 4px 0 #120d08, 0 5px 0 #8a6a24, 0 14px 30px rgba(0, 0, 0, 0.7);
+}
+/* Boutons octogonaux : fond or, intérieur brun-noir en
+   ::before décalé de 1,5 px, icône dorée au-dessus. */
+.bouton-points, .bouton-jeu, .bouton-personnages {
+  position: relative; border: 0; border-radius: 0;
+  background: #c9a24d; color: #e9c979;
+  clip-path: polygon(22% 0, 78% 0, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0 78%, 0 22%);
+  box-shadow: none;
+}
+.bouton-points::before, .bouton-jeu::before, .bouton-personnages::before {
+  content: ""; position: absolute; inset: 1.5px; background: #1d150c;
+  clip-path: polygon(22% 0, 78% 0, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0 78%, 0 22%);
+  transition: background 0.2s;
+}
+.bouton-points:hover, .bouton-jeu:hover, .bouton-personnages:hover { filter: none; }
+.bouton-points:hover::before, .bouton-jeu:hover::before,
+.bouton-personnages:hover::before { background: #2b2010; }
+.bouton-points svg, .bouton-jeu svg, .bouton-personnages svg {
+  position: relative; z-index: 1;
+}
+.icone-entete { color: #e9c979; }
+.bouton-jouer .icone-entete { color: inherit; }
+.marque {
+  font-size: clamp(1.02rem, 2.4vw, 1.38rem);
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: #e9c979; padding-left: 0.22em; /* compense l'espacement final */
+}
+.marque span {
+  background: none; -webkit-text-fill-color: #e9c979; color: #e9c979;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6));
+}
+/* Logo globe en losange */
+.marque img {
+  border: 2px solid #c9a24d; border-radius: 3px;
+  transform: rotate(45deg) scale(0.8);
+  box-shadow: 0 0 0 3px #120d08;
+}
+
+/* ---------- Menus : noir et or, éventail, angles droits ---------- */
+.panneau-salles, .panneau-jeux, .panneau-personnages {
+  background: linear-gradient(180deg, #1a130b 0%, #120d08 100%);
+  border: 1.5px solid #c9a24d; border-radius: 2px;
+  color: #f0e2c0; font-family: var(--serif);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.75);
+}
+.panneau-salles::before, .panneau-jeux::before, .panneau-personnages::before {
+  inset: 6px; border: 1px solid rgba(138, 106, 36, 0.85);
+  border-radius: 0; box-shadow: none;
+}
+.panneau-eventail { color: #c9a24d; margin: 0 0 2px; }
+.panneau-entete h2, .panneau-jeux-entete h2, .panneau-personnages-entete h2 {
+  font-family: "Limelight", Georgia, serif; font-weight: 400;
+  text-transform: uppercase; letter-spacing: 0.16em;
+  color: #e9c979; background: none;
+  -webkit-text-fill-color: #e9c979;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.7));
+}
+.panneau-entete h2 { font-size: 1.32rem; }
+.panneau-jeux-entete h2 { font-size: 1.18rem; }
+.panneau-personnages-entete h2 { font-size: clamp(1.08rem, 3vw, 1.5rem); }
+.panneau-personnages-entete p { color: var(--texte-doux); }
+.panneau-jeux-entete, .panneau-personnages-entete { padding-right: 2px; }
+/* Boutons fermer octogonaux */
+.panneau-fermer, .panneau-jeux-fermer, .panneau-personnages-fermer {
+  position: relative; border: 0; border-radius: 0;
+  background: #c9a24d; color: #e9c979;
+  clip-path: polygon(22% 0, 78% 0, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0 78%, 0 22%);
+  box-shadow: none;
+}
+.panneau-fermer::before, .panneau-jeux-fermer::before,
+.panneau-personnages-fermer::before {
+  content: ""; position: absolute; inset: 1.5px; background: #1d150c;
+  clip-path: polygon(22% 0, 78% 0, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0 78%, 0 22%);
+}
+.panneau-fermer:hover, .panneau-jeux-fermer:hover,
+.panneau-personnages-fermer:hover { background: #e9c979; }
+.panneau-fermer { width: 40px; height: 40px; top: -4px; right: -8px; }
+.panneau-jeux-fermer, .panneau-personnages-fermer { width: 38px; height: 38px; }
+/* Recherche à angles droits */
+.recherche {
+  border-radius: 2px; background: #0d0905;
+  border: 1px solid #8a6a24; box-shadow: none; color: var(--laiton-clair);
+}
+.recherche:focus-within { border-color: #c9a24d; }
+.personnages-recherche { background: #0d0905; border: 1px solid #8a6a24; }
+.personnages-recherche:focus-within { border-color: #c9a24d; background: #120d08; }
+.personnages-recherche input { color: var(--texte); }
+.personnages-recherche input::placeholder { color: #a89372; }
+.panneau-compte { color: var(--texte-doux); letter-spacing: 0.08em; }
+/* Numéros de salles en losanges, chiffre contre-pivoté */
+.panneau-item { border-bottom: 1px solid rgba(201, 162, 77, 0.2); }
+.panneau-item .pastille {
+  width: 44px; height: 44px; border-radius: 2px;
+  background: transparent; border: 1.5px solid #c9a24d;
+  color: #e9c979; box-shadow: none; text-shadow: none;
+  transform: rotate(45deg) scale(0.8); margin: 0 4px;
+}
+.panneau-item .pastille span { transform: rotate(-45deg); display: block; }
+.panneau-item .panneau-nom { color: #f7efdb; }
+.panneau-item .panneau-detail { color: var(--texte-doux); }
+.panneau-pied { border-top: 1px solid rgba(201, 162, 77, 0.35); letter-spacing: 0.04em; }
+
+/* Menu mini-jeux */
+.panneau-jeux-intro { color: var(--texte-doux); }
+.panneau-jeux-item {
+  background: rgba(201, 162, 77, 0.05);
+  border: 1px solid rgba(201, 162, 77, 0.4); border-radius: 2px;
+  color: #f0e2c0;
+}
+a.panneau-jeux-item:hover, a.panneau-jeux-item:focus-visible {
+  background: rgba(201, 162, 77, 0.14);
+}
+.panneau-jeux-medaillon {
+  position: relative; border: 0; border-radius: 0;
+  background: #c9a24d; color: #e9c979; box-shadow: none;
+  clip-path: polygon(22% 0, 78% 0, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0 78%, 0 22%);
+}
+.panneau-jeux-medaillon::before {
+  content: ""; position: absolute; inset: 1.5px; background: #1d150c;
+  clip-path: polygon(22% 0, 78% 0, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0 78%, 0 22%);
+}
+.panneau-jeux-medaillon svg { position: relative; z-index: 1; }
+.panneau-jeux-nom { color: #f7efdb; }
+.panneau-jeux-detail { color: var(--texte-doux); }
+.panneau-jeux-action { color: #e9c979; }
+.panneau-jeux-badge {
+  border: 1px solid #8a6a24; border-radius: 2px; color: #e9c979;
+  background: rgba(201, 162, 77, 0.08);
+}
+
+/* Galerie des personnages */
+.personnages-filtre {
+  border: 1px solid #8a6a24; border-radius: 2px;
+  background: rgba(201, 162, 77, 0.05); color: var(--texte-doux);
+  text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.85rem;
+}
+.personnages-filtre:hover { background: rgba(201, 162, 77, 0.16); }
+.personnages-filtre.est-actif {
+  background: #c9a24d; border-color: #c9a24d; color: #1a130a;
+}
+.personnages-compte { color: var(--texte-doux); }
+.personnage-carte {
+  background: rgba(201, 162, 77, 0.05); color: #f0e2c0;
+  border: 1px solid rgba(201, 162, 77, 0.4); border-radius: 2px;
+}
+.personnage-carte:hover, .personnage-carte:focus-visible {
+  background: rgba(201, 162, 77, 0.13);
+}
+.personnage-portrait { border-color: #c9a24d; }
+.personnage-carte-nom { color: #f7efdb; }
+.personnage-carte-titre { color: var(--laiton-clair); }
+.personnage-carte-salle { color: var(--texte-doux); }
+.personnage-carte-lire { color: #e9c979; }
+.personnages-vide { color: var(--texte-doux); }
+.personnage-retour {
+  border: 1px solid #8a6a24; border-radius: 2px;
+  background: rgba(201, 162, 77, 0.05); color: #e9c979;
+}
+.personnage-retour:hover { background: rgba(201, 162, 77, 0.16); }
+.personnage-fiche-portrait { border-color: #c9a24d; }
+.personnage-fiche-salle { color: var(--laiton-clair); }
+.personnage-fiche-texte h3 { color: #f7efdb; }
+.personnage-fiche-texte h3 span { color: var(--laiton-clair); }
+.personnage-fiche-role { color: var(--texte-doux); }
+.personnage-fiche-accroche { color: #e8d9b8; }
+.personnage-fiche-texte h4 {
+  color: #e9c979; border-bottom: 1px solid rgba(201, 162, 77, 0.45);
+  text-transform: uppercase; letter-spacing: 0.08em; font-size: 1rem;
+}
+.personnage-fiche-texte p { color: #e4d7bd; }
+.personnage-phrase {
+  border-left: 3px solid #c9a24d; border-radius: 0;
+  background: rgba(201, 162, 77, 0.08); color: #f0e2c0;
+}
+.personnage-detail { color: var(--texte-doux); }
+
+/* ---------- Hall : flèches et points assortis ---------- */
+.fleche {
+  border-radius: 0; border: 0; background: #c9a24d; color: #e9c979;
+  clip-path: polygon(22% 0, 78% 0, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0 78%, 0 22%);
+  box-shadow: none;
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.55));
+}
+.fleche::before {
+  content: ""; position: absolute; inset: 1.5px; background: rgba(23, 16, 9, 0.92);
+  clip-path: polygon(22% 0, 78% 0, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0 78%, 0 22%);
+}
+.fleche svg { position: relative; z-index: 1; }
+.fleche:hover { background: #e9c979; color: #f4dd9a; }
+.points { border-radius: 2px; border: 1px solid rgba(201, 162, 77, 0.45); }
+.point::after {
+  width: 9px; height: 9px; border-radius: 1px;
+  transform: rotate(45deg); background: rgba(233, 201, 121, 0.45);
+}
+.point[aria-selected="true"]::after {
+  background: #e9c979; transform: rotate(45deg) scale(1.5);
+}
+.toast {
+  background: #171008; border: 1px solid #c9a24d; border-radius: 2px;
+  color: #f0e2c0; letter-spacing: 0.03em;
+}
+
+/* ---------- Médaillon gravé de l'explorateur ----------
+   Fermé de base : seul ce médaillon art déco est visible.
+   Un clic fait apparaître l'explorateur et sa bulle. */
+.mascotte-rouvrir {
+  right: 16px; bottom: 58px;
+  width: auto; height: auto; padding: 0;
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  background: none; border: 0; border-radius: 0; overflow: visible;
+  box-shadow: none;
+}
+.mascotte-rouvrir[hidden] { display: none !important; }
+.mascotte-medaillon {
+  display: block; width: 68px; height: 68px;
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.6))
+          drop-shadow(0 0 14px rgba(230, 201, 138, 0.28));
+  transition: transform 0.2s, filter 0.2s;
+}
+.mascotte-rouvrir:hover { filter: none; transform: none; }
+.mascotte-rouvrir:hover .mascotte-medaillon {
+  transform: translateY(-2px);
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.6))
+          drop-shadow(0 0 20px rgba(230, 201, 138, 0.45));
+}
+.mascotte-rouvrir:active .mascotte-medaillon { transform: translateY(0); }
+.mascotte-rouvrir-texte {
+  font-family: "Limelight", Georgia, serif; font-size: 0.6rem;
+  letter-spacing: 0.18em; text-transform: uppercase; color: #e9c979;
+  background: rgba(18, 13, 8, 0.88); border: 1px solid rgba(201, 162, 77, 0.75);
+  padding: 3px 8px 3px calc(8px + 0.18em);
+}
+
+@media (max-width: 640px) {
+  .marque { font-size: 0.92rem; letter-spacing: 0.16em; gap: 8px; }
+  .marque img { width: 26px; height: 26px; }
+  .panneau-entete h2 { font-size: 1.12rem; }
+  .panneau-jeux-entete h2 { font-size: 1.05rem; }
+  .mascotte-rouvrir { right: 10px; bottom: 76px; }
+  .mascotte-medaillon { width: 58px; height: 58px; }
+}
+@media (max-width: 430px) {
+  .marque { font-size: 0.82rem; }
+  .marque img { width: 24px; height: 24px; }
+}
+
+/* Ajustements DA n°3 après captures de vérification */
+.panneau-eventail { margin: 2px 0 10px; }
+.panneau-fermer { position: absolute; }
+.panneau-fermer, .panneau-jeux-fermer, .panneau-personnages-fermer {
+  font-size: 0; /* la croix est dessinée par ::after, au-dessus du fond */
+}
+.panneau-fermer::after, .panneau-jeux-fermer::after,
+.panneau-personnages-fermer::after {
+  content: "✕"; position: absolute; inset: 0; z-index: 1;
+  display: grid; place-items: center;
+  font-size: 0.95rem; font-weight: 700; color: #e9c979;
+}
+.panneau-liste { scrollbar-width: thin; scrollbar-color: #8a6a24 transparent; }
+.points { padding: 0 10px; }
+.point { width: 26px; height: 34px; }
+.mascotte-rouvrir-texte { line-height: 1.7; padding-top: 1px; padding-bottom: 1px; }
+@media (max-width: 640px) {
+  .points { left: 50%; }
+  .point { width: 20px; height: 32px; }
+  .mascotte-rouvrir { right: 12px; }
+}

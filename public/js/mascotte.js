@@ -20,7 +20,7 @@
     "J'ai cartographié tout le musée. Enfin, presque. Il grandit tout le temps.",
     "Mon sac contient une carte, une lanterne, et beaucoup trop de snacks.",
     "Astuce : clique sur le panneau du centre pour entrer directement sur le site.",
-    "Quentin a choisi la plaque de laiton pour le menu. Classe, non ?",
+    "Quentin a choisi l'éventail doré pour les menus. Classe, non ?",
     "Le globe doré en haut, c'est le logo du musée. Je le polis tous les matins.",
     "Tu savais qu'il y a un jeu caché dans le musée ? Le Chevalier Doré t'attend.",
     "Si tu te perds, suis la lumière de ma lanterne.",
@@ -86,7 +86,7 @@
           "Presque ! La Salle 04, The Forest, ouvre bientôt. Promis."] },
     { q: "Tu veux que je te montre le menu des salles ?",
       a: ["Oui, où est-il ?", "Je sais déjà."],
-      r: ["En haut à gauche, la plaque dorée avec les trois points. Tu peux même chercher un jeu.",
+      r: ["En haut à gauche, l'icône des arches. Tu peux même chercher un jeu.",
           "Un vrai explorateur. Je te laisse la carte, alors."] },
     { q: "La nuit, le musée fait des bruits bizarres. Tu restes quand même ?",
       a: ["Je n'ai pas peur.", "Je reviens demain matin."],
@@ -128,7 +128,7 @@
   var dernierDialogue = -1;
   var enDialogue = false;
   var minuteur = null;
-  var ferme = false;
+  var ferme = true; // fermé de base : seul le médaillon gravé est visible
 
   function tirer(tableau, dernier) {
     var i;
@@ -204,18 +204,18 @@
     clearTimeout(minuteur);
     boite.hidden = true;
     boutonRouvrir.hidden = false;
+    boutonRouvrir.setAttribute("aria-expanded", "false");
   });
   boutonRouvrir.addEventListener("click", function () {
     ferme = false;
     boite.hidden = false;
     boutonRouvrir.hidden = true;
+    boutonRouvrir.setAttribute("aria-expanded", "true");
     phraseAmbiance();
     programmer();
   });
 
-  // Accueil, puis vie propre de la mascotte.
-  dire(AMBIANCE[0]);
-  derniereAmbiance = 0;
-  programmer();
+  // Fermé de base à chaque ouverture du site : l'explorateur
+  // n'apparaît qu'au clic sur son médaillon gravé.
 
 })();

@@ -49,17 +49,17 @@
   setInterval(memoriserPosition, 2000);
   window.addEventListener("pagehide", memoriserPosition);
 
-  /* ---------- Bouton son / muet, médaillon laiton assorti à l'en-tête ---------- */
+  /* ---------- Bouton son / muet, octogone art déco assorti à l'en-tête ---------- */
   var style = document.createElement("style");
   style.textContent =
     ".bouton-musique{position:fixed;z-index:250;" +
-    "left:max(14px,env(safe-area-inset-left));" +
-    "bottom:max(14px,env(safe-area-inset-bottom));" +
-    "width:42px;height:42px;border-radius:50%;cursor:pointer;" +
+    "left:14px;left:max(14px,env(safe-area-inset-left,0px));" +
+    "bottom:14px;bottom:max(14px,env(safe-area-inset-bottom,0px));" +
+    "width:44px;height:44px;cursor:pointer;border:0;padding:0;" +
     "display:flex;align-items:center;justify-content:center;" +
-    "color:#2a1c0c;border:1px solid #8a6a34;touch-action:manipulation;" +
-    "background:linear-gradient(180deg,#f0d69a,#d9b96f 46%,#b98f45);" +
-    "box-shadow:inset 0 1px 0 rgba(255,248,225,.75),0 4px 14px rgba(0,0,0,.4);" +
+    "color:#e9c979;touch-action:manipulation;background:#1d150c;" +
+    "clip-path:polygon(22% 0,78% 0,100% 22%,100% 78%,78% 100%,22% 100%,0 78%,0 22%);" +
+    "filter:drop-shadow(0 0 1.5px #c9a24d) drop-shadow(0 4px 10px rgba(0,0,0,.45));" +
     "transition:filter .2s,transform .2s,opacity .2s}" +
     ".bouton-musique:hover{filter:brightness(1.08)}" +
     ".bouton-musique:active{transform:translateY(1px)}" +
