@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#171310" />
+<link rel="icon" type="image/png" href="img/favicon.png" />
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
+<meta name="description" content="La Bibliothèque des histoires de Mes Mondes : un livre interactif par personnage, des choix qui se répondent d'un livre à l'autre." />
+<title>Bibliothèque des histoires - Mes Mondes</title>
+<link rel="stylesheet" href="css/livres-compte.css" />
+</head>
+<body>
+<div class="fond" aria-hidden="true"></div>
+<div class="voile" aria-hidden="true"></div>
+<div class="barre-haut">
+  <a class="retour" href="./">‹ Retour au hall</a>
+  <div class="barre-nav-groupe-droite"></div>
+</div>
+<main>
+  <div class="hero">
+    <div class="eventail" aria-hidden="true">✦</div>
+    <p class="sur-titre">Les livres du musée</p>
+    <h1>Bibliothèque des histoires</h1>
+    <p>Un livre par personnage, gravé dans le cuir comme le Grimoire du Cœur. Tes choix dans un livre changent les autres : un secret partagé ici ouvre une scène là-bas, et le Cœur reste le fil rouge.</p>
+  </div>
+
+  <section aria-label="Étagère des livres">
+    <div class="rangee">
+      <a class="livre" href="histoire-interactive/">
+        <figure>
+          <img data-couverture="chevalier-dore" src="img/livres/chevalier-dore-fr.webp" alt="Couverture gravée du Chevalier Doré" width="768" height="1024" />
+          <figcaption>
+            <span class="titre-livre">Le Chevalier Doré</span>
+            <span class="sous-livre">Aurel protège le Cœur du Musée. Cinq chapitres, quatre fins.</span>
+            <span class="badge" data-fins-compteur>Jouable · fins 0/4</span>
+          </figcaption>
+        </figure>
+      </a>
+      <div class="livre prochain">
+        <figure>
+          <img data-couverture="gribouille" src="img/livres/gribouille-fr.webp" alt="Couverture gravée de Gribouille" width="768" height="1024" loading="lazy" />
+          <figcaption>
+            <span class="titre-livre">Gribouille, le petit gobelin</span>
+            <span class="sous-livre">Son histoire, ses biscuits, et le serment des miettes.</span>
+            <span class="badge prochain">Prochain livre</span>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="livre avenir">
+        <figure>
+          <img data-couverture="liane" src="img/livres/liane-fr.webp" alt="Couverture gravée de Liane" width="768" height="1024" loading="lazy" />
+          <figcaption>
+            <span class="titre-livre">Liane la Conservatrice</span>
+            <span class="sous-livre">Ce que le musée lui a pris, et la page arrachée du grimoire.</span>
+            <span class="badge avenir">À venir</span>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="livre avenir">
+        <figure>
+          <img data-couverture="malachar" src="img/livres/malachar-fr.webp" alt="Couverture gravée de Malachar" width="768" height="1024" loading="lazy" />
+          <figcaption>
+            <span class="titre-livre">Malachar</span>
+            <span class="sous-livre">Le premier gardien, sa chute, et son vrai nom.</span>
+            <span class="badge avenir">À venir</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="planche" aria-hidden="true"></div>
+    <div class="rangee">
+      <div class="livre avenir">
+        <figure>
+          <img data-couverture="vera" src="img/livres/vera-fr.webp" alt="Couverture gravée de Vera" width="768" height="1024" loading="lazy" />
+          <figcaption>
+            <span class="titre-livre">Vera la Mécanicienne</span>
+            <span class="sous-livre">La gardienne des machines et des engrenages.</span>
+            <span class="badge avenir">À venir</span>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="livre avenir">
+        <figure>
+          <img data-couverture="plume" src="img/livres/plume-fr.webp" alt="Couverture gravée de Maître Plume" width="768" height="1024" loading="lazy" />
+          <figcaption>
+            <span class="titre-livre">Maître Plume</span>
+            <span class="sous-livre">Le bibliothécaire qui sait tout, ou presque.</span>
+            <span class="badge avenir">À venir</span>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="livre avenir">
+        <figure>
+          <img data-couverture="naya" src="img/livres/naya-fr.webp" alt="Couverture gravée de Naya" width="768" height="1024" loading="lazy" />
+          <figcaption>
+            <span class="titre-livre">Naya la Plongeuse</span>
+            <span class="sous-livre">Les profondeurs, les bulles et les secrets noyés.</span>
+            <span class="badge avenir">À venir</span>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="livre avenir">
+        <figure>
+          <img data-couverture="silas" src="img/livres/silas-fr.webp" alt="Couverture gravée de Silas" width="768" height="1024" loading="lazy" />
+          <figcaption>
+            <span class="titre-livre">Silas le Chasseur de fantômes</span>
+            <span class="sous-livre">La maison hantée et ceux qui y murmurent.</span>
+            <span class="badge avenir">À venir</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="planche" aria-hidden="true"></div>
+  </section>
+
+  <section aria-label="Des livres qui se répondent">
+    <h2>Des livres qui se répondent</h2>
+    <div class="liens">
+      <div class="lien-carte">
+        <h3>Choix croisés</h3>
+        <div class="fleche" aria-hidden="true">⇄</div>
+        <p>Partager le biscuit avec Gribouille dans son livre débloque la scène secrète du biscuit dans le livre d'Aurel.</p>
+      </div>
+      <div class="lien-carte">
+        <h3>Secrets partagés</h3>
+        <div class="fleche" aria-hidden="true">✦</div>
+        <p>La page arrachée du grimoire de Liane révèle le vrai nom de Malachar dans son livre.</p>
+      </div>
+      <div class="lien-carte">
+        <h3>Fins liées</h3>
+        <div class="fleche" aria-hidden="true">♥</div>
+        <p>« L'Aube des noms » débloque le premier chapitre du livre des gardiens. La fin secrète demande plusieurs livres.</p>
+      </div>
+    </div>
+    <p class="mention">Crée ton compte pseudo + PIN pour garder ta progression, tes choix et tes fins sur téléphone et PC.</p>
+    <div class="boutons">
+      <a class="bouton" href="compte.html">Mon compte</a>
+      <a class="bouton secondaire" href="histoire-interactive/">Lire Le Chevalier Doré</a>
+    </div>
+  </section>
+
+  <p class="pied">Un musée, des mondes à visiter.<br />Contact Discord : tintin_001</p>
+</main>
+<script>
+/* Couvertures gravées FR / EN selon la langue choisie */
+(function () {
+  var en = false;
+  try { en = localStorage.getItem("mes-mondes-langue") === "en"; } catch (e) {}
+  if (!en) return;
+  document.querySelectorAll("[data-couverture]").forEach(function (img) {
+    img.src = "img/livres/" + img.getAttribute("data-couverture") + "-en.webp";
+  });
+})();
+</script>
+<script src="js/compte.js"></script>
+<script src="js/musique.js"></script>
+<script src="js/i18n/dict-site.js"></script>
+<script src="js/i18n/dict-livres.js"></script>
+<script src="js/langue.js"></script>
+</body>
+</html>

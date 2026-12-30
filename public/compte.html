@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#171310" />
+<link rel="icon" type="image/png" href="img/favicon.png" />
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
+<meta name="description" content="Mon compte Mes Mondes : pseudo + code PIN, sauvegardes des histoires, du quiz, du donjon et du grimoire." />
+<title>Mon compte - Mes Mondes</title>
+<link rel="stylesheet" href="css/livres-compte.css" />
+</head>
+<body>
+<div class="fond" aria-hidden="true"></div>
+<div class="voile" aria-hidden="true"></div>
+<div class="barre-haut">
+  <a class="retour" href="./">‹ Retour au hall</a>
+  <div class="barre-nav-groupe-droite"></div>
+</div>
+<main>
+  <div class="hero">
+    <div class="eventail" aria-hidden="true">✦</div>
+    <p class="sur-titre">Le registre du musée</p>
+    <h1>Mon compte</h1>
+    <p>Juste un pseudo et un code PIN, rien d'autre. Pas de Discord, pas d'email. Tes sauvegardes te suivent sur téléphone et PC.</p>
+  </div>
+
+  <section class="compte-carte" id="compte-invite" aria-label="Se connecter ou créer un compte">
+    <form id="compte-formulaire" autocomplete="on">
+      <label class="champ">
+        <span>Pseudo</span>
+        <input id="compte-pseudo" name="username" type="text" autocomplete="username"
+               minlength="3" maxlength="24" required placeholder="Ton pseudo de visiteur" />
+      </label>
+      <label class="champ">
+        <span>Code PIN</span>
+        <input id="compte-pin" name="password" type="password" autocomplete="current-password"
+               inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" required
+               placeholder="4 à 8 chiffres" />
+      </label>
+      <div class="boutons">
+        <button class="bouton" type="submit">Se connecter</button>
+        <button class="bouton secondaire" type="button" id="compte-creer">Créer mon compte</button>
+      </div>
+      <p class="message" id="compte-message" role="alert"></p>
+    </form>
+    <p class="mention">En créant ton compte, la progression déjà présente sur cet appareil est reprise dans tes sauvegardes, sans rien perdre.</p>
+  </section>
+
+  <section class="compte-carte" id="compte-connecte" aria-label="Mes sauvegardes" hidden>
+    <h2 id="compte-bonjour">Bonjour</h2>
+    <p class="mention" id="compte-mode"></p>
+    <h2>Mes sauvegardes</h2>
+    <ul class="sauv-liste">
+      <li><strong>Le Chevalier Doré</strong><span id="sauv-histoire"></span></li>
+      <li><strong>Le Quiz de la Conservatrice</strong><span id="sauv-quiz"></span></li>
+      <li><strong>Chevalier Doré, le donjon</strong><span id="sauv-donjon"></span></li>
+      <li><strong>Le Grimoire du Cœur</strong><span id="sauv-grimoire"></span></li>
+      <li><strong>Langue</strong><span id="sauv-langue"></span></li>
+    </ul>
+    <div class="boutons">
+      <a class="bouton" href="bibliotheque.html">Bibliothèque des histoires</a>
+      <button class="bouton secondaire" type="button" id="compte-synchro">Synchroniser</button>
+      <button class="bouton secondaire" type="button" id="compte-deconnexion">Se déconnecter</button>
+    </div>
+  </section>
+
+  <p class="pied">Un musée, des mondes à visiter.<br />Contact Discord : tintin_001</p>
+</main>
+<script src="js/compte.js"></script>
+<script src="js/musique.js"></script>
+<script src="js/i18n/dict-site.js"></script>
+<script src="js/i18n/dict-livres.js"></script>
+<script src="js/langue.js"></script>
+</body>
+</html>

@@ -364,7 +364,7 @@ var state='menu'; // menu | playing | choice | paused | dying | gameover
 var time=0, shake=0, flash=0;
 var wave=1, spawnQueue=0, spawnTimer=0, phase='banner', phaseTimer=0, bossRef=null;
 var enemies=[], projectiles=[], eProjectiles=[], particles=[], pickups=[], texts=[], effects=[];
-var score=0, coins=0, kills=0, bestScore=0;
+var score=0, coins=0, kills=0, bestScore=parseInt(localStorage.getItem('mes-mondes-donjon-meilleur-v1')||'0',10)||0;
 var player=null;
 
 function newPlayer(){
@@ -1502,7 +1502,7 @@ function gameOver(){
   state='gameover';
   var survived=Math.max(0,wave-1);
   var isBest=score>bestScore;
-  if(isBest)bestScore=score;
+  if(isBest){bestScore=score;try{localStorage.setItem('mes-mondes-donjon-meilleur-v1',String(bestScore));}catch(e){}}
   document.getElementById('death-line').textContent=
     'Tu es tombé pendant la vague '+wave+', avec '+WEAPONS[player.weapon].name+' à la main.';
   document.getElementById('st-waves').textContent=survived;
@@ -1559,6 +1559,7 @@ requestAnimationFrame(loop);
 })();
 </script>
 <a class="retour-musee" href="./">‹ Retour au musée</a>
+<script src="js/compte.js"></script>
 <script src="js/musique.js"></script>
 <script src="js/i18n/dict-jeu.js"></script>
 <script src="js/i18n/dict-site.js"></script>

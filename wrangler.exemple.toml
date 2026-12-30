@@ -1,0 +1,14 @@
+# EXEMPLE seulement — ne remplace pas ton wrangler.toml.
+# Le plus simple : brancher la base D1 depuis le tableau de bord
+# Cloudflare (guide pas à pas dans PATCH.txt), sans toucher à ce fichier.
+# Si tu préfères passer par wrangler.toml un jour, ajoute ce bloc au tien
+# en remplaçant database_id par l'identifiant de ta base D1.
+
+name = "profquentin-mes-mondes"
+pages_build_output_dir = "public"
+compatibility_date = "2026-12-28"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mes-mondes-comptes"
+database_id = "REMPLACER-PAR-L-IDENTIFIANT-DE-TA-BASE-D1"
