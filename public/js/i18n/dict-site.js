@@ -514,5 +514,10 @@ window.__I18N__=Object.assign(window.__I18N__||{},{
 " !":"!",
 " ?":"?",
 " »":"”",
-"« ":"“"
+"« ":"“","La Mine de Gribouille":"Gribouille's Mine",
+"Travaille dans la mine avec Gribouille et collectionne 220 pierres précieuses.":"Work in the mine with Gribouille and collect 220 precious stones.",
+"Chevalier Doré, Histoire, Mine, Quiz":"Golden Knight, Story, Mine, Quiz",
+"Collection : ":"Collection: ",
+"Pas encore descendu dans la mine":"Not yet down into the mine"
+
 });

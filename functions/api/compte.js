@@ -22,6 +22,7 @@ const CLES_AUTORISEES = new Set([
   "mes-mondes-grimoire-page",
   "mes-mondes-langue",
   "mes-mondes-donjon-meilleur-v1",
+  "mes-mondes-mine-gribouille-v1",
 ]);
 const TAILLE_MAX = 200000; // par sauvegarde, en caractères
 const SESSION_JOURS = 180;

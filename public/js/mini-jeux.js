@@ -14,7 +14,7 @@
                    tant que le jeu n'existe pas encore.
    - bientot     : true = affiché en « Bientôt », non cliquable ;
                    false = jouable, le clic lance le jeu.
-   - icone       : "manette", "livre" ou "musique".
+   - icone       : "manette", "livre", "musique" ou "pioche".
    ============================================================ */
 
 var MINI_JEUX = [
@@ -31,6 +31,13 @@ var MINI_JEUX = [
     url: "histoire-interactive/",
     bientot: false,
     icone: "livre"
+  },
+  {
+    nom: "La Mine de Gribouille",
+    description: "Travaille dans la mine avec Gribouille et collectionne 220 pierres précieuses.",
+    url: "mine-gribouille/",
+    bientot: false,
+    icone: "pioche"
   },
   {
     nom: "Le Quiz de la Conservatrice",

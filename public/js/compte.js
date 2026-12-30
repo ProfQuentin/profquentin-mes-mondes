@@ -18,7 +18,8 @@
     "mes-mondes-quiz-scores-v1",
     "mes-mondes-grimoire-page",
     "mes-mondes-langue",
-    "mes-mondes-donjon-meilleur-v1"
+    "mes-mondes-donjon-meilleur-v1",
+    "mes-mondes-mine-gribouille-v1"
   ];
   var CLE_SESSION = "mes-mondes-compte-session-v1";
   var CLE_LOCAUX = "mes-mondes-comptes-locaux-v1";
@@ -94,6 +95,27 @@
         out[cle] = JSON.stringify(scores.slice(-200));
       } else if (cle === "mes-mondes-grimoire-page" || cle === "mes-mondes-donjon-meilleur-v1") {
         out[cle] = String(Math.max(parseInt(l, 10) || 0, parseInt(d, 10) || 0));
+      } else if (cle === "mes-mondes-mine-gribouille-v1") {
+        /* Mine de Gribouille : fusion sans perte — exemplaires au
+           maximum par pierre, compteurs au maximum, souvenirs et
+           articles réunis, le reste vient de la partie la plus avancée. */
+        var ma = parse(l, {}), mb = parse(d, {});
+        var avance = (ma.totalOpened || 0) >= (mb.totalOpened || 0) ? ma : mb;
+        var fusionMine = {};
+        for (var km in avance) fusionMine[km] = avance[km];
+        fusionMine.counts = {};
+        [ma.counts || {}, mb.counts || {}].forEach(function (c) {
+          for (var id in c) fusionMine.counts[id] = Math.max(fusionMine.counts[id] || 0, c[id] || 0);
+        });
+        ["totalOpened","totalCailloux","eclats","caillouxStock","biscuitsGiven","tradesCount","lien"]
+          .forEach(function (champ) {
+            fusionMine[champ] = Math.max(ma[champ] || 0, mb[champ] || 0);
+          });
+        fusionMine.memoriesRead = union(ma.memoriesRead, mb.memoriesRead);
+        fusionMine.ownedItems = union(ma.ownedItems, mb.ownedItems);
+        fusionMine.introSeen = !!(ma.introSeen || mb.introSeen);
+        fusionMine.lanternsOn = !!(ma.lanternsOn || mb.lanternsOn);
+        out[cle] = JSON.stringify(fusionMine);
       } else if (cle === "mes-mondes-langue") {
         out[cle] = l; /* la langue de cet appareil gagne */
       } else {
@@ -222,6 +244,10 @@
       quiz: meilleurQuiz,
       donjon: parseInt(lireBrut("mes-mondes-donjon-meilleur-v1"), 10) || 0,
       grimoire: parseInt(lireBrut("mes-mondes-grimoire-page"), 10) || 0,
+      mine: Object.keys(parse(lireBrut("mes-mondes-mine-gribouille-v1"), {}).counts || {})
+        .filter(function (id) {
+          return (parse(lireBrut("mes-mondes-mine-gribouille-v1"), {}).counts || {})[id] > 0;
+        }).length,
       langue: lireBrut("mes-mondes-langue") === "en" ? "en" : "fr"
     };
   }
@@ -269,6 +295,8 @@
           ? "Meilleur score : " + r.quiz : "Aucune manche jouée";
         document.getElementById("sauv-donjon").textContent = r.donjon
           ? "Meilleur score : " + r.donjon : "Aucune partie jouée";
+        document.getElementById("sauv-mine").textContent = r.mine
+          ? "Collection : " + r.mine + "/220 pierres" : "Pas encore descendu dans la mine";
         document.getElementById("sauv-grimoire").textContent = r.grimoire
           ? "Marque-page : page " + (r.grimoire + 1) : "Pas encore ouvert";
         document.getElementById("sauv-langue").textContent =

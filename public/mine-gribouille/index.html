@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#171310" />
+<link rel="icon" type="image/png" href="../img/favicon.png" />
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png" />
+<meta name="description" content="La Mine de Gribouille : travaille dans la mine avec le petit gobelin du musée, ouvre des géodes à la pioche et collectionne 220 pierres précieuses." />
+<title>La Mine de Gribouille - Mes Mondes</title>
+<script src="../js/compte.js"></script>
+<script>
+
+/* ============================================================
+   La Mine de Gribouille — sauvegarde locale du musée.
+   Le jeu validé parlait à un serveur Muse ; sur le site, ses
+   actions sont servies ici depuis localStorage (clé synchronisée
+   par le compte pseudo + PIN via js/compte.js).
+   Taux, pitié, prix et troc : exactement ceux validés.
+   ============================================================ */
+(function(){
+  "use strict";
+  var CLE="mes-mondes-mine-gribouille-v1";
+  var DATA={"stones":[["quartz-lanterne","commun",1],["calcite-rails","commun",1],["agate-biscuit","commun",1],["jaspe-wagonnet","commun",1],["cristal-poussiere","commun",1],["onyx-couloir","commun",1],["cornaline-foyer","commun",1],["aventurine-arches","commun",1],["hematite-forgeron","commun",1],["sodalite-hall","commun",1],["fluorite-profondeurs","commun",2],["labradorite-seuil","commun",2],["pierre-lune-galeries","commun",2],["grenat-croisement","commun",3],["obsidienne-coeur-noir","commun",4],["quartz-fume-abime","commun",5],["saphir-lanternes","rare",1],["emeraude-jardin","rare",1],["rubis-wagon","rare",1],["topaze-explorateur","rare",1],["aigue-marine-naya","rare",1],["citrine-conservatrice","rare",1],["amethyste-arches","rare",2],["turquoise-source","rare",2],["peridot-printemps","rare",2],["spinelle-vera","rare",3],["tanzanite-crepuscule","rare",3],["opale-voix","rare",4],["saphir-etoile-silas","epique",1],["emeraude-salle-verte","epique",1],["grenat-malachar","epique",1],["diamant-lanterne-eternelle","epique",2],["amethyste-royale-liane","epique",2],["beryl-dore-aurel","epique",3],["opale-noire-horloger","epique",4],["saphir-coeur-endormi","epique",5],["amethyste-du-coeur","legendaire",1],["biscuit-dor","legendaire",2],["coeur-de-la-mine","legendaire",4],["etoile-premiere-lanterne","legendaire",5],["quartz-rose-pauses","commun",2],["agate-echos","commun",3],["jaspe-noir-piliers","commun",4],["calcite-coeur","commun",5],["saphir-rails-perdus","rare",2],["emeraude-echos","rare",3],["rubis-piliers","rare",4],["diamant-echos-profonds","epique",3],["amethyste-piliers","epique",4],["echo-dor","legendaire",3],["azurite-des-arches","commun",1],["selenite-des-marches-de-marbre","commun",1],["unakite-de-la-porte-doree","commun",1],["magnesite-des-lanternes","commun",1],["jaspe-de-la-pause","commun",1],["sodalite-du-petit-matin","commun",1],["azurite-des-veilleurs","commun",1],["selenite-du-foyer","commun",1],["unakite-de-la-boite-en-fer","commun",1],["magnesite-des-premiers-pas","commun",1],["jaspe-du-hall","commun",1],["sodalite-des-lampes-de-laiton","commun",1],["azurite-des-gouttes-d-eau","commun",1],["selenite-de-la-lanterne-basse","commun",1],["unakite-des-wagonnets","commun",1],["magnesite-du-contremaitre","commun",1],["jaspe-de-la-salle-claire","commun",1],["sodalite-de-la-verriere","commun",1],["azurite-du-vestibule","commun",1],["selenite-du-banc-des-mineurs","commun",1],["epidote-des-aiguillages","commun",2],["angelite-de-la-voie-morte","commun",2],["quartz-des-galeries-basses","commun",2],["cornaline-des-traverses","commun",2],["labradorite-des-chaines-anciennes","commun",2],["rhodonite-de-la-bifurcation","commun",2],["epidote-des-rails-perdus","commun",2],["angelite-du-tunnel-bas","commun",2],["quartz-des-lampes-suspendues","commun",2],["cornaline-du-wagon-silencieux","commun",2],["labradorite-du-croisement-oublie","commun",2],["rhodonite-du-signal-eteint","commun",2],["epidote-des-brumes-basses","commun",2],["angelite-du-wagonnet-endormi","commun",2],["quartz-des-poussieres-d-or","commun",2],["cornaline-du-dernier-wagon","commun",2],["labradorite-des-pierres-roulees","commun",2],["rhodonite-de-la-grille-rouillee","commun",2],["epidote-des-courbes-du-tunnel","commun",2],["angelite-du-rail-tordu","commun",2],["quartz-de-la-descente","commun",2],["dumortierite-du-puits-sonore","commun",3],["agate-des-soupirs","commun",3],["hematite-de-la-salle-d-ecoute","commun",3],["obsidienne-des-parois-lointaines","commun",3],["howlite-du-couloir-des-voix","commun",3],["serpentine-des-reponses","commun",3],["dumortierite-de-la-galerie-chantante","commun",3],["agate-des-cristaux-chanteurs","commun",3],["hematite-du-chur-souterrain","commun",3],["obsidienne-des-echos","commun",3],["howlite-de-la-voix-perdue","commun",3],["serpentine-des-ondes-de-pierre","commun",3],["dumortierite-du-vent-souterrain","commun",3],["agate-des-murmures","commun",3],["hematite-de-l-echo-triple","commun",3],["obsidienne-des-vibrations","commun",3],["howlite-du-silence-repondant","commun",3],["serpentine-des-resonances","commun",3],["onyx-des-arches-sombres","commun",4],["fluorite-de-la-veille","commun",4],["malachite-des-ombres-hautes","commun",4],["apatite-du-pilier-fendu","commun",4],["celestine-des-gardiens","commun",4],["zoisite-de-la-salle-profonde","commun",4],["onyx-des-voutes-noires","commun",4],["fluorite-du-silence-epais","commun",4],["malachite-des-colonnes-froides","commun",4],["apatite-de-la-salle-des-geants","commun",4],["celestine-des-nuits-sans-lanterne","commun",4],["zoisite-du-marbre-noir","commun",4],["onyx-des-piliers-noirs","commun",4],["grenat-du-souffle-profond","commun",5],["amazonite-de-la-pierre-vivante","commun",5],["prehnite-de-la-respiration","commun",5],["chrysocolle-du-pouls-de-la-pierre","commun",5],["calcite-de-la-derniere-lanterne","commun",5],["aventurine-de-la-pierre-chaude","commun",5],["grenat-du-dernier-seuil","commun",5],["amazonite-des-battements-jumeaux","commun",5],["opale-des-lampes-de-laiton","rare",1],["zircon-des-gouttes-d-eau","rare",1],["chrysoberyl-de-la-lanterne-basse","rare",1],["rubis-des-wagonnets","rare",1],["turquoise-du-contremaitre","rare",1],["morganite-de-la-salle-claire","rare",1],["beryl-de-la-verriere","rare",1],["alexandrite-du-vestibule","rare",1],["topaze-du-banc-des-mineurs","rare",1],["peridot-du-jardin-de-verre","rare",1],["kunzite-du-seuil","rare",1],["diopside-des-rails-d-entree","rare",1],["diopside-du-signal-eteint","rare",2],["goshenite-des-brumes-basses","rare",2],["aigue-marine-du-wagonnet-endormi","rare",2],["spinelle-des-poussieres-d-or","rare",2],["iolite-du-dernier-wagon","rare",2],["tsavorite-des-pierres-roulees","rare",2],["saphir-de-la-grille-rouillee","rare",2],["citrine-des-courbes-du-tunnel","rare",2],["tanzanite-du-rail-tordu","rare",2],["tourmaline-de-la-descente","rare",2],["heliodore-de-la-source-cachee","rare",2],["emeraude-des-eclisses","rare",2],["amethyste-de-la-rampe","rare",2],["emeraude-des-ondes-de-pierre","rare",3],["amethyste-du-vent-souterrain","rare",3],["opale-des-murmures","rare",3],["zircon-de-l-echo-triple","rare",3],["chrysoberyl-des-vibrations","rare",3],["rubis-du-silence-repondant","rare",3],["turquoise-des-resonances","rare",3],["morganite-de-la-cathedrale-basse","rare",3],["beryl-des-cloches-lointaines","rare",3],["alexandrite-du-grand-echo","rare",3],["topaze-des-gouttes-lointaines","rare",3],["peridot-de-la-note-grave","rare",3],["peridot-du-marbre-noir","rare",4],["kunzite-des-piliers-noirs","rare",4],["diopside-de-la-garde-de-pierre","rare",4],["goshenite-des-racines-de-la-montagne","rare",4],["aigue-marine-du-seuil-noir","rare",4],["spinelle-des-colonnes-endormies","rare",4],["iolite-de-la-pierre-veilleuse","rare",4],["tsavorite-des-ombres-dorees","rare",4],["saphir-du-pilier-ancien","rare",4],["citrine-des-profondeurs-calmes","rare",4],["tourmaline-des-veines-chaudes","rare",5],["heliodore-du-cur-endormi","rare",5],["emeraude-des-lueurs-rouges","rare",5],["amethyste-de-la-lumiere-vivante","rare",5],["opale-de-la-veine-du-cur","rare",5],["zircon-des-pulsations","rare",5],["chrysoberyl-de-la-veine-rouge","rare",5],["rubis-du-battement-premier","rare",5],["zircon-du-petit-matin","epique",1],["emeraude-des-veilleurs","epique",1],["alexandrite-du-foyer","epique",1],["tourmaline-de-la-boite-en-fer","epique",1],["opale-de-la-bifurcation","epique",2],["spinelle-des-rails-perdus","epique",2],["morganite-du-tunnel-bas","epique",2],["rubis-des-lampes-suspendues","epique",2],["tanzanite-du-wagon-silencieux","epique",2],["zircon-du-croisement-oublie","epique",2],["topaze-des-reponses","epique",3],["diamant-de-la-galerie-chantante","epique",3],["amethyste-des-cristaux-chanteurs","epique",3],["grenat-du-chur-souterrain","epique",3],["chrysoberyl-des-echos","epique",3],["opale-de-la-voix-perdue","epique",3],["emeraude-de-la-salle-profonde","epique",4],["alexandrite-des-voutes-noires","epique",4],["tourmaline-du-silence-epais","epique",4],["saphir-des-colonnes-froides","epique",4],["beryl-de-la-salle-des-geants","epique",4],["spinelle-de-la-pierre-chaude","epique",5],["morganite-du-dernier-seuil","epique",5],["rubis-des-battements-jumeaux","epique",5],["tanzanite-du-fond-du-monde","epique",5],["larme-de-la-lanterne-mere","legendaire",1],["le-soleil-du-vestibule","legendaire",1],["rails-d-argent-de-la-descente","legendaire",2],["le-wagonnet-de-lune","legendaire",2],["l-echo-premier","legendaire",3],["la-cloche-des-profondeurs","legendaire",3],["la-couronne-des-piliers","legendaire",4],["le-gardien-endormi","legendaire",4],["le-battement-d-or","legendaire",5],["l-aube-souterraine","legendaire",5]],"shop":[["pioche-fer","pioche",150],["pioche-laiton","pioche",800],["pioche-amethyste","pioche",1800],["pioche-doree","pioche",3500],["pioche-coeur","pioche",6000],["socle-marbre","socle",250],["socle-laiton","socle",900],["fond-velours","fond",400],["fond-nuit","fond",1500],["cadre-artdeco","cadre",700],["cadre-ronces","cadre",1200],["plaque-gravee","plaque",500],["lanternes-vitrine","lanternes",600]],"biscuits":[["biscuit-simple",30],["biscuit-pepites",80],["biscuit-dore",250]]};
+  var STONES=DATA.stones.map(function(s){return{id:s[0],rarity:s[1],gallery:s[2]};});
+  var PAR_ID={}; STONES.forEach(function(s){PAR_ID[s.id]=s;});
+  var SHOP=DATA.shop.map(function(i){return{id:i[0],kind:i[1],price:i[2]};});
+  var BISCUITS=DATA.biscuits.map(function(b){return{id:b[0],price:b[1]};});
+  var TAUX={1:{caillou:40.4,commun:44.5,rare:12,epique:3,legendaire:0.1},
+            2:{caillou:35.8,commun:43,rare:16,epique:5,legendaire:0.2},
+            3:{caillou:31.15,commun:43,rare:19,epique:6.5,legendaire:0.35},
+            4:{caillou:27.45,commun:42,rare:22,epique:8,legendaire:0.55},
+            5:{caillou:23.6,commun:40.5,rare:25,epique:10,legendaire:0.9}};
+  var REQUIS={2:{opened:40,distinct:15},3:{opened:120,distinct:40},4:{opened:300,distinct:75},5:{opened:550,distinct:120}};
+  var PRIX={caillou:1,commun:5,rare:25,epique:120,legendaire:1000};
+  var TROC={commun:12,rare:8,epique:5};
+  function defaut(){return{counts:{},totalOpened:0,totalCailloux:0,sinceLegendary:0,sinceEpic:0,
+    currentGallery:1,introSeen:false,memoriesRead:[],pending:null,eclats:0,caillouxStock:0,
+    ownedItems:[],activePickaxe:"bois",activeDecor:null,biscuitsGiven:0,tradesCount:0,
+    activeSocle:"bois-sombre",activeFond:"noir-musee",activeCadre:"dore-fin",
+    plaqueName:null,lanternsOn:false,lien:0};}
+  function lire(){try{var v=JSON.parse(localStorage.getItem(CLE)||"null");
+    if(!v||typeof v!=="object")return defaut();
+    var d=defaut();for(var k in d)if(v[k]===undefined)v[k]=d[k];return v;}catch(e){return defaut();}}
+  function ecrire(etat){try{localStorage.setItem(CLE,JSON.stringify(etat));}catch(e){}}
+  function distinct(counts){var n=0;STONES.forEach(function(s){if((counts[s.id]||0)>0)n++;});return n;}
+  function galerieOuverte(g,etat){if(g<=1)return true;var r=REQUIS[g];
+    return !!r&&etat.totalOpened>=r.opened&&distinct(etat.counts)>=r.distinct;}
+  function tauxEffectifs(g,depuisLeg){
+    var base=TAUX[g]||TAUX[1],t={caillou:base.caillou,commun:base.commun,rare:base.rare,epique:base.epique,legendaire:base.legendaire};
+    if(depuisLeg>=250){var bonus=(depuisLeg-250+1)*0.03;
+      var deCaillou=Math.min(bonus,t.caillou),deCommun=Math.min(bonus-deCaillou,t.commun);
+      t.caillou-=deCaillou;t.commun-=deCommun;t.legendaire+=deCaillou+deCommun;}
+    return t;}
+  function tirerGenre(g,etat){
+    if(etat.sinceLegendary+1>=700)return"legendaire";
+    var t=tauxEffectifs(g,etat.sinceLegendary);
+    if(etat.sinceEpic+1>=40){var tot=t.epique+t.legendaire;
+      return Math.random()*tot<t.legendaire?"legendaire":"epique";}
+    var roll=Math.random()*100,ordre=["caillou","commun","rare","epique","legendaire"];
+    for(var i=0;i<ordre.length;i++){roll-=t[ordre[i]];if(roll<0)return ordre[i];}
+    return"commun";}
+  function tirerPierre(rarete,g,counts){
+    var pool=STONES.filter(function(s){return s.rarity===rarete&&s.gallery<=g;});
+    var poids=pool.map(function(s){return(counts[s.id]||0)>0?1:4;});
+    var total=poids.reduce(function(a,b){return a+b;},0),roll=Math.random()*total;
+    for(var i=0;i<pool.length;i++){roll-=poids[i];if(roll<0)return pool[i].id;}
+    return pool[pool.length-1].id;}
+  function appliquerArticle(etat,item){
+    if(item.kind==="pioche")etat.activePickaxe=item.id;
+    if(item.kind==="socle")etat.activeSocle=item.id;
+    if(item.kind==="fond")etat.activeFond=item.id;
+    if(item.kind==="cadre")etat.activeCadre=item.id;
+    if(item.kind==="lanternes")etat.lanternsOn=true;}
+  function erreur(msg){var e=new Error(msg);e.__mine=true;throw e;}
+  function action(nom,args){
+    var etat=lire();
+    function sauver(extra){ecrire(etat);var out={state:etat};
+      if(extra)for(var k in extra)out[k]=extra[k];return out;}
+    switch(nom){
+      case"getState":return{state:etat};
+      case"markIntroSeen":etat.introSeen=true;return sauver();
+      case"openGeode":{
+        if(etat.pending)return{state:etat,pending:etat.pending};
+        var g=galerieOuverte(args.gallery,etat)?args.gallery:1;
+        var genre=tirerGenre(g,etat),pending;
+        if(genre==="caillou"){pending={kind:"caillou",stoneId:null,isNew:false};etat.totalCailloux++;}
+        else{var id=tirerPierre(genre,g,etat.counts);
+          pending={kind:"pierre",stoneId:id,isNew:(etat.counts[id]||0)===0};}
+        etat.totalOpened++;
+        etat.sinceLegendary=genre==="legendaire"?0:etat.sinceLegendary+1;
+        etat.sinceEpic=(genre==="epique"||genre==="legendaire")?0:etat.sinceEpic+1;
+        etat.currentGallery=g;etat.pending=pending;
+        return sauver({pending:pending});}
+      case"collectPending":{
+        var collecte=null;
+        if(etat.pending&&etat.pending.kind==="pierre"&&etat.pending.stoneId&&PAR_ID[etat.pending.stoneId]){
+          collecte=etat.pending.stoneId;
+          etat.counts[collecte]=(etat.counts[collecte]||0)+1;}
+        if(etat.pending&&etat.pending.kind==="caillou")etat.caillouxStock++;
+        etat.pending=null;return sauver({collectedStoneId:collecte});}
+      case"setGallery":
+        if(galerieOuverte(args.gallery,etat))etat.currentGallery=args.gallery;
+        return sauver();
+      case"markMemoryRead":
+        if(etat.memoriesRead.indexOf(args.memoryId)<0)etat.memoriesRead.push(args.memoryId);
+        return sauver();
+      case"resetGame":etat=defaut();return sauver();
+      case"sellDuplicate":{
+        var pierre=PAR_ID[args.stoneId];if(!pierre)erreur("Pierre inconnue.");
+        var n=etat.counts[pierre.id]||0;
+        if(n<=1)erreur("Gribouille refuse : la dernière copie reste dans la vitrine.");
+        etat.counts[pierre.id]=n-1;etat.eclats+=PRIX[pierre.rarity];
+        return sauver({gained:PRIX[pierre.rarity]});}
+      case"sellAllDuplicates":{
+        var gagne=etat.caillouxStock*PRIX.caillou,vendus=etat.caillouxStock;
+        STONES.forEach(function(s){var c=etat.counts[s.id]||0;
+          if(c>1){gagne+=(c-1)*PRIX[s.rarity];vendus+=c-1;etat.counts[s.id]=1;}});
+        etat.caillouxStock=0;etat.eclats+=gagne;
+        return sauver({gained:gagne,sold:vendus});}
+      case"sellGravel":{
+        var g2=etat.caillouxStock*PRIX.caillou;
+        etat.eclats+=g2;etat.caillouxStock=0;return sauver({gained:g2});}
+      case"buyItem":{
+        var item=null;SHOP.forEach(function(i){if(i.id===args.itemId)item=i;});
+        if(!item)erreur("Article inconnu.");
+        if(etat.ownedItems.indexOf(item.id)>=0)erreur("Tu possèdes déjà cet article.");
+        if(etat.eclats<item.price)erreur("Pas assez d'éclats pour le moment.");
+        etat.eclats-=item.price;etat.ownedItems.push(item.id);
+        appliquerArticle(etat,item);return sauver();}
+      case"equipItem":{
+        if(args.itemId==="bois"){etat.activePickaxe="bois";return sauver();}
+        var defauts={"bois-sombre":function(){etat.activeSocle="bois-sombre";},
+          "noir-musee":function(){etat.activeFond="noir-musee";},
+          "dore-fin":function(){etat.activeCadre="dore-fin";},
+          "lanternes-off":function(){etat.lanternsOn=false;}};
+        if(defauts[args.itemId]){defauts[args.itemId]();return sauver();}
+        var it=null;SHOP.forEach(function(i){if(i.id===args.itemId)it=i;});
+        if(!it||etat.ownedItems.indexOf(it.id)<0)erreur("Article non possédé.");
+        appliquerArticle(etat,it);return sauver();}
+      case"setPlaqueName":
+        if(etat.ownedItems.indexOf("plaque-gravee")<0)
+          erreur("Il faut d'abord acheter la plaque gravée.");
+        etat.plaqueName=String(args.name||"").trim().slice(0,48);return sauver();
+      case"buyBiscuit":{
+        var biscuit=null;BISCUITS.forEach(function(b){if(b.id===args.biscuitId)biscuit=b;});
+        if(!biscuit)erreur("Biscuit inconnu.");
+        if(etat.eclats<biscuit.price)erreur("Pas assez d'éclats pour ce biscuit.");
+        etat.eclats-=biscuit.price;etat.biscuitsGiven++;return sauver();}
+      case"tradeDuplicates":{
+        var cout=TROC[args.rarity];if(!cout)erreur("Ce troc n'existe pas.");
+        var cible=PAR_ID[args.targetStoneId];
+        if(!cible||cible.rarity!==args.rarity)erreur("Pierre de troc invalide.");
+        if((etat.counts[cible.id]||0)>0)erreur("Cette pierre est déjà dans la vitrine.");
+        var maxG=1;for(var gg=5;gg>=2;gg--)if(galerieOuverte(gg,etat)){maxG=gg;break;}
+        if(cible.gallery>maxG)erreur("Cette pierre dort dans une galerie encore verrouillée.");
+        var donneurs=STONES.filter(function(s){return s.rarity===args.rarity&&(etat.counts[s.id]||0)>1;})
+          .sort(function(a,b){return(etat.counts[b.id]||0)-(etat.counts[a.id]||0);});
+        var dispo=donneurs.reduce(function(somme,s){return somme+((etat.counts[s.id]||0)-1);},0);
+        if(dispo<cout)erreur("Pas assez de doublons pour ce troc.");
+        var reste=cout;
+        donneurs.forEach(function(d){if(reste<=0)return;
+          var pris=Math.min(reste,(etat.counts[d.id]||0)-1);
+          etat.counts[d.id]=(etat.counts[d.id]||0)-pris;reste-=pris;});
+        etat.counts[cible.id]=1;etat.tradesCount++;return sauver();}
+      case"addLien":etat.lien++;return sauver();
+      default:return{};
+    }
+  }
+  var vraiFetch=window.fetch.bind(window);
+  window.fetch=function(url,options){
+    var u=String(url&&url.url?url.url:url);
+    if(/\/actions(\?|$)/.test(u)&&options&&options.body){
+      try{
+        var corps=JSON.parse(options.body);
+        var data=action(corps.action,corps.args||{});
+        return Promise.resolve(new Response(JSON.stringify({data:data}),
+          {status:200,headers:{"content-type":"application/json"}}));
+      }catch(e){
+        return Promise.resolve(new Response(JSON.stringify({error:String(e&&e.message||e)}),
+          {status:400,headers:{"content-type":"application/json"}}));
+      }
+    }
+    return vraiFetch(url,options);
+  };
+})();
+
+</script>
+<link rel="stylesheet" crossorigin href="./assets/index-7pqdfty8.css">
+<script type="module" crossorigin src="./assets/index-m39anrd4.js"></script>
+</head>
+<body>
+<div data-generated-space-root=""></div>
+<style>
+.retour-hall{position:fixed;z-index:999;left:max(10px,env(safe-area-inset-left,0px));
+bottom:max(10px,env(safe-area-inset-bottom,0px));
+display:inline-flex;align-items:center;gap:6px;padding:8px 14px;color:#f0d488;background:rgba(23,16,11,.88);
+border:1px solid #c9a24d;text-decoration:none;font:600 14px/1.2 Georgia,serif;letter-spacing:.04em;
+clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.retour-hall:hover{background:rgba(43,30,16,.95);color:#ffe9b0}
+</style>
+<a class="retour-hall" href="../">‹ Retour au hall</a>
+<script src="../js/i18n/dict-mine.js"></script>
+<script src="../js/langue.js"></script>
+</body>
+</html>

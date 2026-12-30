@@ -98,7 +98,7 @@
 
   function afficherCarrousel() {
     var mobile = window.innerWidth <= 640;
-    var pas = mobile ? 82 : 119; // écart en % de la largeur du panneau
+    var pas = mobile ? 88 : 124; // écart en % de la largeur du panneau (panneaux agrandis)
     cartes.forEach(function (carte, i) {
       var rel = positionRelative(i);
       var centre = rel === 0;
@@ -114,7 +114,7 @@
       } else {
         carte.style.transform =
           "translateX(" + rel * pas + "%)" +
-          " scale(" + (centre ? 1 : 0.86) + ")" +
+          " scale(" + (centre ? 1 : 0.88) + ")" +
           " rotateY(" + rel * -14 + "deg)";
         carte.style.opacity = centre ? "1" : "0.96";
         carte.style.filter = centre ? "none" : "brightness(0.84) saturate(0.95)";
@@ -376,6 +376,11 @@
       '<svg viewBox="0 0 28 28" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' +
       '<path d="M14 6.5C11.5 4.6 8 4 4.5 4.8v17.4c3.5-.8 7-.2 9.5 1.7 2.5-1.9 6-2.5 9.5-1.7V4.8C20 4 16.5 4.6 14 6.5Z"/>' +
       '<path d="M14 6.5v17.4"/></svg>',
+    pioche:
+      '<svg viewBox="0 0 28 28" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M4 9C8 4.5 14 2.8 20.5 4.2 15.8 5.6 12 8.6 9.8 13"/>' +
+      '<path d="M24 9c-4-4.5-10-6.2-16.5-4.8C12.2 5.6 16 8.6 18.2 13"/>' +
+      '<path d="M14 9.5 8.5 24M14 9.5l-1.2 3"/></svg>',
     musique:
       '<svg viewBox="0 0 28 28" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' +
       '<path d="M11 21.5V7l11-2.2v13.7"/>' +

@@ -83,5 +83,8 @@ window.__I18N__=Object.assign(window.__I18N__||{},{
 "Un livre par personnage":"One book per character",
 "Pseudo":"Username",
 "Langue":"Language",
-"Français":"French"
+"Français":"French",
+"La Mine de Gribouille":"Gribouille's Mine",
+"Collection : ":"Collection: ",
+"Pas encore descendu dans la mine":"Not yet down into the mine"
 });

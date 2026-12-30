@@ -1849,3 +1849,60 @@ button.tiroir-entree:hover, a.tiroir-entree:hover {
 @media (prefers-reduced-motion: reduce) {
   .recherche-globale-resultats { scroll-behavior: auto; }
 }
+
+/* ---------- Hall mieux rempli (demande de Quentin) ----------
+   Aucune décoration ajoutée : on remplit simplement le vide.
+   Panneaux des salles plus grands et remontés, carrousel qui
+   occupe presque toute la hauteur, fond du hall zoomé et
+   recadré vers le bas pour rogner le plafond. Recherche,
+   titre et burger inchangés ; flèches, points et médaillon
+   de l'explorateur restent hors des panneaux. */
+.scene {
+  --carte-largeur: min(392px, 27vw);
+  max-height: none;
+}
+.scene-fond {
+  /* Zoom léger : le plafond vide est rogné, le sol et les
+     vitrines prennent plus de place. max() garantit la
+     couverture complète même sur écran haut et étroit. */
+  background-size: max(118%, 175vh) auto;
+  background-position: center 68%;
+}
+.carte-salle {
+  top: 4.2%;
+  width: var(--carte-largeur);
+  height: min(84%, 760px);
+  margin-left: calc(var(--carte-largeur) / -2);
+}
+.carte-contenu { padding-top: clamp(16px, 2.6vh, 26px); }
+.carte-logo, .carte-a-venir { margin-top: clamp(40px, 7.5vh, 76px); }
+.fleche { top: 46.5%; }
+.fleche-gauche { left: calc(50% - var(--carte-largeur) * 0.645); }
+.fleche-droite { left: calc(50% + var(--carte-largeur) * 0.645); }
+.points { bottom: clamp(8px, 1.8vh, 18px); }
+
+@media (max-width: 640px) {
+  .scene { --carte-largeur: min(302px, 74vw); }
+  .scene-fond {
+    background-size: max(118%, 58vh) auto;
+    background-position: center 70%;
+  }
+  .carte-salle {
+    top: 4%;
+    width: var(--carte-largeur);
+    height: min(75.5%, 620px);
+    margin-left: calc(var(--carte-largeur) / -2);
+  }
+  .carte-logo, .carte-a-venir { margin-top: clamp(34px, 6.5vh, 58px); }
+  .fleche { top: 45%; }
+  .fleche-gauche { left: 42px; }
+  .fleche-droite { left: calc(100% - 42px); }
+  .points { bottom: 14px; }
+}
+
+/* Écrans bas (petit portable, fenêtre réduite) : le panneau
+   prend encore un peu plus de hauteur, logo resserré. */
+@media (max-height: 700px) and (min-width: 641px) {
+  .carte-salle { top: 3%; height: min(87%, 760px); }
+  .carte-logo, .carte-a-venir { margin-top: clamp(26px, 5vh, 44px); }
+}
