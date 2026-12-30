@@ -1698,3 +1698,154 @@ button.tiroir-entree:hover, a.tiroir-entree:hover {
   .tiroir-menu, .tiroir-fond { transition: none; }
 }
 .tiroir-langue .tiroir-lab strong { white-space: nowrap; font-size: 0.98rem; }
+
+/* ============================================================
+   Correctifs tiroir + recherche globale de l'en-tête
+   (demandes de Quentin, captures du 30 déc. 2026)
+   ============================================================ */
+
+/* --- Icônes du tiroir entières et nettes ---
+   Avant : clip-path sur l'icône elle-même coupait le cadre
+   octogonal sur les diagonales (lignes discontinues).
+   Maintenant : fond doré octogonal + intérieur brun-noir en
+   ::before, et le dessin SVG au-dessus, jamais découpé. */
+.tiroir-ico {
+  position: relative; border: 0; background: #c9a24d;
+  clip-path: polygon(22% 0, 78% 0, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0 78%, 0 22%);
+}
+.tiroir-ico::before {
+  content: ""; position: absolute; inset: 1.5px; background: #241a10;
+  clip-path: polygon(22% 0, 78% 0, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0 78%, 0 22%);
+}
+.tiroir-ico svg { position: relative; z-index: 1; flex: none; }
+.tiroir-futur .tiroir-ico { color: #e9c979; font-size: 1rem; }
+/* Le drapeau garde son propre octogone, sans cadre ajouté */
+.tiroir-ico-langue { background: none; clip-path: none; }
+.tiroir-ico-langue::before { content: none; }
+.tiroir-ico-langue #bouton-langue { margin: 0 auto; }
+
+/* --- Langue : les boutons FR/EN ne chevauchent plus le libellé ---
+   Ils passent sur leur propre ligne, alignés sous le libellé. */
+.tiroir-langue { flex-wrap: wrap; cursor: default; }
+.tiroir-langue .tiroir-lab { flex: 1 1 auto; min-width: 0; }
+.tiroir-langue .tiroir-lab strong { white-space: normal; }
+.tiroir-langue-choix {
+  order: 3; flex: 1 0 calc(100% - 56px); margin: 4px 0 2px 56px;
+  display: flex; gap: 8px; align-items: center; justify-content: flex-start;
+}
+.tiroir-lg { padding: 7px 18px; min-height: 36px; }
+
+/* --- Recherche globale dans l'en-tête ---
+   PC : barre élégante à gauche, titre toujours centré
+   (colonnes 1fr auto 1fr), burger à droite.
+   Téléphone : loupe octogonale à gauche, la barre se déploie
+   en pleine largeur sous l'en-tête. */
+.bouton-recherche-mobile { display: none; }
+.recherche-globale {
+  justify-self: start; position: relative;
+  width: min(340px, 100%); min-width: 0;
+  display: flex; align-items: center;
+}
+.recherche-globale-loupe {
+  position: absolute; left: 12px; color: #c9a24d; pointer-events: none;
+}
+#recherche-globale-input {
+  width: 100%; min-width: 0; height: 40px; padding: 0 36px 0 38px;
+  background: #0d0905; color: #f3e5c3;
+  border: 1px solid #8a6a24; border-radius: 2px;
+  font-family: var(--serif); font-size: 0.95rem;
+  box-shadow: inset 0 0 0 3px rgba(18, 13, 8, 0.9), inset 0 0 0 4px rgba(201, 162, 77, 0.22);
+  outline: none; -webkit-appearance: none; appearance: none;
+}
+#recherche-globale-input::placeholder { color: #a89372; font-style: italic; }
+#recherche-globale-input:focus { border-color: #c9a24d; background: #120d08; }
+#recherche-globale-input::-webkit-search-cancel-button { display: none; }
+.recherche-globale-effacer {
+  position: absolute; right: 4px; width: 30px; height: 30px; min-height: 30px;
+  border: 0; background: none; color: #c9b183; font-size: 0.85rem; cursor: pointer;
+  touch-action: manipulation;
+}
+.recherche-globale-effacer:hover { color: #e9c979; }
+
+.recherche-globale-resultats {
+  position: absolute; top: calc(100% + 10px); left: 0; z-index: 130;
+  width: min(430px, calc(100vw - 24px)); max-height: min(70vh, 560px);
+  overflow-y: auto; overscroll-behavior: contain;
+  background: linear-gradient(180deg, #1e150c 0%, #120d08 100%);
+  border: 1.5px solid #c9a24d; border-radius: 2px;
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.75), inset 0 0 0 4px rgba(18, 13, 8, 0.9), inset 0 0 0 5px rgba(201, 162, 77, 0.25);
+  padding: 10px 8px 8px; font-family: var(--serif);
+  scrollbar-width: thin; scrollbar-color: #8a6a24 transparent;
+}
+.rg-groupe {
+  margin: 8px 10px 4px; font-family: "Limelight", Georgia, serif;
+  font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: #c9a24d;
+}
+.rg-groupe:first-child { margin-top: 2px; }
+.rg-item {
+  display: flex; align-items: center; gap: 12px; width: 100%;
+  padding: 8px 10px; text-align: left; text-decoration: none;
+  background: none; border: 0; border-radius: 2px;
+  color: #f3e5c3; font-family: var(--serif); font-size: 1rem; cursor: pointer;
+  touch-action: manipulation;
+}
+.rg-item:hover, .rg-item:focus-visible, .rg-item.est-actif {
+  background: linear-gradient(90deg, rgba(201, 162, 77, 0.2), rgba(201, 162, 77, 0.04));
+}
+.rg-vignette {
+  position: relative; flex: 0 0 52px; width: 52px; height: 40px;
+  overflow: hidden; border: 1px solid rgba(201, 162, 77, 0.7); background: #241a10;
+}
+.rg-vignette img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rg-vignette-perso { flex-basis: 40px; width: 40px; }
+.rg-vignette-perso img { object-fit: cover; object-position: top center; }
+.rg-numero {
+  position: absolute; left: 3px; bottom: 3px; padding: 1px 5px;
+  background: rgba(18, 13, 8, 0.88); border: 1px solid rgba(201, 162, 77, 0.8);
+  color: #e9c979; font-size: 0.68rem; letter-spacing: 0.12em;
+}
+.rg-texte { flex: 1; min-width: 0; }
+.rg-nom { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rg-detail {
+  display: block; font-size: 0.82rem; color: #c9b183; font-style: italic;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rg-fleche { color: #c9a24d; font-size: 1.2rem; flex: none; }
+.rg-vide { margin: 6px 10px 8px; color: #c9b183; font-style: italic; line-height: 1.55; }
+
+@media (max-width: 900px) {
+  .recherche-globale { width: min(250px, 100%); }
+  #recherche-globale-input { font-size: 0.9rem; }
+}
+@media (max-width: 760px) {
+  /* Loupe octogonale à gauche, titre centré, burger à droite ;
+     la barre déployée prend toute la largeur en 2e ligne. */
+  .bouton-recherche-mobile {
+    justify-self: start; position: relative;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 42px; height: 42px; min-height: 42px; padding: 0;
+    border: 0; border-radius: 0; background: #c9a24d; color: #e9c979; cursor: pointer;
+    clip-path: polygon(22% 0, 78% 0, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0 78%, 0 22%);
+    touch-action: manipulation;
+  }
+  .bouton-recherche-mobile::before {
+    content: ""; position: absolute; inset: 1.5px; background: #1d150c;
+    clip-path: polygon(22% 0, 78% 0, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0 78%, 0 22%);
+  }
+  .bouton-recherche-mobile svg { position: relative; z-index: 1; }
+  .recherche-globale { display: none; }
+  .barre-nav.recherche-ouverte .recherche-globale {
+    display: flex; grid-column: 1 / -1; grid-row: 2;
+    width: 100%; padding: 2px 0 6px;
+  }
+  .barre-nav.recherche-ouverte .recherche-globale-resultats {
+    width: 100%; max-height: 62vh;
+  }
+  #recherche-globale-input { height: 44px; font-size: 1rem; }
+}
+@media (max-width: 430px) {
+  .bouton-recherche-mobile { width: 40px; height: 40px; min-height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .recherche-globale-resultats { scroll-behavior: auto; }
+}

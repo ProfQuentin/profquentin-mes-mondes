@@ -46,10 +46,27 @@
     </div>
   </div>
 
-  <!-- En-tête allégé : titre centré, un seul bouton menu octogone
-       burger à droite. Tout le reste vit dans le tiroir du musée. -->
-  <header class="barre-nav">
-    <span class="barre-nav-vide" aria-hidden="true"></span>
+  <!-- En-tête allégé : recherche globale à gauche, titre centré,
+       un seul bouton menu octogone burger à droite. Tout le reste
+       vit dans le tiroir du musée. Sur téléphone, la loupe déploie
+       la barre de recherche sous l'en-tête. -->
+  <header class="barre-nav" id="barre-nav">
+    <button class="bouton-recherche-mobile" type="button" id="bouton-recherche-mobile"
+            aria-expanded="false" aria-controls="recherche-globale"
+            aria-label="Ouvrir la recherche" title="Rechercher">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="m10.5 8.4 1.5 1.5-1.5 1.5-1.5-1.5Z" fill="currentColor" stroke="none"/></svg>
+    </button>
+    <div class="recherche-globale" id="recherche-globale" role="search">
+      <svg class="recherche-globale-loupe" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+      <input type="search" id="recherche-globale-input"
+             placeholder="Rechercher une salle, un personnage…"
+             aria-label="Rechercher une salle ou un personnage"
+             autocomplete="off" enterkeyhint="search"
+             aria-expanded="false" aria-controls="recherche-globale-resultats">
+      <button class="recherche-globale-effacer" type="button" id="recherche-globale-effacer"
+              aria-label="Effacer la recherche" hidden>✕</button>
+      <div class="recherche-globale-resultats" id="recherche-globale-resultats" hidden></div>
+    </div>
     <a class="marque" href="./" aria-label="Mes Mondes, retour au hall">
       <img src="img/favicon.png" alt="" width="36" height="36">
       <span>Mes Mondes</span>
@@ -104,7 +121,7 @@
         </span>
       </div>
       <div class="tiroir-entree tiroir-futur" aria-hidden="true">
-        <span class="tiroir-ico">✦</span>
+        <span class="tiroir-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4Z" fill="currentColor"/></svg></span>
         <span class="tiroir-lab"><strong>Et la suite…</strong><span>Les prochaines entrées viendront ici</span></span>
       </div>
     </nav>
@@ -367,6 +384,7 @@
 <script src="js/i18n/dict-site.js"></script>
 <script src="js/i18n/dict-lore.js"></script>
 <script src="js/menu.js"></script>
+<script src="js/recherche-globale.js"></script>
 <script src="js/langue.js"></script>
 </body>
 </html>
