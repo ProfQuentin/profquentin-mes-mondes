@@ -157,6 +157,20 @@
     if (!isNaN(sauvegarde)) page = Math.min(Math.max(sauvegarde, 0), pages.length - 1);
   } catch (e) { /* stockage indisponible : lecture sans marque-page */ }
 
+  /* Couverture ancienne gravée : FR ou EN selon la langue choisie
+     (bouton drapeau, choix mémorisé par langue.js). */
+  var langueEn = false;
+  try { langueEn = localStorage.getItem("mes-mondes-langue") === "en"; } catch (e) {}
+  var couvertureSrc = langueEn
+    ? "img/grimoire-couverture-en.webp"
+    : "img/grimoire-couverture-fr.webp";
+  var couvertureAlt = langueEn ? "The Grimoire of the Heart" : "Le Grimoire du Cœur";
+  var couvertureSalle = document.getElementById("grimoire-couverture");
+  if (couvertureSalle) {
+    couvertureSalle.src = couvertureSrc;
+    couvertureSalle.alt = couvertureAlt;
+  }
+
   var fond = document.getElementById("grimoire-fond");
   var zone = document.getElementById("grimoire-page");
   var compteur = document.getElementById("grimoire-compteur");
@@ -181,8 +195,8 @@
     var html = "";
     if (p.type === "couverture") {
       html = '<div class="grimoire-couverture-page">' +
-        '<div class="grimoire-eventail" aria-hidden="true">✦</div>' +
-        "<h3>LE GRIMOIRE<br>DU CŒUR</h3>" +
+        '<img class="grimoire-couverture-img" src="' + couvertureSrc +
+        '" alt="' + couvertureAlt + '" width="760" height="1013" />' +
         '<p class="grimoire-sous-titre">Histoire du musée, de ses gardiens<br>et de ce qui bat sous le hall</p>' +
         '<div class="grimoire-losange" aria-hidden="true"><i>♥</i></div>' +
         '<p class="grimoire-note">Tenu par Liane, conservatrice.<br>À lire à voix basse, près du Cœur.</p></div>';
