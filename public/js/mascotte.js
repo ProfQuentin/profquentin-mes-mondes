@@ -10,6 +10,7 @@
     "Chaque salle abrite un site créé autour d'un jeu que Quentin adore.",
     "Tu peux faire défiler les salles avec les flèches, ou balayer du doigt.",
     "L'icône des arches, en haut à gauche, trouve n'importe quelle salle, même quand il y en aura cinquante.",
+    "L'icône des deux bustes, en haut à gauche, présente tous les personnages du musée et leurs histoires.",
     "Salle 01 : Satisfactory. Attention, les usines de Quentin sont immenses.",
     "Salle 02 : La Bibliothèque, le guide Minecraft. Le livre enchanté brille pour de vrai.",
     "Salle 03 : Subnautica. Retiens ton souffle, on plonge.",

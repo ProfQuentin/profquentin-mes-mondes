@@ -50,6 +50,7 @@
        manette = mes mini-jeux, nom du site centré. Aucun texte dans
        les boutons, pour un en-tête fin sur PC comme sur téléphone. -->
   <header class="barre-nav">
+    <div class="barre-nav-groupe">
     <button class="bouton-points" type="button" id="bouton-menu-salles"
             aria-haspopup="dialog" aria-expanded="false" aria-controls="panneau-salles"
             aria-label="Toutes les salles : trouver un site de jeu"
@@ -63,6 +64,20 @@
         <path d="M18 15.2v5.1"/>
       </svg>
     </button>
+
+    <button class="bouton-personnages" type="button" id="bouton-menu-personnages"
+            aria-haspopup="dialog" aria-expanded="false" aria-controls="panneau-personnages"
+            aria-label="Les personnages du musée : leurs histoires"
+            title="Les personnages du musée">
+      <svg class="icone-entete icone-personnages" viewBox="0 0 36 28" width="26" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="13" cy="9" r="4.6"/>
+        <path d="M4.5 24.5c.8-4.4 4.2-6.8 8.5-6.8s7.7 2.4 8.5 6.8"/>
+        <circle cx="25.5" cy="10.5" r="3.6"/>
+        <path d="M23.2 18.2c3.6-.4 6.9 1.8 7.8 5.6"/>
+        <path d="m13 2.2.9 1.8 1.8.9-1.8.9-.9 1.8-.9-1.8-1.8-.9 1.8-.9Z" fill="currentColor" stroke="none"/>
+      </svg>
+    </button>
+    </div>
 
     <a class="marque" href="./" aria-label="ProfQuentin — Mes mondes, retour au hall">
       <img src="img/favicon.png" alt="" width="36" height="36">
@@ -135,6 +150,43 @@
     <nav class="panneau-jeux-liste" id="panneau-jeux-liste" aria-label="Liste des mini-jeux"></nav>
   </aside>
 
+  <!-- Panneau « Les personnages du musée » : galerie + fiches détaillées.
+       Les personnages viennent de js/personnages.js. -->
+  <div class="panneau-personnages-fond" id="panneau-personnages-fond" hidden></div>
+  <aside class="panneau-personnages" id="panneau-personnages" role="dialog" aria-modal="true"
+         aria-labelledby="panneau-personnages-titre" hidden>
+    <div class="panneau-personnages-entete">
+      <div>
+        <h2 id="panneau-personnages-titre">Les personnages du musée</h2>
+        <p>Les gardiens, les alliés… et celui qui veut voler le Cœur.</p>
+      </div>
+      <button class="panneau-personnages-fermer" type="button" id="panneau-personnages-fermer"
+              aria-label="Fermer la galerie des personnages">✕</button>
+    </div>
+    <div class="panneau-personnages-defile">
+      <div class="personnages-outils" id="personnages-outils">
+        <label class="recherche personnages-recherche">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <input type="search" id="recherche-personnages" placeholder="Rechercher un personnage, une salle…"
+                 aria-label="Rechercher un personnage" autocomplete="off" enterkeyhint="search">
+        </label>
+        <div class="personnages-filtres" role="group" aria-label="Filtrer les personnages">
+          <button type="button" class="personnages-filtre est-actif" data-filtre-personnages="tous" aria-pressed="true">Tous</button>
+          <button type="button" class="personnages-filtre" data-filtre-personnages="gardiens" aria-pressed="false">Les gardiens</button>
+          <button type="button" class="personnages-filtre" data-filtre-personnages="allies" aria-pressed="false">Les alliés</button>
+          <button type="button" class="personnages-filtre" data-filtre-personnages="antagoniste" aria-pressed="false">L'antagoniste</button>
+        </div>
+        <p class="personnages-compte" id="personnages-compte" aria-live="polite"></p>
+      </div>
+      <div class="personnages-grille" id="personnages-grille"></div>
+      <p class="personnages-vide" id="personnages-vide" hidden>
+        Aucun personnage ne correspond à ta recherche.<br>
+        Essaie un nom, un rôle ou une salle du musée.
+      </p>
+      <article class="personnage-fiche" id="personnage-fiche" hidden></article>
+    </div>
+  </aside>
+
   <main id="contenu">
     <h1 class="titre-masque">ProfQuentin — Mes mondes, le musée de mes sites de jeux vidéo</h1>
 
@@ -183,8 +235,8 @@
         </button>
       </div>
       <button class="mascotte-rouvrir" type="button" id="mascotte-rouvrir" hidden
-              aria-label="Rappeler l'explorateur du musée">
-        <img src="img/mascotte-explorateur.png" alt="">
+              aria-label="Rappeler l'explorateur du musée" title="Rappeler l'explorateur">
+        <img src="img/medaillon-explorateur.webp" alt="" width="384" height="384">
       </button>
     </section>
 
@@ -240,6 +292,7 @@
   <script src="js/salles.js"></script>
   <script src="js/mini-jeux.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/personnages.js"></script>
   <script src="js/mascotte.js"></script>
   <script src="js/explorateur-hybride.js"></script>
   <script src="js/intro.js"></script>
