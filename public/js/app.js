@@ -257,7 +257,19 @@
       return q.split(/\s+/).every(function (mot) { return foin.indexOf(mot) !== -1; });
     });
 
-    panneauListe.innerHTML = resultats.map(function (salle) {
+    /* Salle spéciale : le Cœur du Musée, toujours en tête du menu
+       (visible sans recherche, ou si on cherche « cœur »). */
+    var coeurVisible = !q || "coeur du musee salle speciale".indexOf(q) !== -1 || q.indexOf("coeur") !== -1;
+    var entreeCoeur = coeurVisible
+      ? '<a class="panneau-item panneau-item-coeur" href="coeur.html">' +
+          '<span class="pastille" style="--c:#d9a441"><span>♥</span></span>' +
+          "<span>" +
+            '<span class="panneau-nom">Le Cœur du Musée</span>' +
+            '<span class="panneau-detail">Salle spéciale · Ce qui bat sous le hall</span>' +
+          "</span>" +
+          '<span class="panneau-fleche" aria-hidden="true">›</span></a>'
+      : "";
+    panneauListe.innerHTML = entreeCoeur + resultats.map(function (salle) {
       var ouverte = estOuverte(salle);
       var contenu =
         '<span class="pastille" style="--c:' + (COULEURS[salle.couleur] || COULEURS.orange) + '"><span>' + echapper(salle.numero) + "</span></span>" +

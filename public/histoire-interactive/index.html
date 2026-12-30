@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#171310" />
+<link rel="icon" type="image/png" href="../img/favicon.png" />
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png" />
+<title>Chevalier Doré — Histoire interactive - Mes Mondes</title>
+<script>window.__MES_MONDES_JEU__="histoire";</script>
+<script>
+/* Sauvegarde locale du musée : les jeux validés parlaient à un serveur
+   Muse ; sur le site statique, leurs actions sont servies ici depuis
+   localStorage (progression, fins, scores) — aucune requête réseau. */
+(function(){
+  "use strict";
+  var vraiFetch = window.fetch.bind(window);
+  function lire(cle, defaut){ try{ var v=JSON.parse(localStorage.getItem(cle)||"null"); return v==null?defaut:v; }catch(e){ return defaut; } }
+  function ecrire(cle, v){ try{ localStorage.setItem(cle, JSON.stringify(v)); }catch(e){} }
+  function reponse(data){ return new Response(JSON.stringify({data:data}), {status:200, headers:{"content-type":"application/json"}}); }
+  var FINALES=["aube-gardee","prix-memoire","musee-verre","aube-des-noms"];
+  function histoire(action, args){
+    var cle="mes-mondes-histoire-serveur-v1";
+    var etat=lire(cle,{progress:null,endings:[],updatedAt:null});
+    if(action==="getState") return etat;
+    if(action==="saveProgress"){ etat.progress=args.progress||null; etat.updatedAt=new Date().toISOString(); ecrire(cle,etat); return {ok:true}; }
+    if(action==="unlockEnding"){ if(FINALES.indexOf(args.endingId)>=0 && etat.endings.indexOf(args.endingId)<0) etat.endings.push(args.endingId); ecrire(cle,etat); return {endings:etat.endings}; }
+    if(action==="resetStory"){ etat.progress=null; etat.updatedAt=new Date().toISOString(); ecrire(cle,etat); return {ok:true,endings:etat.endings}; }
+    return {};
+  }
+  function quiz(action, args){
+    var cle="mes-mondes-quiz-scores-v1";
+    var scores=lire(cle,[]);
+    if(action==="getScores"){
+      var best={questionnaire:null,blindtest:null,mixte:null};
+      scores.forEach(function(s){ if(best[s.mode]==null||s.score>best[s.mode]) best[s.mode]=s.score; });
+      return {best:best, recent:scores.slice(-8).reverse()};
+    }
+    if(action==="saveScore"){
+      var avant=0; scores.forEach(function(s){ if(s.mode===args.mode&&s.score>avant) avant=s.score; });
+      var ligne={id:scores.length+1,mode:args.mode,score:args.score,correct:args.correct,total:args.total,rank:args.rank,created_at:new Date().toISOString()};
+      scores.push(ligne); ecrire(cle,scores.slice(-200));
+      return {id:ligne.id,isBest:args.score>avant};
+    }
+    return {};
+  }
+  window.fetch=function(url, options){
+    var u=String(url&&url.url?url.url:url);
+    if(/\/actions(\?|$)/.test(u) && options && options.body){
+      try{
+        var corps=JSON.parse(options.body);
+        var data = window.__MES_MONDES_JEU__==="quiz" ? quiz(corps.action, corps.args||{}) : histoire(corps.action, corps.args||{});
+        return Promise.resolve(reponse(data));
+      }catch(e){ return Promise.resolve(reponse({})); }
+    }
+    return vraiFetch(url, options);
+  };
+})();
+</script>
+<link rel="stylesheet" crossorigin href="./assets/index-gf7f5wpd.css">
+<script type="module" crossorigin src="./assets/index-cccjzxea.js"></script>
+</head>
+<body>
+<div data-generated-space-root=""></div>
+<style>
+.retour-hall{position:fixed;z-index:999;top:max(10px,env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));
+display:inline-flex;align-items:center;gap:6px;padding:8px 14px;color:#f0d488;background:rgba(23,16,11,.88);
+border:1px solid #c9a24d;text-decoration:none;font:600 14px/1.2 Georgia,serif;letter-spacing:.04em;
+clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.retour-hall:hover{background:rgba(43,30,16,.95);color:#ffe9b0}
+</style>
+<a class="retour-hall" href="../">‹ Retour au hall</a>
+</body>
+</html>

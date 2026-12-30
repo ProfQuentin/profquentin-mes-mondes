@@ -27,16 +27,16 @@ var MINI_JEUX = [
   },
   {
     nom: "Histoire interactive",
-    description: "Dialogues et choix avec les personnages du musée.",
-    url: "",
-    bientot: true,
+    description: "Roman visuel : dialogues, choix et quatre fins au musée.",
+    url: "histoire-interactive/",
+    bientot: false,
     icone: "livre"
   },
   {
-    nom: "Blind test musical",
-    description: "Reconnaître les musiques de jeux et répondre au quiz.",
-    url: "",
-    bientot: true,
+    nom: "Le Quiz de la Conservatrice",
+    description: "Questionnaire et blind test animés par Liane.",
+    url: "quiz-conservatrice/",
+    bientot: false,
     icone: "musique"
   }
 ];

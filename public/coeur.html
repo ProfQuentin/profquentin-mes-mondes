@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#171310" />
+<link rel="icon" type="image/png" href="img/favicon.png" />
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
+<title>Le Cœur du Musée - Mes Mondes</title>
+<style>
+@font-face{font-family:"Limelight";src:url("fonts/limelight.woff2") format("woff2");font-display:swap}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#100b07;color:#f3e5c3;font-family:Georgia,"Times New Roman",serif;overflow-x:hidden}
+.fond{position:fixed;inset:0;background:url("img/coeur-musee.webp") center/cover no-repeat;z-index:-2}
+.voile{position:fixed;inset:0;background:linear-gradient(180deg,rgba(10,7,4,.55),rgba(10,7,4,.35) 40%,rgba(10,7,4,.92));z-index:-1}
+.retour{position:fixed;z-index:10;top:max(10px,env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));
+display:inline-flex;padding:8px 14px;color:#f0d488;background:rgba(23,16,11,.88);border:1px solid #c9a24d;
+text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.04em;
+clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.retour:hover{color:#ffe9b0;background:rgba(43,30,16,.95)}
+main{max-width:920px;margin:0 auto;padding:0 18px 90px}
+.hero{min-height:92svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:56px}
+.eventail{color:#d9a441;font-size:34px;line-height:1}
+.sur-titre{letter-spacing:.42em;text-transform:uppercase;font-size:12px;color:#e9c979;margin:14px 0 6px}
+h1{font-family:"Limelight",Georgia,serif;font-weight:400;font-size:clamp(38px,8.5vw,76px);margin:0;color:#f0d488;
+text-shadow:0 3px 26px rgba(0,0,0,.85),0 0 44px rgba(217,164,65,.35);letter-spacing:.05em}
+.battement{width:16px;height:16px;margin:26px auto 4px;background:radial-gradient(circle,#ffe9b0,#d9a441 60%,transparent 72%);
+border-radius:50%;animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.75}12%{transform:scale(1.55);opacity:1}24%{transform:scale(1.1)}36%{transform:scale(1.4);opacity:1}52%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.battement{animation:none}}
+.hero p{max-width:620px;font-size:clamp(16px,2.6vw,20px);font-style:italic;line-height:1.65;text-shadow:0 2px 14px #000}
+.descendre{margin-top:30px;color:#e9c979;text-decoration:none;letter-spacing:.3em;text-transform:uppercase;font-size:12px}
+section{margin-top:34px;background:rgba(20,14,8,.88);border:1px solid rgba(201,162,77,.65);padding:clamp(20px,4vw,38px);
+clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
+h2{font-family:"Limelight",Georgia,serif;font-weight:400;color:#f0d488;letter-spacing:.08em;font-size:clamp(22px,4.5vw,32px);margin:0 0 14px;text-align:center}
+section p{line-height:1.75;font-size:16.5px;color:#ecdcb8}
+.voix{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.voix img{width:min(240px,70vw);margin:0 auto;display:block;filter:drop-shadow(0 10px 26px rgba(0,0,0,.7))}
+.voix .texte{flex:1 1 300px}
+blockquote{margin:0 0 16px;padding:16px 18px;border-left:3px solid #d9a441;background:rgba(217,164,65,.08);
+font-style:italic;font-size:18px;line-height:1.6;color:#ffe9b0}
+.bouton{cursor:pointer;background:#1d150c;color:#f0d488;border:1px solid #c9a24d;padding:11px 20px;
+font:600 15px Georgia,serif;letter-spacing:.05em;
+clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.bouton:hover{background:#2b1e10;color:#ffe9b0}
+.gardiens{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:16px;margin-top:8px}
+.gardien{text-align:center}
+.gardien img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border:1px solid rgba(201,162,77,.7);
+clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);background:#241a0f}
+.gardien b{display:block;margin-top:8px;color:#f0d488;font-size:15px}
+.gardien span{font-size:12.5px;color:#c9b183;font-style:italic}
+.sceaux{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+.sceau{text-align:center;padding:20px 14px;border:1px solid rgba(201,162,77,.5);background:rgba(217,164,65,.05)}
+.sceau .losange{width:46px;height:46px;margin:0 auto 12px;transform:rotate(45deg);border:2px solid #d9a441;
+display:flex;align-items:center;justify-content:center;background:rgba(20,14,8,.9)}
+.sceau .losange i{transform:rotate(-45deg);font-style:normal;color:#f0d488;font-size:19px}
+.sceau b{color:#f0d488;display:block;margin-bottom:6px}
+.sceau p{font-size:13.5px;margin:0;color:#c9b183}
+.pied{text-align:center;margin-top:44px;color:#c9b183;font-style:italic}
+.pied a{color:#f0d488}
+</style>
+</head>
+<body>
+<div class="fond" aria-hidden="true"></div>
+<div class="voile" aria-hidden="true"></div>
+<a class="retour" href="./">‹ Retour au hall</a>
+<main>
+  <div class="hero">
+    <div class="eventail" aria-hidden="true">✦</div>
+    <p class="sur-titre">Salle spéciale · Sous le hall</p>
+    <h1>LE CŒUR DU MUSÉE</h1>
+    <div class="battement" aria-hidden="true"></div>
+    <p>Chaque nuit, le Cœur bat sous les fondations, et les salles respirent avec lui.
+    C'est lui qui maintient tous les mondes fermés — et c'est lui que Malachar est venu prendre.</p>
+    <a class="descendre" href="#lore">Descendre vers le Cœur ↓</a>
+  </div>
+
+  <section id="lore">
+    <h2>CE QUI BAT SOUS LE HALL</h2>
+    <p>Personne ne sait qui a bâti le musée, ni pourquoi ses portes ouvrent sur tant de mondes.
+    Les anciens gardiens racontent seulement ceci : au centre, sous la grande salle, une lumière
+    bat comme un cœur. Tant qu'elle bat, chaque salle reste à sa place, chaque porte garde son monde,
+    et les créatures des donjons dorment derrière leurs sceaux.</p>
+    <p>Une nuit, le Cœur a sauté un battement. Les lampes ont vacillé, les torches se sont éteintes
+    dans le désordre, et Malachar — le premier gardien, déchu — est revenu réclamer ce qu'il estime
+    lui appartenir. Depuis, les gardiens veillent, les énigmes protègent les seuils, et le musée
+    attend que quelqu'un trouve les réponses tout seul. C'est peut-être toi.</p>
+  </section>
+
+  <section>
+    <h2>LA VOIX DU CŒUR</h2>
+    <div class="voix">
+      <img src="img/personnages/voix-du-coeur.webp" alt="La Voix du Cœur, silhouette dorée à la lanterne en forme de cœur" />
+      <div class="texte">
+        <p>On ne la voit presque jamais. On l'entend, quand le musée a quelque chose à dire —
+        un vers gravé sur une plaque, un chant de runes, une berceuse dans les Profondeurs.
+        Elle ne parle qu'en énigmes, et seulement quand c'est nécessaire.</p>
+        <blockquote id="enigme">« Je me lève quand le musée s'endort, et je veille sur toutes les portes… »</blockquote>
+        <button class="bouton" id="autre-enigme" type="button">Écouter une autre énigme</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>LES SCEAUX</h2>
+    <p>Quatre sceaux gardent le Cœur. Chacun correspond à une fin possible de l'histoire —
+    à toi de découvrir laquelle le musée gardera.</p>
+    <div class="sceaux">
+      <div class="sceau"><div class="losange"><i>☀</i></div><b>L'Aube gardée</b><p>Le musée tient bon, et la lumière revient.</p></div>
+      <div class="sceau"><div class="losange"><i>✦</i></div><b>Le Prix de la mémoire</b><p>Sauver le Cœur coûte parfois un souvenir.</p></div>
+      <div class="sceau"><div class="losange"><i>◆</i></div><b>Le Musée de verre</b><p>Un pacte sombre, des salles figées pour toujours.</p></div>
+      <div class="sceau"><div class="losange"><i>♥</i></div><b>L'Aube des noms</b><p>La fin secrète, pour qui écoute jusqu'au bout.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>LES GARDIENS DU CŒUR</h2>
+    <div class="gardiens">
+      <div class="gardien"><img src="img/personnages/quentin.webp" alt="Quentin l'Explorateur" loading="lazy" /><b>Quentin</b><span>L'Explorateur</span></div>
+      <div class="gardien"><img src="img/personnages/aurel.webp" alt="Aurel le Chevalier Doré" loading="lazy" /><b>Aurel</b><span>Le Chevalier Doré</span></div>
+      <div class="gardien"><img src="img/personnages/liane.webp" alt="Liane la Conservatrice" loading="lazy" /><b>Liane</b><span>La Conservatrice</span></div>
+      <div class="gardien"><img src="img/personnages/gribouille.webp" alt="Gribouille le gobelin repenti" loading="lazy" /><b>Gribouille</b><span>Le gobelin repenti</span></div>
+      <div class="gardien"><img src="img/personnages/vera.webp" alt="Vera la Mécanicienne" loading="lazy" /><b>Vera</b><span>La Mécanicienne</span></div>
+      <div class="gardien"><img src="img/personnages/plume.webp" alt="Maître Plume le Bibliothécaire" loading="lazy" /><b>Maître Plume</b><span>Le Bibliothécaire</span></div>
+      <div class="gardien"><img src="img/personnages/naya.webp" alt="Naya la Plongeuse" loading="lazy" /><b>Naya</b><span>La Plongeuse</span></div>
+      <div class="gardien"><img src="img/personnages/silas.webp" alt="Silas le Chasseur de fantômes" loading="lazy" /><b>Silas</b><span>Le Chasseur de fantômes</span></div>
+    </div>
+    <p style="text-align:center;margin-top:20px">Leurs histoires complètes t'attendent dans l'onglet Personnages du hall.</p>
+  </section>
+
+  <p class="pied">Le Cœur bat un peu plus fort quand un visiteur trouve la réponse tout seul.<br />
+  <a href="./">‹ Retour au hall</a> · <a href="histoire-interactive/">Vivre l'Histoire interactive</a></p>
+</main>
+<script>
+(function(){
+  "use strict";
+  var enigmes=[
+    "« Je me lève quand le musée s'endort, et je veille sur toutes les portes… »",
+    "« On me cherche dans les salles, on me trouve dans les noms. Qui suis-je ? »",
+    "« Quatre flammes dorées, et le noir recule. Encore faut-il savoir par laquelle commencer… »",
+    "« Je bats sans cœur, je garde sans clé, et je m'ouvre à qui m'écoute. »",
+    "« Le premier gardien connaît mon nom. Le dernier visiteur le devinera. »"
+  ];
+  var i=0, zone=document.getElementById("enigme");
+  document.getElementById("autre-enigme").addEventListener("click",function(){
+    i=(i+1)%enigmes.length; zone.textContent=enigmes[i];
+  });
+})();
+</script>
+<script src="js/musique.js"></script>
+</body>
+</html>
