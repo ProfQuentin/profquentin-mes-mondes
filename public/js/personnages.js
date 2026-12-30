@@ -171,6 +171,204 @@ var PERSONNAGES = [
     caractere: "Flegmatique, pince-sans-rire et impossible à effrayer. Il plaisante sur les fantômes derrière ton dos. Enfin, presque.",
     phrase: "Ne bouge pas, chevalier… Il y en a un juste derrière toi. Non, je plaisante. Enfin, presque.",
     detail: "Il a toujours du sel dans la poche, une torche vintage à la main, et un avis très tranché sur les maisons qui grincent toutes seules."
+  },
+  {
+    id: "bram",
+    nom: "Bram",
+    titre: "Le Bûcheron",
+    role: "Gardien de la Salle de la Forêt",
+    categorie: "gardiens",
+    salle: "La Forêt",
+    portrait: "img/personnages/bram.webp",
+    couleur: "#3f6b3a",
+    accroche: "Taiseux, hache sur l'épaule, il connaît chaque arbre du musée par son prénom.",
+    histoire: [
+      "Bram garde la Salle de la Forêt, celle où les arbres poussent entre les arches et où la brume ne se lève jamais tout à fait. Il y est entré un jour pour couper du bois de chauffage ; il n'en est jamais vraiment ressorti. Les arbres l'ont adopté, les créatures de la salle le respectent, et même les statues de pierre tournent la tête quand il passe.",
+      "Quand Malachar a brisé les sceaux des salles fermées, la Forêt s'est réveillée en colère. Bram a guidé les gardiens entre les troncs, montré les empreintes que personne d'autre ne voyait et tenu la clairière pendant que les statues retrouvaient leur orientation. Depuis, il taille chaque année une petite encoche dans le plus vieil arbre : une par nuit où le musée a tenu bon."
+    ],
+    caractere: "Silencieux, patient et d'une loyauté d'écorce. Il parle peu, mais quand il dit « par là », on le suit sans discuter.",
+    phrase: "La forêt ne se traverse pas. Elle se demande, poliment.",
+    detail: "Sa lampe frontale éclaire toujours un peu plus loin que celle des autres. Il prétend que c'est la forêt qui l'aide."
+  },
+  {
+    id: "ilya",
+    nom: "Capitaine Ilya",
+    titre: "La Survivante de l'île",
+    role: "Gardienne de la Salle de l'Île",
+    categorie: "gardiens",
+    salle: "L'Île — Sons Of The Forest",
+    portrait: "img/personnages/ilya.webp",
+    couleur: "#2e7d74",
+    accroche: "Carte brûlée, boussole cassée, et pourtant elle ne se perd jamais.",
+    histoire: [
+      "Ilya a survécu à tout ce que son île pouvait inventer : tempêtes, grottes sans fond, nuits trop longues et choses qui rôdent entre les arbres. Quand Quentin a ouvert la Salle de l'Île dans le musée, c'est elle qui en est sortie la première, sac sur le dos, pour vérifier si le hall était un piège ou un refuge.",
+      "Elle garde désormais la salle comme un camp de base : provisions comptées, chemins balisés, sorties de secours connues par cœur. Sa carte est brûlée sur les bords et sa boussole indique obstinément le nord d'un autre monde, mais Ilya s'en moque : elle navigue à l'instinct, et son instinct ne l'a jamais trahie."
+    ],
+    caractere: "Directe, débrouillarde et impossible à décourager. Elle transforme chaque catastrophe en liste de choses à faire.",
+    phrase: "Un plan, un feu, un chemin de retour. Le reste, on improvisera.",
+    detail: "Elle garde toujours une ration de secours dans son sac, « pour le gardien qui aura oublié la sienne ». C'est souvent Gribouille."
+  },
+  {
+    id: "vesper",
+    nom: "Madame Vesper",
+    titre: "La Médium",
+    role: "Gardienne des esprits de la Maison hantée",
+    categorie: "gardiens",
+    salle: "La Maison hantée — Phasmophobia",
+    portrait: "img/personnages/vesper.webp",
+    couleur: "#6b4a8a",
+    accroche: "Elle parle aux fantômes comme à des invités : avec politesse, et un peu d'autorité.",
+    histoire: [
+      "Madame Vesper est arrivée au musée un soir d'orage, sans invitation, en annonçant que « quelqu'un, dans la Maison hantée, demandait à lui parler ». Depuis, elle partage la garde de la salle avec Silas : lui chasse les fantômes au détecteur, elle négocie avec eux autour d'une tasse de thé qu'ils ne boivent jamais.",
+      "Elle connaît le nom de chaque esprit du musée, ses regrets, ses habitudes et la raison pour laquelle il refuse de partir. Quand les sceaux ont faibli, c'est elle qui a convaincu les plus anciens fantômes de ne pas suivre Malachar. Un esprit bien élevé, dit-elle, ne casse pas la maison qui l'héberge."
+    ],
+    caractere: "Élégante, mystérieuse et d'un calme absolu. Elle sourit toujours une seconde avant que quelque chose d'étrange se produise.",
+    phrase: "On ne chasse pas un fantôme, mon cher. On le raccompagne à la porte.",
+    detail: "Sa lanterne contient une petite flamme bleue qui grandit quand un esprit s'approche. Elle l'appelle « la sonnette »."
+  },
+  {
+    id: "nova",
+    nom: "Sergent Nova",
+    titre: "Héroïne de la Super Terre",
+    role: "Gardienne de la Salle des Étoiles",
+    categorie: "gardiens",
+    salle: "La Salle des Étoiles — Helldivers 2",
+    portrait: "img/personnages/nova.webp",
+    couleur: "#c9a227",
+    accroche: "Armure noir et or, cape rouge : la démocratie du musée est bien gardée.",
+    histoire: [
+      "Nova a défendu des planètes entières avant de découvrir qu'un musée pouvait, lui aussi, avoir besoin d'une garnison. Quentin lui a montré le hall, les salles, le Cœur qui bat sous les dalles — et elle a immédiatement demandé où signer. Depuis, la Salle des Étoiles est son poste, et malheur à la créature qui y entre sans autorisation.",
+      "Elle entraîne les autres gardiens comme une escouade : plans de défense, signaux lumineux, replis coordonnés. Aurel apprécie sa rigueur, Gribouille beaucoup moins ses réveils à l'aube. Mais la nuit où Malachar a brisé les sceaux, tout le monde a été content que Nova ait préparé un plan pour chaque salle. Y compris un plan pour la salle des balais."
+    ],
+    caractere: "Vaillante, enthousiaste et d'une loyauté totale. Elle croit au musée comme à une cause, et ça se voit à son salut.",
+    phrase: "Pour le musée, pour les mondes, pour la Super Terre !",
+    detail: "Elle a gravé les noms de tous les gardiens à l'intérieur de son casque. Même celui de Gribouille. Surtout celui de Gribouille, « pour le moral »."
+  },
+  {
+    id: "celeste",
+    nom: "Céleste",
+    titre: "La Peintresse",
+    role: "Gardienne de la Galerie de Lumière",
+    categorie: "gardiens",
+    salle: "La Galerie de Lumière — Expedition 33",
+    portrait: "img/personnages/celeste.webp",
+    couleur: "#d98a4a",
+    accroche: "Elle repeint les salles du musée et cache des indices dans ses tableaux.",
+    histoire: [
+      "Céleste garde la Galerie de Lumière, la salle où les murs sont des toiles et où chaque tableau est une fenêtre sur un monde qui s'efface. Elle y peint sans relâche : tant qu'un monde est peint, dit-elle, il ne peut pas complètement disparaître. Ses pinceaux ont sauvé plus de salles que bien des épées.",
+      "C'est elle qui restaure les affiches des salles, ravive les dorures du hall et glisse, dans ses fresques, des indices pour les énigmes des anciens gardiens. Quentin prétend qu'on peut lire l'histoire du musée entière en suivant ses tableaux dans l'ordre. Céleste sourit : c'est exactement pour ça qu'elle les a peints."
+    ],
+    caractere: "Douce, rêveuse et précise comme un trait de pinceau. Elle voit des couleurs là où les autres voient des murs.",
+    phrase: "Chaque monde mérite d'être regardé une dernière fois, en pleine lumière.",
+    detail: "Un de ses tableaux, au fond de la galerie, change légèrement chaque nuit. Elle refuse de dire ce qu'il représente."
+  },
+  {
+    id: "ruth",
+    nom: "Ruth",
+    titre: "La Survivante",
+    role: "Gardienne de la Cité envahie",
+    categorie: "gardiens",
+    salle: "La Cité envahie — The Last of Us",
+    portrait: "img/personnages/ruth.webp",
+    couleur: "#8a5a3a",
+    accroche: "Guitare dans le dos, lanterne à la main : elle traverse les ruines en chantant doucement.",
+    histoire: [
+      "Ruth vient d'un monde où les villes ont été reprises par les plantes et où l'on apprend très tôt à marcher sans faire de bruit. Quand elle a découvert le musée, elle a d'abord cru à un piège : trop de lumière, trop de calme. Puis Quentin lui a offert une chaise, un thé, et le temps de s'y habituer.",
+      "Elle garde la Cité envahie, cette salle de rues brisées et de lierre, et veille à ce que ses spores restent derrière la porte. Le soir, elle joue de la guitare dans le hall pour les gardiens de nuit. Même les créatures des salles se taisent pour écouter — c'est, paraît-il, le seul moment où la Maison hantée ne grince pas."
+    ],
+    caractere: "Calme, protectrice et d'une patience immense. Elle a survécu au pire ; elle a choisi de rester douce.",
+    phrase: "On avance. Un pas, puis un autre. C'est comme ça qu'on traverse tout.",
+    detail: "Sa guitare a une corde remplacée par un fil d'or du musée. Le son, dit-elle, est plus chaud depuis."
+  },
+  {
+    id: "pip",
+    nom: "Pip",
+    titre: "Le Ferrailleur",
+    role: "Marchand et récupérateur officiel du musée",
+    categorie: "allies",
+    salle: "La Salle des Machines — ARC Raiders",
+    portrait: "img/personnages/pip.webp",
+    couleur: "#4a8a8a",
+    accroche: "Petit robot, grand œil, sac plein d'engrenages : tout se récupère, tout se négocie.",
+    histoire: [
+      "Pip est né dans un tas de ferraille, quelque part entre la Salle des Machines et une salle que personne n'a encore ouverte. Vera l'a remonté pièce par pièce, et depuis, il parcourt le musée en récupérant tout ce qui traîne : vis perdues, clés oubliées, fragments de sceau égarés. Rien ne se perd, avec Pip. Tout se retrouve — contre une petite pièce brillante.",
+      "Son grand œil voit dans le noir, à travers la brume, et même, prétend-il, à travers les mensonges de Gribouille. Pendant la grande nuit, c'est lui qui a retrouvé, un par un, les boulons du sceau de cuivre que Malachar avait éparpillés. Vera dit qu'il est son meilleur outil. Pip préfère « associé »."
+    ],
+    caractere: "Curieux, marchand dans l'âme et d'une honnêteté mécanique : il rend toujours la monnaie, même en biscuits.",
+    phrase: "Bip ! Ça, ça vaut trois pièces. Ou un biscuit. Pip accepte les biscuits.",
+    detail: "Il collectionne les objets « sans valeur » : boutons, cailloux brillants, tickets de vestiaire. C'est, dit-il, son trésor."
+  },
+  {
+    id: "fourmi",
+    nom: "Madame Fourmi",
+    titre: "Cheffe de la sécurité du Jardin",
+    role: "Gardienne du Jardin géant",
+    categorie: "gardiens",
+    salle: "Le Jardin géant — Grounded",
+    portrait: "img/personnages/fourmi.webp",
+    couleur: "#a63a2e",
+    accroche: "Minuscule, impeccable, redoutable : la sécurité du Jardin ne plaisante pas.",
+    histoire: [
+      "Dans le Jardin géant, où l'herbe fait trois mètres et les gouttes de rosée des piscines, Madame Fourmi commande la garde des insectes. Uniforme rouge et or, clé de laiton, sifflet prêt : rien n'entre dans le Jardin sans son autorisation, pas même un chevalier doré de deux mètres.",
+      "Quand les graines du Grand Arbre ont été dispersées, c'est son réseau de patrouilles qui les a localisées, une par une, entre les brins d'herbe. Naya la respecte énormément ; Gribouille la craint un peu, depuis qu'elle l'a verbalisé pour « stationnement non autorisé sur une feuille ». Elle a raison, en plus."
+    ],
+    caractere: "Digne, organisée et d'une autorité naturelle. Sa taille est petite, son sens du devoir immense.",
+    phrase: "La sécurité n'attend pas. Et elle ne négocie pas avec les biscuits.",
+    detail: "Elle tient un registre miniature de toutes les entrées et sorties du Jardin, écrit d'une écriture parfaite, à la loupe."
+  },
+  {
+    id: "terran",
+    nom: "Terran",
+    titre: "Le Mineur",
+    role: "Gardien des Profondeurs de pierre",
+    categorie: "gardiens",
+    salle: "Les Mines — Terraria",
+    portrait: "img/personnages/terran.webp",
+    couleur: "#3a9a8a",
+    accroche: "Pioche dorée et poches pleines de gemmes : il creuse, donc il trouve.",
+    histoire: [
+      "Terran a creusé sous le musée plus profond que quiconque, et il y a trouvé des choses merveilleuses : des cavernes de cristal, une rivière souterraine qui chante, et les fondations mêmes du Cœur du Musée, en pierre ancienne gravée de runes. C'est lui qui a prévenu Liane que les sceaux reposaient sur quelque chose de très, très vieux.",
+      "Il garde les Mines, la salle où l'on creuse et où l'on construit, et approvisionne le musée en gemmes, en métaux et en histoires de tunnels. Vera lui doit la moitié de ses pièces de rechange ; Céleste, ses pigments les plus rares. Terran ne demande en échange qu'une chose : qu'on lui laisse creuser « juste un petit couloir de plus »."
+    ],
+    caractere: "Joyeux, généreux et incapable de rester en surface trop longtemps. Il rit fort, même à cent mètres sous terre.",
+    phrase: "Si c'est fermé, on creuse à côté. Si c'est profond, on creuse plus bas !",
+    detail: "Chaque gemme de ses poches a un nom. Il les présente aux visiteurs, une par une, avec leur histoire."
+  },
+  {
+    id: "horloger",
+    nom: "L'Horloger",
+    titre: "Maître des heures du musée",
+    role: "Personnel du musée — il règle le temps des salles",
+    categorie: "allies",
+    salle: "La tour de l'horloge, au-dessus du hall",
+    portrait: "img/personnages/horloger.webp",
+    couleur: "#8a6b3a",
+    accroche: "Chaque salle a son heure. Lui seul sait les faire sonner ensemble.",
+    histoire: [
+      "Personne ne sait depuis quand l'Horloger vit dans la tour au-dessus du hall. Ce qu'on sait, c'est que chaque salle du musée bat à son propre rythme : la Forêt à l'aube, la Maison hantée à minuit, les Profondeurs à l'heure des marées. L'Horloger règle ces temps-là comme d'autres règlent des montres, avec sa grande clé dorée et une patience infinie.",
+      "La nuit où Malachar a éteint le hall, toutes les horloges du musée se sont arrêtées à la même seconde. L'Horloger les a relancées une par une, en commençant par la plus petite. « Un musée qui ne sait plus l'heure, dit-il, finit par oublier dans quel ordre ouvrir ses portes. » Depuis, les gardiens montent le voir avant chaque grande nuit."
+    ],
+    caractere: "Sage, précis et malicieux. Il répond aux questions sur le temps par des questions sur la patience.",
+    phrase: "Le temps du musée n'avance pas. Il tourne, comme une clé, et chaque tour ouvre une porte.",
+    detail: "Il porte toujours trois montres : une pour le hall, une pour les salles, et une qui ne donne l'heure de nulle part. « Celle-là, c'est pour plus tard. »"
+  },
+  {
+    id: "voix-du-coeur",
+    nom: "La Voix du Cœur",
+    titre: "L'esprit du musée",
+    role: "Elle veille sous le hall, là où bat le Cœur",
+    categorie: "allies",
+    salle: "Le Cœur du Musée, sous le hall",
+    portrait: "img/personnages/voix-du-coeur.webp",
+    couleur: "#d9a441",
+    accroche: "On ne la voit presque jamais. On l'entend, quand le musée a quelque chose à dire.",
+    histoire: [
+      "La Voix du Cœur n'est ni une gardienne ni une visiteuse : elle est le musée lui-même, ou du moins ce qui, dans le musée, rêve. Elle vit près du Cœur, cette lumière qui bat sous le hall et maintient tous les mondes fermés. Les anciens gardiens l'entendaient dans les murs ; Quentin l'a entendue une fois, la nuit du retour de Malachar, murmurer le chemin des leviers.",
+      "Elle ne parle qu'en énigmes, et seulement quand c'est nécessaire : un vers gravé sur une plaque, un chant de runes, une berceuse dans les Profondeurs. Liane pense qu'elle teste les gardiens. Maître Plume pense qu'elle les enseigne. La Voix, elle, ne confirme rien — mais le Cœur bat un peu plus fort quand un visiteur trouve la réponse tout seul."
+    ],
+    caractere: "Énigmatique, bienveillante et ancienne comme les pierres du hall. Sa douceur est réelle ; ses réponses, jamais directes.",
+    phrase: "Je me lève quand le musée s'endort, et je veille sur toutes les portes…",
+    detail: "Ceux qui l'ont aperçue décrivent une silhouette dorée, une lanterne en forme de cœur, et le sentiment d'être, soudain, chez soi."
   }
 ];
 
