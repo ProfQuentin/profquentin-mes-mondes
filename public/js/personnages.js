@@ -409,7 +409,8 @@ var PERSONNAGES = [
     return PERSONNAGES.filter(function (p) {
       if (filtreActif !== "tous" && p.categorie !== filtreActif) return false;
       if (!q) return true;
-      var foin = normaliser(p.nom + " " + p.titre + " " + p.role + " " + p.salle + " " + p.accroche);
+      var brut = p.nom + " " + p.titre + " " + p.role + " " + p.salle + " " + p.accroche;
+      var foin = normaliser(brut + " " + (window.__traduire ? window.__traduire(brut) : ""));
       return q.split(/\s+/).every(function (mot) { return foin.indexOf(mot) !== -1; });
     });
   }

@@ -253,13 +253,14 @@
     var q = normaliser(filtre || "").trim();
     var resultats = sallesTriees().filter(function (salle) {
       if (!q) return true;
-      var foin = normaliser(salle.nom + " " + salle.jeu + " " + salle.accroche + " salle " + salle.numero);
+      var brut = salle.nom + " " + salle.jeu + " " + salle.accroche + " salle " + salle.numero;
+      var foin = normaliser(brut + " " + (window.__traduire ? window.__traduire(brut) : "") + " room " + salle.numero);
       return q.split(/\s+/).every(function (mot) { return foin.indexOf(mot) !== -1; });
     });
 
     /* Salle spéciale : le Cœur du Musée, toujours en tête du menu
        (visible sans recherche, ou si on cherche « cœur »). */
-    var coeurVisible = !q || "coeur du musee salle speciale".indexOf(q) !== -1 || q.indexOf("coeur") !== -1;
+    var coeurVisible = !q || "coeur du musee salle speciale heart of the museum special room".indexOf(q) !== -1 || q.indexOf("coeur") !== -1 || q.indexOf("heart") !== -1;
     var entreeCoeur = coeurVisible
       ? '<a class="panneau-item panneau-item-coeur" href="coeur.html">' +
           '<span class="pastille" style="--c:#d9a441"><span>♥</span></span>' +

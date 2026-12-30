@@ -1,0 +1,23 @@
+PATCH — Traduction anglaise complète du site Mes Mondes
+========================================================
+
+NOUVEAU par rapport au patch précédent (grimoire, Aurel détouré, bouton cœur) :
+- Bouton octogone moitié drapeau français / moitié Union Jack dans l'en-tête
+  (et en haut à droite dans les jeux) : un clic bascule FR/EN, langue active
+  en pleine couleur, choix mémorisé sur l'appareil, français par défaut.
+- TOUT Mes Mondes traduit en anglais : hall (MY WORLDS), menus Salles /
+  Personnages / mini-jeux / Cœur, les 12 salles, les 20 fiches personnages
+  entières, la salle du Cœur, le Grimoire entier (52 pages), les dialogues
+  de l'explorateur, les pages légales, et les trois jeux intégrés
+  (Chevalier Doré, Histoire interactive, Quiz de la Conservatrice :
+  dialogues, questions, explications, fins, interface).
+- Recherche des salles et des personnages fonctionnelle en anglais.
+- Les sites des salles (Satisfactory, La Bibliothèque, Subnautica) ne sont
+  pas touchés. Aucune sauvegarde n'est modifiée.
+
+ACTION UNIQUE :
+1. Remplacer le dossier public/ de ton dépôt par celui de ce patch
+   (choisir « Remplacer » dans le Finder, c'est le bon choix).
+2. Supprimer ce fichier PATCH.txt s'il a été copié dans le dépôt.
+3. Commit suggéré : « Traduction anglaise complète, bouton drapeau FR/EN »
+4. Push dans GitHub Desktop, Cloudflare redéploie tout seul.
